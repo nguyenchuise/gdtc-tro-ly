@@ -1007,10 +1007,17 @@ details { margin: 10px 0; }
   .nav-link--top.nav-link--chess { display: inline-flex; min-height: 40px; padding: 0 12px 0 10px; gap: 4px; font-size: .9rem; }
   .nav-link--top.music-btn { min-height: 40px; padding: 0 10px; }
 }
-@media (max-width: 379px) {
-  /* màn rất hẹp (iPhone SE…): tiêu đề xuống 2 dòng thay vì bị cắt "…" */
-  .brand__text { white-space: normal; font-size: .86rem; line-height: 1.15; max-width: 6.5em; }
-  .nav-link--top.nav-link--chess { padding: 0 10px 0 8px; }
+@media (max-width: 419px) {
+  /* màn hẹp: tên app luôn MỘT hàng — co chữ theo bề ngang màn hình, thu gọn logo / nút Nhạc / nút Cờ Vua */
+  .site-header .container { padding-left: 12px; padding-right: 12px; }
+  .header-inner { gap: 6px; }
+  .brand { gap: 6px; }
+  .brand__logo svg { width: 30px; height: 30px; }
+  .brand__text { white-space: nowrap; overflow: visible; text-overflow: clip; font-size: min(.95rem, 4.3vw); letter-spacing: -.01em; }
+  .site-header nav { gap: 4px; }
+  .nav-link--top.music-btn { width: 36px; min-height: 36px; }
+  .nav-link--top.nav-link--chess { min-height: 36px; padding: 0 10px 0 8px; gap: 3px; font-size: min(.9rem, 4vw); }
+  .nav-link--chess .icon { width: 16px; height: 16px; }
 }
 @media (max-width: 419px) {
   /* màn hẹp: nút Nhạc chỉ còn nốt nhạc để chừa chỗ cho tiêu đề và nút Cờ Vua */
@@ -1057,11 +1064,12 @@ details { margin: 10px 0; }
   .search__go { min-height: 44px; width: 52px; padding: 0; justify-content: center; }
   .voice-msg { margin: 4px 0 2px; min-height: 0; }
   .voice-msg:empty { display: none; }
-  .suggest { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 8px -16px 0; padding: 0 16px; scrollbar-width: none; }
-  .suggest::-webkit-scrollbar { display: none; }
-  .suggest__label { font-size: .82rem; flex: none; }
-  .suggest__chip { flex: none; min-height: 40px; padding: 0 12px; font-size: .86rem; white-space: nowrap; }
-
+  /* Từ khoá thử: chữ nhỏ, tự xuống dòng, luôn nằm gọn trong khung (không đẩy ô tìm kiếm tràn ra ngoài) */
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__text, .search-box { min-width: 0; max-width: 100%; }
+  .suggest { flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .suggest__label { font-size: .78rem; }
+  .suggest__chip { min-height: 36px; padding: 0 11px; font-size: .8rem; white-space: nowrap; }
   .bento { margin: 12px 0 0; }
   .bento .section-title { font-size: 1rem; margin-bottom: 8px; }
   .bento__grid { gap: 8px; }
@@ -1071,6 +1079,7 @@ details { margin: 10px 0; }
   .tile--feature .tile__title { font-size: 1rem; margin: 0; }
   .tile--feature .tile__text { grid-column: 2; font-size: .82rem; line-height: 1.3; }
   .tile--feature .tile__cta { grid-column: 3; grid-row: 1 / 3; min-height: 40px; padding: 0 10px; font-size: .82rem; margin: 0; }
+  .tile--feature .tile__title { line-height: 1.25; }
   .tile--feature::after { display: none; }
   .bento__grades { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .grade-tile { min-height: 58px; padding: 6px 4px; border-radius: 14px; grid-template-columns: 1fr; text-align: center; justify-items: center; align-content: center; row-gap: 0; }
@@ -1082,6 +1091,20 @@ details { margin: 10px 0; }
   .grade-tile__check svg { width: 12px; height: 12px; }
 
   .share-strip { margin-top: 10px; padding: 8px 10px; gap: 10px; }
+}
+@media (max-width: 419px) {
+  /* màn hẹp / chữ phóng to: nút "Thử bài Dang tay" chỉ còn mũi tên tròn (cả dải vẫn bấm được) */
+  .tile--feature .tile__cta { width: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  .tile--feature .tile__cta svg { width: 22px; height: 22px; }
+  .tile--feature .tile__text { font-size: .8rem; }
+  .search { padding-left: 10px; }
+  .search input { font-size: .95rem; padding: 0 2px; }
+  .search input::placeholder { font-size: .9rem; }
+  .share-strip__text p { display: none; }
+  .share-strip__qr { width: 40px; height: 40px; }
+  .share-strip__btn { min-height: 40px; padding: 0 12px; font-size: .88rem; }
+}
+@media (max-width: 759px) {
   .share-strip__qr { width: 44px; height: 44px; }
   .share-strip__text h2 { font-size: .95rem; }
   .share-strip__text p { font-size: .78rem; }
