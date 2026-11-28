@@ -20,7 +20,8 @@ writeFileSync(`${root}index.html`, html);
 
 // 2) mọi mô-đun trong js/ (kể cả import động và import(`./figures/${id}.back.js`))
 const files = readdirSync(`${root}js`).filter((f) => f.endsWith('.js')).map((f) => `js/${f}`)
-  .concat(readdirSync(`${root}js/figures`).filter((f) => f.endsWith('.js')).map((f) => `js/figures/${f}`));
+  .concat(readdirSync(`${root}js/figures`).filter((f) => f.endsWith('.js')).map((f) => `js/figures/${f}`))
+  .concat(readdirSync(`${root}js/chess`).filter((f) => f.endsWith('.js')).map((f) => `js/chess/${f}`));
 for (const f of files) {
   let s = readFileSync(`${root}${f}`, 'utf8');
   const before = s;

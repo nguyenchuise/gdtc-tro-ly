@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.33.0] - 2026-11-28: Tab Cờ Vua — chơi với máy và chơi online bằng mã phòng 4 số
+
+### Thêm
+- **Tab Cờ Vua** (`#co-vua`; thanh dưới cạnh *Trang chủ*). Nạp riêng khi mở, không ảnh hưởng các phần khác.
+  - Luật cờ đầy đủ bằng **chess.js** (nhập thành, bắt tốt qua đường, phong cấp có bảng chọn quân, chiếu, chiếu hết, hoà).
+  - Bàn cờ chạm-để-chọn / chạm-để-đi, chấm gợi ý ô đi được, tô nước vừa đi, ô Vua đỏ khi bị chiếu, tự xoay theo phe,
+    danh sách nước đi kí hiệu tiếng Việt (M, T, X, H, V).
+  - **Chơi với máy**: chọn Quân Trắng / Quân Đen, mức Dễ / Trung bình / Khó; máy nghĩ trong Web Worker (không đơ,
+    không tốn máy chủ); nút Đi lại, Chơi ván mới.
+  - **Chơi với bạn**: Tạo phòng → mã 4 số + Sao chép mã / Sao chép link mời; bạn nhập mã → Vào phòng → bắt đầu ngay.
+    Đồng bộ qua WebSocket + Cloudflare Durable Object (máy chủ kiểm luật), báo chờ đối thủ / đến lượt / mất kết nối,
+    Xin hoà, Đầu hàng, tự dọn phòng cũ.
+- `wrangler.jsonc`: Worker `gdtc-tro-ly` vẫn phát trang tĩnh như cũ, thêm phần phòng cờ. Việc gửi kết quả tự tập
+  (Google Apps Script) không thay đổi.
+
 ## [0.32.0] - 2026-11-28: Tự tập năng động hơn; giọng đọc có chào, khen, nhắc dễ thương
 
 ### Thay đổi

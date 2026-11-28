@@ -12,3 +12,7 @@ worker/.wrangler/
 **/service-account*.json
 **/*credentials*.json
 .env
+
+# Cloudflare wrangler (chạy thử trên máy)
+.wrangler/
+.dev.vars

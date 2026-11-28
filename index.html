@@ -39,6 +39,9 @@
       <nav aria-label="Điều hướng chính">
         <button type="button" class="nav-link nav-link--top music-btn" data-music aria-pressed="true" title="Bật / tắt nhạc nền">
           <span class="music-btn__note" aria-hidden="true">♪</span><span>Nhạc</span><span class="music-btn__state hide-sm">Bật</span></button>
+        <a class="nav-link nav-link--top" href="#co-vua" data-nav="chess">
+          <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 21h11v-2.2H7zm1.3-3.4h8.6c.1-2.9-.6-5.3-1.7-7.6-.9-1.9-2.4-3.4-4.3-4.3L10.2 4 9 5.9l-.9.2-.6 1.6L5.6 10l.8 1.7 1.6-.5 1.4-1.2.8.4c-1 1.4-1.7 3-1.9 4.6z"/></svg>
+          Cờ Vua</a>
         <a class="nav-link nav-link--top" href="#giao-vien" data-nav="teacher">
           <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v3h6V7a3 3 0 0 0-3-3z"/></svg>
           Giáo viên</a>
@@ -173,10 +176,14 @@
 
     <!-- GIÁO VIÊN (cần mã, nạp khi mở #giao-vien) -->
     <section id="teacher-view" class="container teacher" hidden aria-labelledby="teacher-title"></section>
+
+    <!-- CỜ VUA (nạp js/chess/ khi mở #co-vua) -->
+    <section id="chess-view" hidden aria-labelledby="chess-title"></section>
   </main>
 
   <nav class="bottom-nav" aria-label="Điều hướng nhanh">
     <a href="#" data-nav="home"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg><span>Trang chủ</span></a>
+    <a href="#co-vua" data-nav="chess"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 21h11v-2.2H7zm1.3-3.4h8.6c.1-2.9-.6-5.3-1.7-7.6-.9-1.9-2.4-3.4-4.3-4.3L10.2 4 9 5.9l-.9.2-.6 1.6L5.6 10l.8 1.7 1.6-.5 1.4-1.2.8.4c-1 1.4-1.7 3-1.9 4.6z"/></svg><span>Cờ Vua</span></a>
     <button type="button" id="nav-search"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg><span>Tìm bài</span></button>
     <a href="#giao-vien" data-nav="teacher"><svg class="icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v3h6V7a3 3 0 0 0-3-3z"/></svg><span>Giáo viên</span></a>
   </nav>

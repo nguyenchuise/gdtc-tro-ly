@@ -1,0 +1,21 @@
+// Cloudflare Worker "gdtc-tro-ly" (tự build từ repo này qua Workers Builds).
+// - assets: phát toàn bộ trang tĩnh từ thư mục gốc, y như trước (các tệp không phát ra ngoài: .assetsignore).
+// - main + ROOMS: chỉ phục vụ /api/co-vua/… (phòng Cờ Vua online mã 4 số, Durable Object ChessRoom).
+// Việc gửi kết quả tự tập KHÔNG đi qua đây (đi thẳng Google Apps Script) — không bị ảnh hưởng.
+// Thư mục worker/ còn một Worker riêng cũ (gdtc-ket-qua, có wrangler.toml riêng) — không liên quan tệp này.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gdtc-tro-ly",
+  "main": "worker/co-vua.js",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "ChessRoom" }]
+  },
+  // Durable Object kiểu SQLite: dùng được ở gói Workers miễn phí.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ChessRoom"] }],
+  "observability": { "enabled": true }
+}

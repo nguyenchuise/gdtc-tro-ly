@@ -1,0 +1,11 @@
+# Tệp/thư mục KHÔNG phát ra ngoài qua Cloudflare Worker gdtc-tro-ly (wrangler.jsonc → assets).
+.git
+.github
+.claude
+.wrangler
+node_modules
+worker
+tools
+wrangler.jsonc
+.assetsignore
+.gitignore

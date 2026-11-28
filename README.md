@@ -161,6 +161,43 @@ hình mẫu, chạy sẵn động tác máy chấm và đánh dấu "Máy chấm
 Thứ tự tab trong mỗi bài: **1. Sách · 2. Video · 3. Hướng dẫn · 4. Tự tập**; mở bài mặc định vào tab Sách.
 Giao diện ưu tiên điện thoại và iPad dùng ngoài sân trường: nút "Bật camera" luôn nổi ở mép dưới khi xem hình mẫu.
 
+## 4b. Cờ Vua (tab riêng, `#co-vua`)
+
+Tab **Cờ Vua** (thanh dưới cạnh *Trang chủ*; trên máy tính ở góc phải đầu trang). Mã riêng trong `js/chess/` và
+`css/chess.css`, **chỉ nạp khi mở tab** — không ảnh hưởng các phần khác.
+
+- **Luật cờ:** [chess.js](https://github.com/jhlywa/chess.js) 1.4.0 (BSD-2, để sẵn ở `vendor/chess-1.4.0.js`): đi hợp lệ,
+  nhập thành, bắt tốt qua đường, phong cấp (bảng chọn Hậu / Xe / Tượng / Mã), chiếu, chiếu hết, hoà (pat, lặp 3 lần,
+  luật 50 nước, không đủ quân).
+- **Bàn cờ** (`js/chess/board.js`): chạm chọn quân → chấm gợi ý ô đi được → chạm ô để đi (không kéo-thả, chạy mượt cả
+  trong Zalo). Tô nước vừa đi, ô Vua đỏ khi bị chiếu, quân trượt nhẹ khi đi, tự xoay bàn theo phe. Hình quân bộ
+  *cburnett* (Colin M.L. Burnett, GPLv2+ / CC BY-SA 3.0) trong `css/chess-pieces.css`.
+- **Chơi với máy** (`js/chess/engine.js`, chạy trong Web Worker `engine-worker.js` — không đơ giao diện, không tốn
+  máy chủ): Minimax + Alpha-Beta + bảng điểm vị trí quân + tìm tiếp nước ăn quân. Chọn **Quân Trắng / Quân Đen** và
+  mức **Dễ** (tính 1 nước, 30% nước ngẫu nhiên), **Trung bình** (tính 3 nước), **Khó** (tính sâu dần, tối đa ~1,5 giây
+  mỗi nước). Nút **Đi lại** (lùi cả nước của máy) và **Chơi ván mới**. Ván đang chơi được nhớ trên máy em.
+- **Chơi với bạn (online, mã phòng 4 số)** (`js/chess/online.js` ↔ `worker/co-vua.js`): không cần đăng nhập.
+  - Người tạo bấm **Tạo phòng** → nhận mã 4 số (cầm Trắng), có nút **Sao chép mã** và **Sao chép link mời**
+    (`#co-vua/vao/4829` — mở ra là điền sẵn mã).
+  - Người vào nhập mã → **Vào phòng** → ván bắt đầu ngay (cầm Đen, bàn tự xoay).
+  - Nước đi đồng bộ qua **WebSocket** tới một **Cloudflare Durable Object** cho mỗi phòng; máy chủ kiểm luật lại
+    bằng chess.js (không gian lận được). Có báo đang chờ đối thủ, đến lượt ai, đối thủ mất kết nối; nút
+    **Xin hoà / Đồng ý hoà / Đầu hàng**. Tải lại trang vẫn vào lại đúng phòng, đúng phe (vé lưu trong trình duyệt).
+  - **Tự dọn phòng:** ván xong → xoá sau 10 phút; chờ người vào quá 1 giờ, hoặc 2 giờ không ai đi → xoá.
+  - Trang mở từ GitHub Pages cũng chơi online được: nó gọi sang Worker `gdtc-tro-ly.nguyenthuyquyanh.workers.dev`.
+- **Không đụng tới việc gửi kết quả tự tập** (vẫn đi thẳng Google Apps Script như cũ).
+
+**Cloudflare Worker `gdtc-tro-ly`** (tự build từ repo): cấu hình ở `wrangler.jsonc` gốc repo — vẫn phát toàn bộ
+trang tĩnh như trước (`assets`, các thư mục không phát ra ngoài ghi trong `.assetsignore`) và thêm Durable Object
+`ChessRoom` (kiểu SQLite, dùng được ở gói miễn phí). Lệnh deploy để mặc định `npx wrangler deploy`.
+Kiểm tra máy chủ cờ: mở `…workers.dev/api/co-vua/suc-khoe` → `{"ok":true,"rooms":true}`.
+
+Chạy thử cả phần online trên máy (cần Node 18+):
+```bash
+npx wrangler dev --port 8787
+```
+Mở `http://localhost:8787/#co-vua` ở hai cửa sổ trình duyệt.
+
 ## 5. Chạy thử trên máy
 
 ```bash
@@ -193,6 +230,11 @@ js/teacher.js         Trang giáo viên: tình trạng, trình soạn, đăng l�
 js/teacher-gate.js    Ô nhập mã vào trang giáo viên
 js/data.js            Nạp exercises.json + media.json + bản nháp
 js/ai-chat.js         (Phase 2, chưa dùng) chỗ để sẵn cho hỏi đáp AI
+js/chess/            Tab Cờ Vua: chess-app.js (giao diện), board.js (bàn cờ), engine.js + engine-worker.js (máy chơi), online.js (phòng 4 số)
+css/chess.css         Giao diện Cờ Vua (+ css/chess-pieces.css: hình quân cờ)
+vendor/chess-1.4.0.js Thư viện luật cờ chess.js (BSD-2)
+worker/co-vua.js      Cloudflare Worker gdtc-tro-ly: phát trang tĩnh + phòng Cờ Vua (Durable Object)
+wrangler.jsonc        Cấu hình Worker gdtc-tro-ly (assets + Durable Object ChessRoom)
 data/exercises.json   Toàn bộ nội dung
 data/media.json       Sinh tự động khi deploy từ media/sach/
 media/sach/<id>/      Ảnh trang sách theo bài

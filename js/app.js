@@ -542,11 +542,13 @@ function showDraftBanner() {
 async function route() {
   const h = decodeURIComponent(location.hash.slice(1));
   const teacher = h.startsWith('giao-vien');
+  const chess = h.startsWith('co-vua');
   showDraftBanner();
-  $('#home-view').hidden = teacher;
+  $('#home-view').hidden = teacher || chess;
   $('#teacher-view').hidden = !teacher;
+  $('#chess-view').hidden = !chess;
   $$('[data-nav]').forEach((a) => {
-    const on = a.dataset.nav === (teacher ? 'teacher' : 'home');
+    const on = a.dataset.nav === (teacher ? 'teacher' : chess ? 'chess' : 'home');
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   if (teacher) {
@@ -557,6 +559,20 @@ async function route() {
     const { renderTeacher } = await import('./teacher.js');
     renderTeacher(view, h.split('/')[1] || null);
     showDraftBanner();
+    return;
+  }
+  if (chess) {
+    // Tab Cờ Vua: nạp riêng khi mở, không ảnh hưởng các phần khác.
+    closeLesson({ fromRoute: true });
+    document.title = 'Cờ Vua — GDTC Trợ lý tập luyện';
+    window.scrollTo(0, 0);
+    try {
+      const { renderChess } = await import('./chess/chess-app.js');
+      renderChess($('#chess-view'), h.split('/').slice(1));
+    } catch (err) {
+      console.error(err);
+      $('#chess-view').innerHTML = '<div class="container"><p>Chưa mở được Cờ Vua. Em tải lại trang thử nhé.</p></div>';
+    }
     return;
   }
   document.title = 'GDTC Trợ lý tập luyện';
