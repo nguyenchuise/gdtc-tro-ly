@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.34.1] - 2026-11-28: Ô tìm kiếm không còn tràn khung trên điện thoại hẹp
+
+### Sửa
+- Trên điện thoại hẹp (~360px) hoặc khi trình duyệt phóng to chữ, ô tìm kiếm và hàng từ khoá "Thử:" bị **tràn ra ngoài
+  màn hình** (nút Tìm bị che). Nay từ khoá nhỏ gọn, tự xuống dòng, luôn nằm trong khung; ô tìm kiếm vừa khung.
+- Dải *Tự tập với camera*: nút "Thử bài Dang tay" thành mũi tên tròn trên màn hẹp (cả dải vẫn bấm được), chữ không bị ép.
+- Khối *Chia sẻ app* gọn hơn trên màn hẹp.
+- Tên app **"Trợ lý tập luyện" luôn nằm trên một hàng** ở đầu trang (trước đây xuống 2 dòng trên màn hẹp): chữ tự co theo
+  bề ngang màn hình, logo / nút Nhạc / nút Cờ Vua gọn lại một chút.
+
 ## [0.34.0] - 2026-11-28: Nút Cờ Vua nổi bật, trang chủ gọn trên điện thoại, chia sẻ app bằng QR
 
 ### Thêm
