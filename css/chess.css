@@ -113,3 +113,71 @@
 .cv-moves .cv-moves__empty { display: block; color: var(--muted); background: none; }
 .cv-moves .cv-moves__empty::before { content: none; }
 .cv-hint { margin: 0; }
+
+/* Nút tròn nhỏ (chia sẻ) cạnh chọn chế độ */
+.cv-iconbtn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--brand-100);
+  background: var(--surface); color: var(--brand-ink); cursor: pointer; box-shadow: var(--clay); }
+.cv-iconbtn:active { box-shadow: var(--clay-press); }
+.cv-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; margin-right: 6px; vertical-align: -1px; }
+.cv-dot--w { background: #fff; }
+.cv-dot--b { background: #222; }
+.chip[aria-pressed="true"] .cv-dot--w { border-color: #fff; }
+
+/* Ô nhập tên (chơi với bạn) */
+.cv-name { margin-bottom: 10px; }
+.cv-req { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--achieve); }
+.cv-name-input { width: 100%; min-height: 48px; border: 2px solid var(--line); border-radius: var(--radius-md); padding: 0 14px; font: inherit; font-size: 1.05rem; font-weight: 600; }
+.cv-name-input:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 3px var(--brand-100); }
+.cv-name-input.is-invalid { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad-bg); }
+.cv-code-input::placeholder { letter-spacing: 0; font-size: 1rem; font-weight: 600; }
+.cv-lobby__box--create { border-style: solid; border-color: var(--line); }
+.cv-lobby__box--create .btn { justify-self: start; }
+
+/* Pháo giấy chúc mừng */
+.cv-confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 80; }
+.cv-over__box--win { animation: cv-pop .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+.cv-over__box--win .cv-over__title { color: var(--achieve); font-size: 1.5rem; }
+@keyframes cv-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Điện thoại: gọn để thấy bàn cờ + điều khiển trong một màn hình ---------- */
+@media (max-width: 759px) {
+  .cv { padding-top: 8px; padding-bottom: 12px; }
+  .cv-title { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cv-head { flex-wrap: nowrap; gap: 8px; margin-bottom: 6px; }
+  .cv-mode { flex: 1 1 auto; max-width: none; padding: 3px; border-radius: 22px; }
+  .cv-mode .seg__btn { min-height: 38px; font-size: .9rem; }
+  .cv-iconbtn { width: 42px; height: 42px; }
+  .cv-layout { gap: 8px; }
+  .cv-play { width: min(100%, max(260px, calc(100svh - 310px))); min-width: 0; }
+  .cv-bar { min-height: 30px; padding: 2px 8px; font-size: .86rem; gap: 6px; }
+  .cv-bar__dot { width: 13px; height: 13px; }
+  .cv-p--mini { width: 16px; height: 16px; margin-left: -4px; }
+  .cv-board { border-radius: 8px; box-shadow: 0 0 0 2px #6b4f2e, var(--shadow); }
+  .cv-status { margin-top: 4px; font-size: .92rem; min-height: 1.4em; }
+  .cv-side { gap: 8px; }
+  .cv-card { padding: 8px 10px; border-radius: 16px; border-width: 1.5px; }
+  .cv-panel[data-panel="pve"] { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; align-items: center; }
+  .cv-panel[data-panel="pve"][hidden] { display: none; }
+  .cv-field { margin: 0; display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .cv-field .cv-label { margin: 0; font-size: .68rem; flex: none; width: 3.6em; }
+  .cv-chips { gap: 4px; flex-wrap: nowrap; min-width: 0; }
+  .cv-chips .chip { min-height: 38px; padding: 0 9px; font-size: .84rem; white-space: nowrap; }
+  .cv-panel[data-panel="pve"] .cv-actions { display: contents; }
+  .cv-panel[data-panel="pve"] [data-act="undo"] { grid-column: 2; grid-row: 1; }
+  .cv-panel[data-panel="pve"] [data-act="new"] { grid-column: 2; grid-row: 2; }
+  .cv-actions .btn { min-height: 40px; padding: 0 10px; font-size: .88rem; }
+  .cv-moves-card summary { min-height: 28px; font-size: .9rem; }
+  .cv-lobby { gap: 8px; }
+  .cv-lobby__box { padding: 8px 10px; gap: 6px; }
+  .cv-h { font-size: .95rem; margin: 0; }
+  .cv-code-input { min-height: 46px; font-size: 1.35rem; }
+  .cv-name-input { min-height: 44px; }
+  .cv-name { margin-bottom: 8px; }
+  .cv-room { margin-bottom: 6px; gap: 6px 10px; }
+  .cv-code { font-size: 1.8rem; }
+  .cv-room__btns .btn { min-height: 38px; padding: 0 10px; font-size: .82rem; }
+  .cv-lead { margin: 6px 0 0; }
+  .cv-alert, .cv-note { margin-bottom: 6px; padding: 6px 10px; font-size: .88rem; }
+  .cv-over__box { padding: 14px; }
+  .cv-over__title { font-size: 1.2rem; }
+}

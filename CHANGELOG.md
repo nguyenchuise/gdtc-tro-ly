@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.34.0] - 2026-11-28: Nút Cờ Vua nổi bật, trang chủ gọn trên điện thoại, chia sẻ app bằng QR
+
+### Thêm
+- **Nút "Cờ Vua" nổi bật ở góc trên phải** (cạnh nút Nhạc, cùng hàng tiêu đề) — hiện cả trên điện thoại.
+- **Chia sẻ app**: khối *Chia sẻ app cho bạn bè* ở trang chủ và nút chia sẻ ở tab Cờ Vua → hộp hiện trang giới thiệu có
+  **mã QR**, nút *Chia sẻ qua Zalo, Messenger…* (gửi kèm ảnh QR nếu điện thoại cho phép), *Sao chép link*, *Tải ảnh QR*,
+  *Tải PDF*. Mã QR và link chia sẻ nay trỏ tới **https://gdtc-tro-ly.nguyenthuyquyanh.workers.dev/** (đã làm lại ảnh
+  `media/gioi-thieu/` và kiểm mã QR đọc đúng link).
+- **Cờ Vua – chơi với bạn: bắt buộc nhập tên** khi tạo phòng và khi vào phòng (cả khi mở link mời). Tên hiện trên thanh
+  người chơi, trong thông báo (*"Lan đã vào phòng"*, *"Lan xin hoà"*, *"Đến lượt Lan"*…). Máy nhớ tên cho lần sau.
+- **Hiệu ứng chúc mừng khi thắng** (chơi với máy và chơi với bạn): pháo giấy rơi khắp màn hình, đoạn nhạc "ta-da" ngắn,
+  rung nhẹ, hộp *🏆 Em thắng rồi!* bật ra. Chỉ chúc mừng lúc vừa thắng (mở lại ván cũ thì không).
+
+### Thay đổi
+- **Tab Cờ Vua gọn trên điện thoại**: chọn chế độ + nút chia sẻ một hàng; bảng *Em cầm / Mức / Đi lại / Ván mới* còn
+  2 hàng; danh sách nước đi thu gọn sẵn; sảnh *Với bạn* hiện ô tên + mã phòng ngay đầu màn hình. Bàn cờ và nút điều
+  khiển nằm trọn một màn hình (Pixel 7) — không phải cuộn.
+- **Trang chủ gọn trên điện thoại** (trang ngắn từ ~14.000px còn ~2.000px): ô tìm kiếm một hàng, gợi ý cuộn ngang,
+  *Tự tập với camera* thành một dải, 4 ô Lớp 6–9 một hàng, thẻ bài nhỏ gọn; danh sách *Tất cả bài tập* mở ra chỉ hiện
+  4 khối Lớp 6–9 (chạm để mở) — khi tìm hoặc chọn lớp thì tự mở hết. Máy tính giữ nguyên giao diện.
+
+### Sửa
+- Nút **Nhạc** ở đầu trang bị lệch thấp hơn nút Cờ Vua / Giáo viên (khi mở trên máy tính) — nay thẳng hàng.
+
 ## [0.33.0] - 2026-11-28: Tab Cờ Vua — chơi với máy và chơi online bằng mã phòng 4 số
 
 ### Thêm

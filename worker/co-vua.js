@@ -7,8 +7,8 @@
 // Mỗi phòng là một Durable Object (ChessRoom) đặt tên theo mã 4 số. Phòng giữ thế cờ + danh sách nước đi,
 // kiểm luật bằng chess.js (không gian lận được) và đẩy nước đi cho hai bên qua WebSocket.
 //
-//   POST /api/co-vua/tao                → { code, token, color: 'w' }       tạo phòng (người tạo cầm Trắng)
-//   POST /api/co-vua/vao   { code }     → { code, token, color: 'b' }       vào phòng (cầm Đen, ván bắt đầu)
+//   POST /api/co-vua/tao   { name }         → { code, token, color: 'w' }   tạo phòng (người tạo cầm Trắng)
+//   POST /api/co-vua/vao   { code, name }   → { code, token, color: 'b' }   vào phòng (cầm Đen, ván bắt đầu)
 //   GET  /api/co-vua/phong/<code>?token=…   (WebSocket)                      nhận / gửi nước đi
 //
 // Tin nhắn WebSocket (JSON): người chơi gửi { t: 'move', from, to, promotion?, ply } · 'draw-offer' ·
@@ -35,6 +35,8 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 const token = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
 const validCode = (c) => /^\d{4}$/.test(String(c || ''));
+/** Tên người chơi: bỏ kí tự điều khiển / thẻ HTML, tối đa 20 kí tự. */
+const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 
 export default {
   async fetch(req, env) {
@@ -46,18 +48,21 @@ export default {
     const room = (code) => env.ROOMS.get(env.ROOMS.idFromName(`phong-${code}`));
     try {
       if (op === 'tao' && req.method === 'POST') {
+        const { name } = await req.json().catch(() => ({}));
+        if (!cleanName(name)) return json({ error: 'Em nhập tên trước nhé.' }, 400);
         // Thử ngẫu nhiên các mã 1000–9999 tới khi gặp phòng trống.
         for (let i = 0; i < 30; i++) {
           const code = String(1000 + Math.floor(Math.random() * 9000));
-          const r = await room(code).claim(code);
+          const r = await room(code).claim(code, cleanName(name));
           if (r.ok) return json({ code, token: r.token, color: 'w' });
         }
         return json({ error: 'Đang có quá nhiều phòng, em thử lại sau ít phút nhé.' }, 503);
       }
       if (op === 'vao' && req.method === 'POST') {
-        const { code } = await req.json().catch(() => ({}));
+        const { code, name } = await req.json().catch(() => ({}));
         if (!validCode(code)) return json({ error: 'Mã phòng gồm 4 chữ số.' }, 400);
-        const r = await room(code).join();
+        if (!cleanName(name)) return json({ error: 'Em nhập tên trước nhé.' }, 400);
+        const r = await room(code).join(cleanName(name));
         return r.error ? json(r, 404) : json({ code, token: r.token, color: 'b' });
       }
       if (op === 'phong' && validCode(parts[3])) {
@@ -113,12 +118,12 @@ export class ChessRoom extends DurableObject {
   }
 
   /** Giữ chỗ phòng nếu đang trống (gọi khi tạo phòng). */
-  async claim(code) {
+  async claim(code, name = 'Bạn') {
     const r = await this.load();
     if (r && !this.expired(r)) return { ok: false };
     if (r) await this.wipe();
     this.room = {
-      code, w: token(), b: null, moves: [], status: 'waiting', result: null, reason: null,
+      code, w: token(), b: null, names: { w: name, b: '' }, moves: [], status: 'waiting', result: null, reason: null,
       drawOffer: null, created: Date.now(), updated: Date.now(),
     };
     await this.save(WAIT_TTL);
@@ -126,11 +131,12 @@ export class ChessRoom extends DurableObject {
   }
 
   /** Người thứ hai vào phòng: cầm Đen, ván bắt đầu ngay. */
-  async join() {
+  async join(name = 'Bạn') {
     const r = await this.load();
     if (!r || this.expired(r)) return { error: 'Không tìm thấy phòng này (có thể đã hết hạn). Em kiểm tra lại mã nhé.' };
     if (r.b) return { error: 'Phòng này đã đủ 2 người.' };
     r.b = token();
+    r.names = { ...(r.names || { w: 'Bạn' }), b: name };
     r.status = 'playing';
     await this.save(IDLE_TTL);
     this.broadcast();
@@ -162,7 +168,7 @@ export class ChessRoom extends DurableObject {
   stateFor(you) {
     const r = this.room;
     return {
-      t: 'state', code: r.code, you, moves: r.moves, status: r.status, result: r.result, reason: r.reason,
+      t: 'state', code: r.code, you, names: r.names || { w: '', b: '' }, moves: r.moves, status: r.status, result: r.result, reason: r.reason,
       drawOffer: r.drawOffer, online: this.online(),
     };
   }
@@ -215,7 +221,7 @@ export class ChessRoom extends DurableObject {
     } else if (msg.t === 'draw-decline') {
       if (r.drawOffer !== other) return reply();
       r.drawOffer = null;
-      this.note(other, 'Bạn chưa đồng ý hoà. Mình đánh tiếp nhé!');
+      this.note(other, `${r.names?.[color] || 'Bạn'} chưa đồng ý hoà. Mình đánh tiếp nhé!`);
     } else if (msg.t === 'resign') {
       Object.assign(r, { status: 'over', result: color === 'w' ? '0-1' : '1-0', reason: 'resign', drawOffer: null });
     } else if (msg.t === 'leave') {

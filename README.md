@@ -177,6 +177,7 @@ Tab **Cờ Vua** (thanh dưới cạnh *Trang chủ*; trên máy tính ở góc 
   mức **Dễ** (tính 1 nước, 30% nước ngẫu nhiên), **Trung bình** (tính 3 nước), **Khó** (tính sâu dần, tối đa ~1,5 giây
   mỗi nước). Nút **Đi lại** (lùi cả nước của máy) và **Chơi ván mới**. Ván đang chơi được nhớ trên máy em.
 - **Chơi với bạn (online, mã phòng 4 số)** (`js/chess/online.js` ↔ `worker/co-vua.js`): không cần đăng nhập.
+  - Phải **nhập tên** trước khi tạo / vào phòng (tên hiện cho bạn cùng chơi thấy; máy nhớ cho lần sau).
   - Người tạo bấm **Tạo phòng** → nhận mã 4 số (cầm Trắng), có nút **Sao chép mã** và **Sao chép link mời**
     (`#co-vua/vao/4829` — mở ra là điền sẵn mã).
   - Người vào nhập mã → **Vào phòng** → ván bắt đầu ngay (cầm Đen, bàn tự xoay).
@@ -185,7 +186,12 @@ Tab **Cờ Vua** (thanh dưới cạnh *Trang chủ*; trên máy tính ở góc 
     **Xin hoà / Đồng ý hoà / Đầu hàng**. Tải lại trang vẫn vào lại đúng phòng, đúng phe (vé lưu trong trình duyệt).
   - **Tự dọn phòng:** ván xong → xoá sau 10 phút; chờ người vào quá 1 giờ, hoặc 2 giờ không ai đi → xoá.
   - Trang mở từ GitHub Pages cũng chơi online được: nó gọi sang Worker `gdtc-tro-ly.nguyenthuyquyanh.workers.dev`.
+- **Thắng thì có chúc mừng**: pháo giấy + nhạc ngắn + rung (`js/chess/celebrate.js`).
 - **Không đụng tới việc gửi kết quả tự tập** (vẫn đi thẳng Google Apps Script như cũ).
+
+**Chia sẻ app** (`js/share.js`): nút có thuộc tính `data-share` (khối *Chia sẻ app cho bạn bè* ở trang chủ, nút chia sẻ
+ở tab Cờ Vua) mở hộp hiện trang giới thiệu có mã QR (`media/gioi-thieu/`). Link chia sẻ / mã QR:
+`https://gdtc-tro-ly.nguyenthuyquyanh.workers.dev/` (đổi ở `APP_URL` trong `js/share.js`; làm lại ảnh QR nếu đổi link).
 
 **Cloudflare Worker `gdtc-tro-ly`** (tự build từ repo): cấu hình ở `wrangler.jsonc` gốc repo — vẫn phát toàn bộ
 trang tĩnh như trước (`assets`, các thư mục không phát ra ngoài ghi trong `.assetsignore`) và thêm Durable Object

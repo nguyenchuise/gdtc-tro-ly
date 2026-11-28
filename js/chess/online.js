@@ -31,15 +31,15 @@ async function post(path, body) {
   return data;
 }
 
-export async function createRoom() {
-  const r = await post('tao');
+export async function createRoom(name) {
+  const r = await post('tao', { name });
   saveRoom(r);
   return r;
 }
-export async function joinRoom(code) {
+export async function joinRoom(code, name) {
   const mine = savedRoom();
   if (mine && mine.code === code) return mine; // phòng của chính em → vào lại
-  const r = await post('vao', { code });
+  const r = await post('vao', { code, name });
   saveRoom(r);
   return r;
 }

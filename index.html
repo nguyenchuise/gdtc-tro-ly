@@ -39,7 +39,7 @@
       <nav aria-label="Điều hướng chính">
         <button type="button" class="nav-link nav-link--top music-btn" data-music aria-pressed="true" title="Bật / tắt nhạc nền">
           <span class="music-btn__note" aria-hidden="true">♪</span><span>Nhạc</span><span class="music-btn__state hide-sm">Bật</span></button>
-        <a class="nav-link nav-link--top" href="#co-vua" data-nav="chess">
+        <a class="nav-link nav-link--top nav-link--chess" href="#co-vua" data-nav="chess" aria-label="Cờ Vua">
           <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 21h11v-2.2H7zm1.3-3.4h8.6c.1-2.9-.6-5.3-1.7-7.6-.9-1.9-2.4-3.4-4.3-4.3L10.2 4 9 5.9l-.9.2-.6 1.6L5.6 10l.8 1.7 1.6-.5 1.4-1.2.8.4c-1 1.4-1.7 3-1.9 4.6z"/></svg>
           Cờ Vua</a>
         <a class="nav-link nav-link--top" href="#giao-vien" data-nav="teacher">
@@ -138,6 +138,15 @@
             </a>
             <div class="bento__grades" role="group" aria-label="Chọn lớp" id="grade-tiles"></div>
           </div>
+        </section>
+
+        <section class="share-strip" aria-labelledby="share-strip-title">
+          <img class="share-strip__qr" src="media/gioi-thieu/ma-qr.svg" width="56" height="56" alt="" aria-hidden="true">
+          <div class="share-strip__text">
+            <h2 id="share-strip-title">Chia sẻ app cho bạn bè</h2>
+            <p>Mã QR + link, gửi qua Zalo trong một chạm</p>
+          </div>
+          <button type="button" class="btn btn--primary btn--small share-strip__btn" data-share><svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg><span>Chia sẻ</span></button>
         </section>
 
         <div class="chapter-nav" id="chapter-nav" hidden></div>

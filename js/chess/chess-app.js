@@ -4,9 +4,11 @@
 import { Chess } from '../../vendor/chess-1.4.0.js';
 import { Board } from './board.js';
 import { createRoom, joinRoom, connect, savedRoom, forgetRoom } from './online.js';
+import { primeAudio, celebrate } from './celebrate.js';
 
 const Q = new URL(import.meta.url).search; // "?v=…" khi đã đóng dấu phiên bản → tệp phụ cũng lấy đúng bản
 const KEY_PVE = 'gdtc-co-vua-may';
+const KEY_NAME = 'gdtc-co-vua-ten';
 const LEVEL_NAME = { easy: 'Dễ', medium: 'Trung bình', hard: 'Khó' };
 const COLOR_NAME = { w: 'Trắng', b: 'Đen' };
 const PIECE_VI = { N: 'M', B: 'T', R: 'X', Q: 'H', K: 'V' };
@@ -48,9 +50,10 @@ function build(view) {
     <div class="cv-head">
       <h1 id="chess-title" class="cv-title"><span aria-hidden="true">♞</span> Cờ Vua</h1>
       <div class="seg cv-mode" role="group" aria-label="Chế độ chơi">
-        <button type="button" class="seg__btn" data-mode="pve" aria-pressed="true">Chơi với máy</button>
-        <button type="button" class="seg__btn" data-mode="online" aria-pressed="false">Chơi với bạn</button>
+        <button type="button" class="seg__btn" data-mode="pve" aria-pressed="true">🤖 Với máy</button>
+        <button type="button" class="seg__btn" data-mode="online" aria-pressed="false">👥 Với bạn</button>
       </div>
+      <button type="button" class="cv-iconbtn" data-share aria-label="Chia sẻ app" title="Chia sẻ app"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg></button>
     </div>
     <div class="cv-layout">
       <div class="cv-play">
@@ -64,12 +67,12 @@ function build(view) {
       </div>
       <div class="cv-side">
         <section class="cv-card cv-panel" data-panel="pve" aria-label="Chơi với máy">
-          <div class="cv-field"><span class="cv-label">Em cầm quân</span>
+          <div class="cv-field"><span class="cv-label">Em cầm</span>
             <div class="cv-chips" role="group" aria-label="Chọn phe">
-              <button type="button" class="chip chip--sm" data-side="w">Quân Trắng</button>
-              <button type="button" class="chip chip--sm" data-side="b">Quân Đen</button>
+              <button type="button" class="chip chip--sm" data-side="w"><span class="cv-dot cv-dot--w" aria-hidden="true"></span>Trắng</button>
+              <button type="button" class="chip chip--sm" data-side="b"><span class="cv-dot cv-dot--b" aria-hidden="true"></span>Đen</button>
             </div></div>
-          <div class="cv-field"><span class="cv-label">Mức độ</span>
+          <div class="cv-field"><span class="cv-label">Mức</span>
             <div class="cv-chips" role="group" aria-label="Mức độ khó">
               <button type="button" class="chip chip--sm" data-level="easy">Dễ</button>
               <button type="button" class="chip chip--sm" data-level="medium">Trung bình</button>
@@ -77,11 +80,11 @@ function build(view) {
             </div></div>
           <div class="cv-actions">
             <button type="button" class="btn btn--ghost btn--small" data-act="undo">↶ Đi lại</button>
-            <button type="button" class="btn btn--primary btn--small" data-act="new">Chơi ván mới</button>
+            <button type="button" class="btn btn--primary btn--small" data-act="new">Ván mới</button>
           </div>
         </section>
         <section class="cv-card cv-panel" data-panel="online" aria-label="Chơi với bạn" hidden></section>
-        <details class="cv-card cv-moves-card" open>
+        <details class="cv-card cv-moves-card" ${window.matchMedia?.('(min-width: 900px)').matches ? 'open' : ''}>
           <summary>Các nước đã đi</summary>
           <ol class="cv-moves" aria-label="Các nước đã đi"></ol>
           <p class="cv-hint small muted">Kí hiệu: M = Mã, T = Tượng, X = Xe, H = Hậu, V = Vua, x = ăn quân, + = chiếu, # = chiếu hết, O-O = nhập thành.<br>Hình quân cờ: bộ “cburnett” của Colin M.L. Burnett (CC BY-SA 3.0).</p>
@@ -105,6 +108,9 @@ function build(view) {
   };
   const on = { room: null, conn: null, state: null, game: new Chess(), link: 'idle', note: '', error: '', prefill: '' };
   let mode = 'pve';
+  const seenOver = { pve: undefined, online: undefined }; // để chỉ chúc mừng khi VỪA thắng (không phải lúc mở lại ván cũ)
+  const myName = () => { const v = store.get(KEY_NAME); return typeof v === 'string' ? v : ''; };
+  const cleanName = (s) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
 
   const game = () => (mode === 'pve' ? pve.game : on.game);
   const board = new Board($('.cv-board-el'), {
@@ -163,6 +169,7 @@ function build(view) {
     update({ animate: move });
   }
   function pveMove(m) {
+    primeAudio();
     try { pve.game.move(m); } catch { board.render(); return; }
     board.last = { from: m.from, to: m.to };
     savePve();
@@ -200,6 +207,7 @@ function build(view) {
   function onlineMove(m) {
     const s = on.state;
     const ply = on.game.history().length;
+    primeAudio();
     try { on.game.move(m); } catch { board.render(); return; }
     board.last = { from: m.from, to: m.to };
     on.conn?.send({ t: 'move', from: m.from, to: m.to, promotion: m.promotion, ply });
@@ -219,7 +227,10 @@ function build(view) {
     const u = s.moves[s.moves.length - 1];
     board.last = u ? { from: u.slice(0, 2), to: u.slice(2, 4) } : null;
     if (!prev || prev.you !== s.you) board.flipped = s.you === 'b'; // người vào cầm Đen → xoay bàn
-    if (prev?.status === 'waiting' && s.status === 'playing') { on.note = 'Bạn đã vào phòng. Bắt đầu thôi!'; navigator.vibrate?.([60, 40, 60]); }
+    if (prev?.status === 'waiting' && s.status === 'playing') {
+      on.note = `${s.names?.[s.you === 'w' ? 'b' : 'w'] || 'Bạn'} đã vào phòng. Bắt đầu thôi!`;
+      navigator.vibrate?.([60, 40, 60]);
+    }
     if (animate && s.status === 'playing') navigator.vibrate?.(30);
     on.state = s;
     on.error = '';
@@ -230,6 +241,7 @@ function build(view) {
     on.room = room;
     on.state = null;
     on.game = new Chess();
+    seenOver.online = undefined;
     board.last = null;
     board.flipped = room.color === 'b';
     on.conn = connect(room, {
@@ -240,16 +252,35 @@ function build(view) {
     });
     update();
   }
+  /** Lấy tên em vừa nhập (bắt buộc khi tạo / vào phòng). Thiếu tên thì báo và đưa con trỏ vào ô tên. */
+  function takeName() {
+    const input = onlinePanel.querySelector('#cv-name');
+    const name = cleanName(input ? input.value : myName());
+    if (!name) {
+      on.error = 'Em nhập tên trước nhé (để bạn biết ai đang chơi).';
+      renderOnlinePanel();
+      const i = onlinePanel.querySelector('#cv-name');
+      i?.classList.add('is-invalid');
+      i?.focus();
+      return null;
+    }
+    store.set(KEY_NAME, name);
+    return name;
+  }
   async function doCreate(btn) {
+    const name = takeName();
+    if (!name) return;
     btn.disabled = true; on.error = '';
-    try { startConn(await createRoom()); } catch (e) { on.error = e.message; update(); } finally { btn.disabled = false; }
+    try { startConn(await createRoom(name)); } catch (e) { on.error = e.message; update(); } finally { btn.disabled = false; }
   }
   async function doJoin(code, btn) {
     code = String(code || '').replace(/\D/g, '');
+    const name = takeName();
+    if (!name) { on.prefill = code; return; }
     if (!/^\d{4}$/.test(code)) { on.error = 'Mã phòng gồm đúng 4 chữ số.'; renderOnlinePanel(); return; }
     if (btn) btn.disabled = true;
     on.error = '';
-    try { startConn(await joinRoom(code)); } catch (e) { on.error = e.message; on.prefill = code; update(); } finally { if (btn) btn.disabled = false; }
+    try { startConn(await joinRoom(code, name)); } catch (e) { on.error = e.message; on.prefill = code; update(); } finally { if (btn) btn.disabled = false; }
   }
   function leaveRoom() {
     const c = on.conn;
@@ -281,25 +312,33 @@ function build(view) {
     const err = on.error ? `<p class="cv-alert" role="alert">${esc(on.error)}</p>` : '';
     if (!r) {
       onlinePanel.innerHTML = `
-        <p class="cv-lead">Chơi với bạn ở máy khác. Không cần đăng nhập.</p>
+        <div class="cv-name">
+          <label class="cv-label" for="cv-name">Tên của em <span class="cv-req">(bắt buộc)</span></label>
+          <input id="cv-name" class="cv-name-input" maxlength="20" autocomplete="nickname" enterkeyhint="done"
+            placeholder="Ví dụ: Minh Anh 7A" value="${esc(on.nameDraft ?? myName())}">
+        </div>
         ${err}
         <div class="cv-lobby">
-          <div class="cv-lobby__box">
-            <h2 class="cv-h">Tạo phòng mới</h2>
-            <p class="small muted">Em cầm quân Trắng, gửi mã 4 số cho bạn.</p>
-            <button type="button" class="btn btn--primary" data-act="create">Tạo phòng</button>
-          </div>
           <form class="cv-lobby__box" data-form="join">
-            <h2 class="cv-h">Vào phòng của bạn</h2>
-            <label class="small muted" for="cv-code">Nhập mã phòng (4 số) — em cầm quân Đen.</label>
+            <h2 class="cv-h">Vào phòng của bạn <span class="small muted">· cầm Đen</span></h2>
             <div class="cv-join">
               <input id="cv-code" class="cv-code-input" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"
-                placeholder="____" value="${esc(on.prefill)}" aria-label="Mã phòng 4 số">
+                placeholder="Mã 4 số" value="${esc(on.prefill)}" aria-label="Mã phòng 4 số">
               <button type="submit" class="btn btn--primary">Vào phòng</button>
             </div>
           </form>
-        </div>`;
-      if (on.prefill) setTimeout(() => onlinePanel.querySelector('button[type="submit"]')?.focus({ preventScroll: true }), 50);
+          <div class="cv-lobby__box cv-lobby__box--create">
+            <h2 class="cv-h">Hoặc tạo phòng mới <span class="small muted">· cầm Trắng</span></h2>
+            <button type="button" class="btn btn--ghost" data-act="create">＋ Tạo phòng</button>
+          </div>
+        </div>
+        <p class="small muted cv-lead">Không cần đăng nhập. Gửi mã 4 số hoặc link mời cho bạn ở máy khác.</p>`;
+      if (on.prefill) {
+        setTimeout(() => {
+          const n = onlinePanel.querySelector('#cv-name');
+          (n && !n.value.trim() ? n : onlinePanel.querySelector('button[type="submit"]'))?.focus({ preventScroll: true });
+        }, 50);
+      }
       return;
     }
     const code = r.code;
@@ -317,14 +356,15 @@ function build(view) {
     const other = s.you === 'w' ? 'b' : 'w';
     let body = '';
     if (s.status === 'waiting') {
-      body = `<p class="cv-wait"><span class="cv-dots" aria-hidden="true"></span> Đang chờ bạn vào phòng…</p>
+      body = `<p class="cv-wait"><span class="cv-dots" aria-hidden="true"></span> ${esc(s.names?.[s.you] || 'Em')} ơi, đang chờ bạn vào phòng…</p>
         <p class="small muted">Gửi mã <b>${code}</b> hoặc link mời cho bạn. Bạn vào là ván bắt đầu ngay.</p>
         <div class="cv-actions"><button type="button" class="btn btn--ghost btn--small btn--danger-text" data-act="leave">Huỷ phòng</button></div>`;
     } else if (s.status === 'playing') {
       const offerIn = s.drawOffer === other;
       const offerOut = s.drawOffer === s.you;
-      body = `${s.online[other] ? '' : '<p class="cv-alert cv-alert--soft">Bạn đang mất kết nối. Ván vẫn được giữ nguyên, chờ bạn quay lại nhé.</p>'}
-        ${offerIn ? `<div class="cv-offer" role="alert"><p><b>Bạn xin hoà.</b> Em đồng ý không?</p>
+      const oppName = esc(s.names?.[other] || 'Bạn');
+      body = `${s.online[other] ? '' : `<p class="cv-alert cv-alert--soft">${oppName} đang mất kết nối. Ván vẫn được giữ nguyên, chờ bạn quay lại nhé.</p>`}
+        ${offerIn ? `<div class="cv-offer" role="alert"><p><b>${oppName} xin hoà.</b> Em đồng ý không?</p>
           <div class="cv-actions"><button type="button" class="btn btn--primary btn--small" data-act="draw-accept">Đồng ý hoà</button>
           <button type="button" class="btn btn--ghost btn--small" data-act="draw-decline">Đánh tiếp</button></div></div>` : ''}
         <div class="cv-actions">
@@ -371,7 +411,8 @@ function build(view) {
     const result = ctx.result || (reason === 'checkmate' ? (g.turn() === 'w' ? '0-1' : '1-0') : '1/2-1/2');
     const winner = result === '1-0' ? 'w' : result === '0-1' ? 'b' : null;
     const why = {
-      checkmate: 'Chiếu hết!', resign: winner ? `${COLOR_NAME[winner === 'w' ? 'b' : 'w']} đầu hàng.` : '', left: 'Một bên đã rời phòng.',
+      checkmate: 'Chiếu hết!', resign: winner ? `${ctx.names?.[winner === 'w' ? 'b' : 'w'] || COLOR_NAME[winner === 'w' ? 'b' : 'w']} đầu hàng.` : '',
+      left: 'Một bên đã rời phòng.',
       stalemate: 'Hết nước đi (hoà pat).', insufficient: 'Không đủ quân để chiếu hết.', repetition: 'Lặp lại thế cờ 3 lần.',
       fifty: 'Luật 50 nước.', agreed: 'Hai bên đồng ý hoà.',
     }[reason] || '';
@@ -379,10 +420,11 @@ function build(view) {
     if (!winner) { title = 'Hoà cờ'; mood = 'draw'; }
     else if (ctx.me) {
       const win = winner === ctx.me;
-      title = win ? 'Em thắng rồi! 🎉' : ctx.vsAi ? 'Máy thắng ván này' : 'Bạn thắng ván này';
+      title = win ? '🏆 Em thắng rồi!' : ctx.vsAi ? 'Máy thắng ván này' : `${ctx.oppName || 'Bạn'} thắng ván này`;
       mood = win ? 'win' : 'lose';
     } else { title = `${COLOR_NAME[winner]} thắng`; mood = 'win'; }
-    const tip = mood === 'lose' ? (ctx.vsAi ? 'Không sao, thử lại hoặc chọn mức dễ hơn nhé!' : 'Không sao, mình làm ván khác nhé!') : '';
+    const tip = mood === 'lose' ? (ctx.vsAi ? 'Không sao, thử lại hoặc chọn mức dễ hơn nhé!' : 'Không sao, mình làm ván khác nhé!')
+      : mood === 'win' ? (ctx.vsAi ? 'Giỏi quá! Thử mức khó hơn xem sao?' : 'Chúc mừng nhà vô địch!') : '';
     return { title, why, mood, tip };
   }
 
@@ -391,6 +433,10 @@ function build(view) {
     $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     $('[data-panel="pve"]').hidden = mode !== 'pve';
     onlinePanel.hidden = mode !== 'online';
+    // Sảnh "Với bạn" (chưa vào phòng): ẩn bàn cờ trống để ô nhập tên + mã phòng hiện ngay đầu màn hình
+    const lobby = mode === 'online' && !on.room;
+    $('.cv-play').hidden = lobby;
+    $('.cv-moves-card').hidden = lobby;
     $$('[data-side]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.side === pve.side)));
     $$('[data-level]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === pve.level)));
     if (mode === 'pve') board.flipped = pve.side === 'b';
@@ -401,27 +447,34 @@ function build(view) {
     const playing = mode === 'pve' ? !g.isGameOver() : on.state?.status === 'playing';
     if (mode === 'pve') {
       bar($('[data-bar="top"]'), opp, 'Máy', `· ${LEVEL_NAME[pve.level]}`, playing && turn === opp, pve.thinking ? ' <span class="cv-think">đang nghĩ…</span>' : '');
-      bar($('[data-bar="bottom"]'), me, 'Em', `· Quân ${COLOR_NAME[me]}`, playing && turn === me);
+      bar($('[data-bar="bottom"]'), me, 'Em', `· ${COLOR_NAME[me]}`, playing && turn === me);
     } else {
       const s = on.state;
       const oppOn = s ? s.online[opp] : false;
       const oppJoined = s && s.status !== 'waiting';
-      bar($('[data-bar="top"]'), opp, 'Bạn', `· Quân ${COLOR_NAME[opp]}`, playing && turn === opp,
-        oppJoined ? ` <span class="cv-pres ${oppOn ? 'is-on' : ''}">${oppOn ? 'đang online' : 'mất kết nối'}</span>` : '');
-      bar($('[data-bar="bottom"]'), me, 'Em', `· Quân ${COLOR_NAME[me]}`, playing && turn === me);
+      bar($('[data-bar="top"]'), opp, oppJoined ? s.names?.[opp] || 'Bạn' : 'Đang chờ bạn…', `· ${COLOR_NAME[opp]}`, playing && turn === opp,
+        oppJoined ? ` <span class="cv-pres ${oppOn ? 'is-on' : ''}" title="${oppOn ? 'đang online' : 'mất kết nối'}">${oppOn ? '● online' : '● mất kết nối'}</span>` : '');
+      bar($('[data-bar="bottom"]'), me, s?.names?.[me] ? `${s.names[me]} (em)` : 'Em', `· ${COLOR_NAME[me]}`, playing && turn === me);
     }
 
     // dòng trạng thái
     let st = '';
+    const oppName = on.state?.names?.[opp] || 'Bạn';
     const over = mode === 'pve' ? overText(g, { me, vsAi: true })
-      : on.state?.status === 'over' ? overText(g, { me, result: on.state.result, reason: on.state.reason }) : null;
-    if (over) st = `${over.title}. ${over.why}`;
+      : on.state?.status === 'over' ? overText(g, { me, result: on.state.result, reason: on.state.reason, names: on.state.names, oppName }) : null;
+    // Chúc mừng (pháo giấy + nhạc) chỉ khi VỪA thắng trong lúc đang xem
+    if (mode === 'pve' || on.state) {
+      const key = over ? `${g.history().length}:${over.title}` : null;
+      if (seenOver[mode] === undefined) seenOver[mode] = key;
+      else if (key !== seenOver[mode]) { seenOver[mode] = key; if (over?.mood === 'win') setTimeout(celebrate, 250); }
+    }
+    if (over) st = `${over.title}${/[!.?]$/.test(over.title) ? '' : '.'} ${over.why}`;
     else if (mode === 'online' && !on.room) st = 'Tạo phòng hoặc nhập mã phòng của bạn để bắt đầu.';
     else if (mode === 'online' && on.state?.status === 'waiting') st = 'Đang chờ bạn vào phòng…';
     else if (mode === 'online' && !on.state) st = 'Đang vào phòng…';
     else {
       const mine = turn === me;
-      const who = mode === 'pve' ? (mine ? 'Đến lượt em' : 'Máy đang nghĩ…') : (mine ? 'Đến lượt em' : 'Đến lượt bạn');
+      const who = mode === 'pve' ? (mine ? 'Đến lượt em' : 'Máy đang nghĩ…') : (mine ? 'Đến lượt em' : `Đến lượt ${oppName}`);
       st = `${g.inCheck() ? `Chiếu! Vua ${COLOR_NAME[turn]} đang bị chiếu. ` : ''}${who} (quân ${COLOR_NAME[turn]}).`;
     }
     statusEl.textContent = st;
@@ -430,14 +483,14 @@ function build(view) {
     // khung báo kết thúc ván trên bàn
     if (over) {
       const btns = mode === 'pve'
-        ? '<button type="button" class="btn btn--primary btn--small" data-act="new">Chơi ván mới</button><button type="button" class="btn btn--ghost btn--small" data-act="undo">↶ Đi lại</button>'
+        ? '<button type="button" class="btn btn--primary btn--small" data-act="new">Chơi ván mới</button><button type="button" class="btn btn--ghost btn--small" data-act="close-over">Xem lại bàn cờ</button>'
         : '<button type="button" class="btn btn--primary btn--small" data-act="again">Tạo phòng mới</button><button type="button" class="btn btn--ghost btn--small" data-act="close-over">Xem lại bàn cờ</button>';
       overEl.innerHTML = `<div class="cv-over__box cv-over__box--${over.mood}" role="alert"><p class="cv-over__title">${esc(over.title)}</p>
         <p class="cv-over__why">${esc(over.why)}</p>${over.tip ? `<p class="small">${esc(over.tip)}</p>` : ''}<div class="cv-actions">${btns}</div></div>`;
       overEl.hidden = overEl.dataset.dismissed === `${mode}:${g.history().length}`;
     } else if (mode === 'online' && on.state?.status === 'playing' && on.state.drawOffer && on.state.drawOffer !== on.state.you) {
       // Bạn xin hoà: hiện ngay trên bàn cờ cho dễ thấy (ở điện thoại, khung bên dưới hay bị khuất)
-      overEl.innerHTML = `<div class="cv-over__box cv-over__box--draw" role="alert"><p class="cv-over__title">Bạn xin hoà ½</p>
+      overEl.innerHTML = `<div class="cv-over__box cv-over__box--draw" role="alert"><p class="cv-over__title">${esc(oppName)} xin hoà ½</p>
         <p class="cv-over__why">Em có đồng ý hoà ván này không?</p><div class="cv-actions">
         <button type="button" class="btn btn--primary btn--small" data-act="draw-accept">Đồng ý hoà</button>
         <button type="button" class="btn btn--ghost btn--small" data-act="draw-decline">Đánh tiếp</button></div></div>`;
@@ -485,6 +538,7 @@ function build(view) {
     doJoin(f.querySelector('input').value, f.querySelector('button[type="submit"]'));
   });
   view.addEventListener('input', (e) => {
+    if (e.target.id === 'cv-name') { on.nameDraft = e.target.value; e.target.classList.remove('is-invalid'); return; }
     if (e.target.id !== 'cv-code') return;
     e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4);
     on.prefill = e.target.value;

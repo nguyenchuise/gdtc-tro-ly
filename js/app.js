@@ -10,12 +10,15 @@ import { hasFigure } from './figure-anim.js';
 import { initMusic } from './music.js';
 import { installVoiceUnlock } from './speak.js';
 import { initInApp } from './inapp.js';
+import { initShare } from './share.js';
 
 // mode: lọc chính xác theo kiểu chấm ('sequence' = bài thể dục đếm nhịp). Dùng cho nút gợi ý,
 // vì tìm theo chữ không tách được "nhịp điệu" với "điều chỉnh" (bỏ dấu đều ra "dieu").
 const state = { grade: null, chapter: null, q: '', mode: null };
 const closed = new Set(); // các nhóm Lớp/Phần đang thu gọn (nhớ trong lúc dùng trang)
 const GRADES = [6, 7, 8, 9];
+// Điện thoại: danh sách "Tất cả bài tập" mở ra gọn — chỉ hiện 4 khối Lớp 6–9 (chạm để mở). Khi tìm / chọn lớp thì mở hết.
+if (window.matchMedia?.('(max-width: 759px)').matches) GRADES.forEach((g) => closed.add(`g${g}`));
 // Thứ tự tab: Sách → Video → Hướng dẫn → Tự tập. Mở bài mặc định vào tab đầu (Sách).
 const TABS = [
   { id: 'sach', label: 'Sách', icon: 'book' },
@@ -44,7 +47,7 @@ function renderGradeChips() {
     const cam = list.filter((e) => e.scoring).length;
     return `<button type="button" class="grade-tile" data-grade="${g}" aria-pressed="${state.grade === g}">
       <span class="grade-tile__label">Lớp</span><span class="grade-tile__num">${g}</span>
-      <span class="grade-tile__meta">${list.length} bài · ${cam} chấm điểm</span>
+      <span class="grade-tile__meta">${list.length} bài<span class="grade-tile__cam"> · ${cam} chấm điểm</span></span>
       <span class="grade-tile__check" aria-hidden="true">${svg('check', 18)}</span>
     </button>`;
   }).join('');
@@ -146,7 +149,8 @@ function renderTree(list) {
     const inGrade = list.filter((e) => e.grade === g.grade);
     if (!inGrade.length) continue;
     const gKey = `g${g.grade}`;
-    html += `<details class="grade-block" data-grade="${g.grade}" data-key="${gKey}" ${closed.has(gKey) ? '' : 'open'}>
+    const filtered = Boolean(state.grade || state.chapter || state.mode || state.q.trim());
+    html += `<details class="grade-block" data-grade="${g.grade}" data-key="${gKey}" ${filtered || !closed.has(gKey) ? 'open' : ''}>
       <summary class="grade-title"><span class="grade-title__badge">${g.grade}</span><span>Lớp ${g.grade}</span>
         <span class="count">${inGrade.length} bài</span>${svg('chevron', 24)}</summary>`;
     for (const p of g.parts) {
@@ -612,6 +616,7 @@ async function main() {
   // Giọng đọc: bắt cú chạm đầu tiên ở bất kỳ đâu để mở khoá (iPhone bắt buộc) — cài trước mọi thứ khác.
   installVoiceUnlock();
   initInApp(); // đang mở trong Zalo / Facebook… → nhắc mở bằng trình duyệt
+  initShare(); // nút "Chia sẻ app" (data-share) ở trang chủ / Cờ Vua
   initMusic();
   initSlides();
   try {
