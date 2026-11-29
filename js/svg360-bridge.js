@@ -201,11 +201,14 @@
         box-shadow: 0 2px 6px rgba(15, 40, 28, .12); -webkit-tap-highlight-color: transparent; white-space: nowrap; }
       .g360-cam.is-manual { color: #9a3412; border-color: #fdba74; background: #fff7ed; }
       .g360-cam:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-      .g360-hint { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 5; padding: 5px 12px; border-radius: 999px;
+      .g360-hint { position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 5; padding: 5px 12px; border-radius: 999px;
         background: rgba(15, 26, 20, .72); color: #fff; font: 600 11px/1.3 system-ui, -apple-system, sans-serif; pointer-events: none;
         transition: opacity .6s ease; white-space: nowrap; }
       .g360-hint.is-off { opacity: 0; }
-      @media (max-height: 260px) { .g360-cam { font-size: 10px; padding: 2px 8px; } .hud-bottom { display: none !important; } }`;
+      @media (max-height: 260px) { .g360-cam { font-size: 10px; padding: 2px 8px; } .hud-bottom { display: none !important; } }
+      /* Trang chính đặt thanh điều khiển nổi (‹ ▶ ›) ở giữa đáy khung: khung hẹp thì bỏ hai nhãn TRÁI/PHẢI ở góc
+         dưới (vòng sàn đã ghi TRÁI/PHẢI), khung rộng thì hai nhãn nằm hai bên thanh, không chồng nhau. */
+      @media (max-width: 440px) { .hud-bottom { display: none !important; } }`;
     document.head.appendChild(st);
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }

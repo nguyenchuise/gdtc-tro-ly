@@ -52,7 +52,14 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
     <div class="vfig__stages">
       <figure class="vfig__pane vfig__pane--back">
         <figcaption><h3 class="vfig__phead">${n(0)}Bạn mẫu tập cùng em</h3><span>Xoay 360° · góc tự động</span></figcaption>
-        <div class="vfig__3d"><iframe title="Bạn mẫu xoay 360°, kéo ngang để xoay" src="figures3d/${encodeURIComponent(ex.id)}.html" loading="lazy" allow="fullscreen"></iframe></div>
+        <div class="vfig__3d"><iframe title="Bạn mẫu xoay 360°, kéo ngang để xoay" src="figures3d/${encodeURIComponent(ex.id)}.html" loading="lazy" allow="fullscreen"></iframe>
+          <div class="vfig__float" role="group" aria-label="Điều khiển bạn mẫu">
+            <span class="vfig__fcode" aria-hidden="true"></span>
+            <button type="button" class="vfig__fbtn" data-a="prev" aria-label="Nhịp trước"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+            <button type="button" class="vfig__fbtn vfig__fbtn--play" data-a="play" aria-label="Chạy"></button>
+            <button type="button" class="vfig__fbtn" data-a="next" aria-label="Nhịp sau"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>
+          </div>
+        </div>
       </figure>
       <figure class="vfig__pane vfig__pane--book">
         <figcaption><h3 class="vfig__phead">${n(1)}Động tác trong sách</h3><span>Ảnh gốc SGK · cùng nhịp</span></figcaption>
@@ -64,9 +71,6 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
     <div class="vfig__steps" role="group" aria-label="Chọn nhịp"><span class="muted small">Đang tải bạn mẫu…</span></div>
     <p class="vfig__now" aria-live="polite"></p>
     <div class="vfig__ctrl">
-      <button type="button" class="btn btn--ghost btn--small btn--icon" data-a="prev" aria-label="Nhịp trước">‹</button>
-      <button type="button" class="btn btn--primary btn--small vfig__play" data-a="play"></button>
-      <button type="button" class="btn btn--ghost btn--small btn--icon" data-a="next" aria-label="Nhịp sau">›</button>
       <button type="button" class="btn btn--ghost btn--small" data-a="speed" aria-label="Đổi tốc độ"></button>
       <button type="button" class="btn btn--ghost btn--small vfig__toggle" data-a="ai" aria-pressed="true"><span class="vfig__dot" aria-hidden="true"></span>Điểm khớp AI</button>
       ${voiceButton()}
@@ -86,10 +90,14 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
   const voice = createBeatVoice(() => apply());
   voice.bind(el.querySelector('[data-a="voice"]'), el.querySelector('.vfig__voicewarn'));
 
+  const PLAY_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
+  const PAUSE_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.6v14H7zm6.4 0H17v14h-3.6z"/></svg>';
   function ui() {
-    const play = el.querySelector('[data-a="play"]');
-    play.textContent = playing ? '❚❚ Dừng' : '▶ Chạy';
-    play.setAttribute('aria-pressed', String(playing));
+    el.querySelectorAll('[data-a="play"]').forEach((play) => {
+      play.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
+      play.setAttribute('aria-label', playing ? 'Dừng' : 'Chạy');
+      play.setAttribute('aria-pressed', String(playing));
+    });
     el.querySelector('[data-a="speed"]').textContent = SPEEDS[speed].label;
     el.querySelector('[data-a="ai"]').setAttribute('aria-pressed', String(ai));
   }
@@ -106,6 +114,8 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
     now.innerHTML = `${p.group ? `<span class="vfig__group">${esc(p.group.replace(/^[a-z]\d?\)\s*/i, ''))}</span>` : ''}<b>${esc(p.code || '')}</b> ${esc(p.caption?.replace(/^(TTCB|Nhịp\s*\d+)\.\s*/i, '') || p.title || '')}
       ${p.tip ? `<span class="vfig__tip">Nhìn từ sau: ${esc(p.tip)}</span>` : ''}`;
     stepsEl.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.k) === k)));
+    const code = shortCode(p.code);
+    el.querySelector('.vfig__fcode').textContent = /^\d+$/.test(code) ? `Nhịp ${code}` : code;
     const chip = stepsEl.querySelector(`[data-k="${k}"]`);
     if (chip && stepsEl.scrollWidth > stepsEl.clientWidth) stepsEl.scrollLeft = chip.offsetLeft - stepsEl.clientWidth / 2 + chip.offsetWidth / 2;
     showBook();

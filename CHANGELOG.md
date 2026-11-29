@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.36.1] - 2026-11-29: Nút chạy / nhịp trước / nhịp sau nổi ngay trên khung bạn mẫu
+
+### Thay đổi
+- Mục 2. Video (bạn mẫu xoay 360°): thanh điều khiển **nổi, nửa trong suốt, ngay giữa đáy khung bạn mẫu** —
+  **‹ nhịp trước · ▶/❚❚ chạy–dừng · nhịp sau ›** kèm tên nhịp đang hiện. Không phải cuộn xuống mới bấm được.
+  Hàng nút bên dưới chỉ còn *Tốc độ*, *Điểm khớp AI*, *Đọc nhịp* (không trùng nút).
+- Khung hẹp (điện thoại): bỏ hai nhãn "BÊN TRÁI / BÊN PHẢI" ở góc dưới khung (vòng sàn đã ghi TRÁI/PHẢI) để thanh nổi
+  không chồng lên; dòng gợi ý "Kéo ngang để xoay 360°" dời lên trên thanh.
+
 ## [0.36.0] - 2026-11-29: Bạn mẫu 2.5D xoay 360° cho 10 bài thể dục đếm nhịp (lớp 6–9)
 
 ### Thêm
