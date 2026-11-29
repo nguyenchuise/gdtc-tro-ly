@@ -101,6 +101,7 @@ export class ChessRoom extends DurableObject {
   }
   async save(ttl) {
     this.room.updated = Date.now();
+    if (this.room.status === 'over' && !this.room.endedAt) this.room.endedAt = this.room.updated;
     await this.ctx.storage.put('room', this.room);
     await this.ctx.storage.setAlarm(Date.now() + ttl);
   }
@@ -138,6 +139,7 @@ export class ChessRoom extends DurableObject {
     r.b = token();
     r.names = { ...(r.names || { w: 'Bạn' }), b: name };
     r.status = 'playing';
+    r.startedAt = Date.now(); // đồng hồ ván đấu bắt đầu khi đủ 2 người
     await this.save(IDLE_TTL);
     this.broadcast();
     return { token: r.b };
@@ -169,6 +171,7 @@ export class ChessRoom extends DurableObject {
     const r = this.room;
     return {
       t: 'state', code: r.code, you, names: r.names || { w: '', b: '' }, moves: r.moves, status: r.status, result: r.result, reason: r.reason,
+      startedAt: r.startedAt || null, endedAt: r.endedAt || null, now: Date.now(),
       drawOffer: r.drawOffer, online: this.online(),
     };
   }

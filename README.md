@@ -187,6 +187,8 @@ Tab **Cờ Vua** (thanh dưới cạnh *Trang chủ*; trên máy tính ở góc 
   - **Tự dọn phòng:** ván xong → xoá sau 10 phút; chờ người vào quá 1 giờ, hoặc 2 giờ không ai đi → xoá.
   - Trang mở từ GitHub Pages cũng chơi online được: nó gọi sang Worker `gdtc-tro-ly.nguyenthuyquyanh.workers.dev`.
 - **Thắng thì có chúc mừng**: pháo giấy + nhạc ngắn + rung (`js/chess/celebrate.js`).
+- **Đồng hồ ván đấu** ⏱ (chơi với máy: chỉ tính lúc đang mở tab; online: theo giờ máy chủ) và **thống kê ngắn khi hết ván**:
+  thời gian, số nước của em, số quân đã ăn; khi thắng có thêm một dòng điểm nhấn (kỷ lục mới / không mất quân / thắng chớp nhoáng).
 - **Không đụng tới việc gửi kết quả tự tập** (vẫn đi thẳng Google Apps Script như cũ).
 
 **Chia sẻ app** (`js/share.js`): nút có thuộc tính `data-share` (khối *Chia sẻ app cho bạn bè* ở trang chủ, nút chia sẻ

@@ -9,6 +9,13 @@ import { primeAudio, celebrate } from './celebrate.js';
 const Q = new URL(import.meta.url).search; // "?v=…" khi đã đóng dấu phiên bản → tệp phụ cũng lấy đúng bản
 const KEY_PVE = 'gdtc-co-vua-may';
 const KEY_NAME = 'gdtc-co-vua-ten';
+const KEY_REC = 'gdtc-co-vua-ky-luc'; // thắng máy nhanh nhất (ít nước nhất) theo từng mức
+const PIECE_NAME = { p: 'Tốt', n: 'Mã', b: 'Tượng', r: 'Xe', q: 'Hậu', k: 'Vua' };
+/** 75 giây → "1:15"; quá 1 giờ → "1:02:05". */
+const fmtTime = (ms) => {
+  const t = Math.max(0, Math.floor((ms || 0) / 1000)), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+};
 const LEVEL_NAME = { easy: 'Dễ', medium: 'Trung bình', hard: 'Khó' };
 const COLOR_NAME = { w: 'Trắng', b: 'Đen' };
 const PIECE_VI = { N: 'M', B: 'T', R: 'X', Q: 'H', K: 'V' };
@@ -63,7 +70,7 @@ function build(view) {
           <div class="cv-over" hidden></div>
         </div>
         <div class="cv-bar" data-bar="bottom"></div>
-        <p class="cv-status" role="status" aria-live="polite"></p>
+        <div class="cv-status"><span class="cv-clock" hidden title="Thời gian ván đấu"><span aria-hidden="true">⏱</span> <b>0:00</b></span><span class="cv-status__text" role="status" aria-live="polite"></span></div>
       </div>
       <div class="cv-side">
         <section class="cv-card cv-panel" data-panel="pve" aria-label="Chơi với máy">
@@ -94,7 +101,8 @@ function build(view) {
   </div>`;
   const $ = (s) => view.querySelector(s);
   const $$ = (s) => [...view.querySelectorAll(s)];
-  const statusEl = $('.cv-status');
+  const statusEl = $('.cv-status__text');
+  const clockEl = $('.cv-clock');
   const overEl = $('.cv-over');
   const onlinePanel = $('[data-panel="online"]');
 
@@ -104,8 +112,10 @@ function build(view) {
     side: saved.side === 'b' ? 'b' : 'w',
     level: LEVEL_NAME[saved.level] ? saved.level : 'medium',
     game: replay(Array.isArray(saved.moves) ? saved.moves : []),
+    elapsed: Number(saved.elapsed) || 0, // ms đã chơi (không tính lúc em rời tab / tắt màn hình)
     thinking: false, job: 0,
   };
+  let newRecordKey = null; // ván vừa phá kỷ lục
   const on = { room: null, conn: null, state: null, game: new Chess(), link: 'idle', note: '', error: '', prefill: '' };
   let mode = 'pve';
   const seenOver = { pve: undefined, online: undefined }; // để chỉ chúc mừng khi VỪA thắng (không phải lúc mở lại ván cũ)
@@ -176,10 +186,11 @@ function build(view) {
     update({ animate: m });
     setTimeout(aiTurn, 60);
   }
-  const savePve = () => store.set(KEY_PVE, { side: pve.side, level: pve.level, moves: pve.game.history({ verbose: true }).map(uci) });
+  const savePve = () => store.set(KEY_PVE, { side: pve.side, level: pve.level, moves: pve.game.history({ verbose: true }).map(uci), elapsed: Math.round(pve.elapsed) });
   function pveNew() {
     pve.job++; pve.thinking = false;
     pve.game = new Chess();
+    pve.elapsed = 0;
     board.last = null; board.sel = null;
     savePve();
     update();
@@ -232,6 +243,7 @@ function build(view) {
       navigator.vibrate?.([60, 40, 60]);
     }
     if (animate && s.status === 'playing') navigator.vibrate?.(30);
+    if (s.now) on.clockOffset = s.now - Date.now(); // giờ máy chủ − giờ máy em
     on.state = s;
     on.error = '';
     if (mode === 'online') update({ animate }); else renderOnlinePanel();
@@ -463,10 +475,17 @@ function build(view) {
     const over = mode === 'pve' ? overText(g, { me, vsAi: true })
       : on.state?.status === 'over' ? overText(g, { me, result: on.state.result, reason: on.state.reason, names: on.state.names, oppName }) : null;
     // Chúc mừng (pháo giấy + nhạc) chỉ khi VỪA thắng trong lúc đang xem
+    const stats = over ? gameStats(g, me) : null;
+    const overKey = over ? `${mode}:${g.history().length}:${over.title}` : null;
     if (mode === 'pve' || on.state) {
-      const key = over ? `${g.history().length}:${over.title}` : null;
-      if (seenOver[mode] === undefined) seenOver[mode] = key;
-      else if (key !== seenOver[mode]) { seenOver[mode] = key; if (over?.mood === 'win') setTimeout(celebrate, 250); }
+      if (seenOver[mode] === undefined) seenOver[mode] = overKey;
+      else if (overKey !== seenOver[mode]) {
+        seenOver[mode] = overKey;
+        if (over?.mood === 'win') {
+          if (mode === 'pve' && saveRecord(stats)) newRecordKey = overKey;
+          setTimeout(celebrate, 250);
+        }
+      }
     }
     if (over) st = `${over.title}${/[!.?]$/.test(over.title) ? '' : '.'} ${over.why}`;
     else if (mode === 'online' && !on.room) st = 'Tạo phòng hoặc nhập mã phòng của bạn để bắt đầu.';
@@ -478,15 +497,24 @@ function build(view) {
       st = `${g.inCheck() ? `Chiếu! Vua ${COLOR_NAME[turn]} đang bị chiếu. ` : ''}${who} (quân ${COLOR_NAME[turn]}).`;
     }
     statusEl.textContent = st;
-    statusEl.classList.toggle('is-check', !over && g.inCheck());
+    statusEl.parentElement.classList.toggle('is-check', !over && g.inCheck());
+    tickClock();
 
     // khung báo kết thúc ván trên bàn
     if (over) {
       const btns = mode === 'pve'
         ? '<button type="button" class="btn btn--primary btn--small" data-act="new">Chơi ván mới</button><button type="button" class="btn btn--ghost btn--small" data-act="close-over">Xem lại bàn cờ</button>'
         : '<button type="button" class="btn btn--primary btn--small" data-act="again">Tạo phòng mới</button><button type="button" class="btn btn--ghost btn--small" data-act="close-over">Xem lại bàn cờ</button>';
+      const hi = over.mood === 'win' ? (overKey === newRecordKey ? `🏅 Kỷ lục mới ở mức ${LEVEL_NAME[pve.level]}!` : stats.highlight) : '';
       overEl.innerHTML = `<div class="cv-over__box cv-over__box--${over.mood}" role="alert"><p class="cv-over__title">${esc(over.title)}</p>
-        <p class="cv-over__why">${esc(over.why)}</p>${over.tip ? `<p class="small">${esc(over.tip)}</p>` : ''}<div class="cv-actions">${btns}</div></div>`;
+        <p class="cv-over__why">${esc(over.why)}</p>
+        <dl class="cv-stats">
+          <div><dt>Thời gian</dt><dd>${fmtTime(stats.ms)}</dd></div>
+          <div><dt>Nước của em</dt><dd>${stats.myMoves}</dd></div>
+          <div><dt>Quân đã ăn</dt><dd>${stats.captures}</dd></div>
+        </dl>
+        ${hi ? `<p class="cv-stats__hi">${esc(hi)}</p>` : over.tip ? `<p class="small">${esc(over.tip)}</p>` : ''}
+        <div class="cv-actions">${btns}</div></div>`;
       overEl.hidden = overEl.dataset.dismissed === `${mode}:${g.history().length}`;
     } else if (mode === 'online' && on.state?.status === 'playing' && on.state.drawOffer && on.state.drawOffer !== on.state.you) {
       // Bạn xin hoà: hiện ngay trên bàn cờ cho dễ thấy (ở điện thoại, khung bên dưới hay bị khuất)
@@ -508,6 +536,55 @@ function build(view) {
     $('[data-panel="pve"] [data-act="undo"]').disabled = mode !== 'pve' || !g.history().some((m, i) => (i % 2 === 0 ? 'w' : 'b') === pve.side);
     if (mode === 'online') renderOnlinePanel();
     board.render({ animate });
+  }
+
+  // ------------------------------------------------------------------ đồng hồ ván đấu
+  const onChessTab = () => decodeURIComponent(location.hash.slice(1)).startsWith('co-vua');
+  /** Thời gian ván đang xem (ms). Online: tính theo giờ máy chủ (hai bên thấy như nhau). */
+  function gameMs() {
+    if (mode === 'pve') return pve.elapsed;
+    const s = on.state;
+    if (!s?.startedAt) return 0;
+    const now = s.endedAt || Date.now() + (on.clockOffset || 0);
+    return now - s.startedAt;
+  }
+  let lastTick = performance.now();
+  function tickClock() {
+    const t = performance.now();
+    const dt = Math.min(2000, t - lastTick);
+    lastTick = t;
+    // Chơi với máy: chỉ cộng giờ khi đã đi nước đầu, chưa xong ván, đang mở tab Cờ Vua và màn hình đang bật
+    if (pve.game.history().length && !pve.game.isGameOver() && !document.hidden && onChessTab()) {
+      pve.elapsed += dt;
+      if ((pve.saveTick = (pve.saveTick || 0) + dt) > 5000) { pve.saveTick = 0; savePve(); }
+    }
+    const show = mode === 'pve' ? pve.game.history().length > 0 : Boolean(on.state?.startedAt);
+    clockEl.hidden = !show;
+    if (show) clockEl.querySelector('b').textContent = fmtTime(gameMs());
+  }
+  setInterval(tickClock, 1000);
+  document.addEventListener('visibilitychange', () => { lastTick = performance.now(); });
+
+  /** Thống kê ngắn khi hết ván + một dòng "điểm nhấn" vui khi thắng. */
+  function gameStats(g, me) {
+    const h = g.history({ verbose: true });
+    const mine = h.filter((m) => m.color === me);
+    const lostMine = h.filter((m) => m.color !== me && m.captured).length;
+    const last = h[h.length - 1];
+    let highlight = '';
+    if (lostMine === 0) highlight = '🛡 Thắng mà không mất quân nào!';
+    else if (mine.length <= 20) highlight = `⚡ Thắng chớp nhoáng sau ${mine.length} nước!`;
+    else if (g.isCheckmate() && last?.color === me) highlight = `🎯 Chiếu hết bằng quân ${PIECE_NAME[last.piece]}.`;
+    return { ms: gameMs(), myMoves: mine.length, captures: mine.filter((m) => m.captured).length, highlight };
+  }
+  /** Lưu kỷ lục thắng máy (ít nước nhất, bằng nước thì nhanh hơn). Trả về true nếu vừa phá kỷ lục. */
+  function saveRecord(st) {
+    const rec = store.get(KEY_REC) || {};
+    const old = rec[pve.level];
+    if (old && (old.moves < st.myMoves || (old.moves === st.myMoves && old.ms <= st.ms))) return false;
+    rec[pve.level] = { moves: st.myMoves, ms: Math.round(st.ms), at: Date.now() };
+    store.set(KEY_REC, rec);
+    return true;
   }
 
   // ------------------------------------------------------------------ sự kiện

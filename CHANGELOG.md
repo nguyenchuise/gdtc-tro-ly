@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.35.0] - 2026-11-29: Cờ Vua có đồng hồ ván đấu và thống kê ngắn khi hết ván
+
+### Thêm
+- **Đồng hồ ván đấu** ⏱ cạnh dòng trạng thái (chỉ một con số, ví dụ `⏱ 3:42`).
+  - Chơi với máy: bắt đầu từ nước đầu tiên, chỉ tính lúc em đang mở tab Cờ Vua (rời tab / tắt màn hình thì tạm dừng),
+    nhớ cả khi tải lại trang; *Ván mới* thì về 0.
+  - Chơi với bạn: tính theo giờ máy chủ từ lúc đủ 2 người — hai bên thấy cùng một con số; dừng khi hết ván.
+- **Thống kê ngắn khi hết ván** (3 ô trong hộp kết quả): *Thời gian* · *Nước của em* · *Quân đã ăn*.
+- Khi thắng thêm **một dòng điểm nhấn**: 🏅 *Kỷ lục mới ở mức …* (thắng máy với ít nước nhất), 🛡 *Thắng mà không mất
+  quân nào*, ⚡ *Thắng chớp nhoáng*, hoặc 🎯 *Chiếu hết bằng quân …*.
+
 ## [0.34.1] - 2026-11-28: Ô tìm kiếm không còn tràn khung trên điện thoại hẹp
 
 ### Sửa

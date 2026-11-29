@@ -74,7 +74,7 @@
 .cv-over .cv-actions { justify-content: center; }
 
 .cv-status { margin: 8px 0 0; min-height: 1.6em; text-align: center; font-weight: 700; color: var(--ink-2); }
-.cv-status.is-check { color: var(--bad); }
+
 
 /* Cột bên */
 .cv-side { display: grid; gap: 12px; }
@@ -180,4 +180,24 @@
   .cv-alert, .cv-note { margin-bottom: 6px; padding: 6px 10px; font-size: .88rem; }
   .cv-over__box { padding: 14px; }
   .cv-over__title { font-size: 1.2rem; }
+}
+
+/* Đồng hồ ván đấu (cạnh dòng trạng thái) */
+.cv-status { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.cv-clock { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; background: var(--brand-50);
+  color: var(--brand-ink); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cv-clock b { font-weight: 800; }
+.cv-status.is-check { color: var(--bad); }
+
+/* Thống kê ngắn khi hết ván */
+.cv-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 8px; }
+.cv-stats div { background: var(--bg); border-radius: 10px; padding: 6px 4px; }
+.cv-stats dt { font-size: .68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; line-height: 1.2; }
+.cv-stats dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cv-stats__hi { margin: 0 0 8px; font-weight: 700; color: var(--achieve); font-size: .92rem; }
+@media (max-width: 759px) {
+  .cv-clock { font-size: .8rem; padding: 1px 8px; }
+  .cv-stats dd { font-size: 1.05rem; }
+  .cv-over__box { padding: 12px; }
+  .cv-over__why { margin-bottom: 4px; }
 }
