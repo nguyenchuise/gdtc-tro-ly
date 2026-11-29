@@ -154,15 +154,23 @@
       if (bs.length) {
         let x0 = Math.min(...bs.map((b) => b.x)), y0 = Math.min(...bs.map((b) => b.y));
         let x1 = Math.max(...bs.map((b) => b.x + b.w)), y1 = Math.max(...bs.map((b) => b.y + b.h));
-        const pw = (x1 - x0) * PAD, ph = (y1 - y0) * PAD;
-        x0 -= pw; x1 += pw; y0 -= ph * 1.6; y1 += ph; // chừa đầu nhiều hơn (tay giơ cao, bật nhảy)
-        // giữ tỉ lệ khung gốc 360:390, không phóng quá 1,4 lần, không nhỏ hơn khung gốc
-        let w = x1 - x0, h = y1 - y0;
+        // Lề: hai bên 7%, trên đầu ít (6%) để hình người nằm cao, dưới chân chừa ~12% khung cho thanh điều khiển nổi
+        // (‹ ▶ ›) của trang chính — nhờ vậy chân và vòng sàn không bị thanh che.
+        const pw = (x1 - x0) * PAD, ch = y1 - y0;
+        x0 -= pw; x1 += pw;
+        const top = y0 - Math.max(10, ch * 0.06), bottom = y1 + Math.max(6, ch * 0.03);
+        const BAR = 0.12;
         const ar = BASE.w / BASE.h;
+        let needH = (bottom - top) / (1 - BAR), w = x1 - x0, h = needH;
         if (w / h > ar) h = w / ar; else w = h * ar;
+        // giữ tỉ lệ khung gốc 360:390, không phóng quá 1,4 lần, không nhỏ hơn khung gốc
         w = Math.min(BASE.w, Math.max(BASE.w / MAX_ZOOM, w)); h = w / ar;
-        const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-        const box = { x: cx - w / 2, y: cy - h / 2, w, h };
+        const cx = (x0 + x1) / 2;
+        // Khung dư chỗ (tư thế nằm ngang, khung rộng) → chia phần dư 40% trên / 60% dưới: hình người vẫn nằm cao
+        // nhưng không để trống quá nhiều ở đáy
+        const spare = h - needH;
+        const y = spare >= 0 ? top - spare * 0.4 : (top + bottom) / 2 - h / 2 + h * BAR / 2;
+        const box = { x: cx - w / 2, y, w, h };
         for (let j = s0; j < k; j++) segFrame[j] = box;
       }
       s0 = k;
@@ -201,10 +209,6 @@
         box-shadow: 0 2px 6px rgba(15, 40, 28, .12); -webkit-tap-highlight-color: transparent; white-space: nowrap; }
       .g360-cam.is-manual { color: #9a3412; border-color: #fdba74; background: #fff7ed; }
       .g360-cam:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-      .g360-hint { position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 5; padding: 5px 12px; border-radius: 999px;
-        background: rgba(15, 26, 20, .72); color: #fff; font: 600 11px/1.3 system-ui, -apple-system, sans-serif; pointer-events: none;
-        transition: opacity .6s ease; white-space: nowrap; }
-      .g360-hint.is-off { opacity: 0; }
       @media (max-height: 260px) { .g360-cam { font-size: 10px; padding: 2px 8px; } .hud-bottom { display: none !important; } }
       /* Trang chính đặt thanh điều khiển nổi (‹ ▶ ›) ở giữa đáy khung: khung hẹp thì bỏ hai nhãn TRÁI/PHẢI ở góc
          dưới (vòng sàn đã ghi TRÁI/PHẢI), khung rộng thì hai nhãn nằm hai bên thanh, không chồng nhau. */
@@ -218,16 +222,10 @@
   camBtn.type = 'button';
   camBtn.className = 'g360-cam g360-ui';
   document.body.appendChild(camBtn);
-  let hint = null;
+  // Lời gợi ý "kéo để xoay": gộp vào nút góc nhìn trong 4,5 giây đầu (không đè lên hình người mẫu)
+  let hintUntil = 0;
   try {
-    if (!sessionStorage.getItem('g360-hint')) {
-      hint = document.createElement('div');
-      hint.className = 'g360-hint g360-ui';
-      hint.textContent = '↔ Kéo ngang trên hình để xoay 360°';
-      document.body.appendChild(hint);
-      setTimeout(() => hint?.classList.add('is-off'), 3500);
-      sessionStorage.setItem('g360-hint', '1');
-    }
+    if (!sessionStorage.getItem('g360-hint')) { hintUntil = performance.now() + 4500; sessionStorage.setItem('g360-hint', '1'); }
   } catch { /* chế độ riêng tư */ }
 
   const viewName = (y) => {
@@ -243,11 +241,12 @@
   let shownKey = '';
   function updateCamBtn() {
     const y = Math.round(norm360(appState.camYaw));
-    const key = `${auto}|${viewName(y)}|${auto ? '' : y}`;
+    const hinting = auto && performance.now() < hintUntil;
+    const key = `${auto}|${viewName(y)}|${auto ? '' : y}|${hinting}`;
     if (key === shownKey) return;
     shownKey = key;
     camBtn.classList.toggle('is-manual', !auto);
-    camBtn.textContent = auto ? `🎥 ${viewName(y)} · tự động` : `✋ ${viewName(y)} ${y}° · về tự động`;
+    camBtn.textContent = auto ? `🎥 ${viewName(y)} · tự động${hinting ? ' · ↔ kéo để xoay' : ''}` : `✋ ${viewName(y)} ${y}° · về tự động`;
     camBtn.setAttribute('aria-label', auto ? `Góc nhìn ${viewName(y)}, đang tự chọn góc` : 'Về góc nhìn tự động');
     camBtn.title = auto ? 'Góc nhìn tự chọn theo từng động tác. Kéo ngang trên hình để tự xoay.' : 'Chạm để trở lại góc nhìn tự động';
   }
@@ -281,13 +280,15 @@
     followPlan(flatIdx());
     updateCamBtn();
   });
+  // Xoay tay: khung rộng như bản gốc (xoay góc nào cũng không cắt hình) nhưng giữ độ cao đã nâng của đoạn
+  const manualFrame = () => { const f = segFrame[flatIdx()]; return f ? { x: 0, y: f.y, w: BASE.w, h: BASE.h } : BASE; };
   // Kéo tay (ngang > 6px) → giữ góc em chọn
   const stage = $('#stageSvg');
   let down = null;
   stage?.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; }, true);
   stage?.addEventListener('pointermove', (e) => {
     if (!down || !auto) return;
-    if (Math.abs(e.clientX - down.x) > 6) { auto = false; target = null; hint?.classList.add('is-off'); frameTo_(BASE, 0.5); updateCamBtn(); }
+    if (Math.abs(e.clientX - down.x) > 6) { auto = false; target = null; hintUntil = 0; frameTo_(manualFrame(), 0.5); updateCamBtn(); }
   }, true);
   window.addEventListener('pointerup', () => { down = null; }, true);
   window.addEventListener('pointercancel', () => { down = null; }, true);

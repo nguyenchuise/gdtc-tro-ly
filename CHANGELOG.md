@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.36.2] - 2026-11-29: Thanh điều khiển mảnh, trong suốt; bạn mẫu nằm cao hơn trong khung
+
+### Thay đổi
+- Thanh **‹ ▶ ›** trên khung bạn mẫu: **thấp hơn (34px), dàn ngang** — ‹ ở mép trái, tên nhịp + ▶/❚❚ ở giữa, › ở mép phải —
+  nền **trong suốt** để vẫn thấy chân và vòng hướng TRƯỚC/SAU/TRÁI/PHẢI bên dưới (rõ hơn khi rê chuột / chạm). Ô bấm
+  trên điện thoại vẫn đủ lớn cho ngón tay.
+- **Bạn mẫu được nâng lên** trong khung: bớt khoảng trắng trên đầu (còn ~4–15%), chừa đáy khung cho thanh điều khiển;
+  tư thế nằm ngang thì phần dư chia cân trên/dưới. Xoay tay vẫn giữ độ cao này.
+- Lời gợi ý "↔ kéo để xoay" gộp vào nút 🎥 góc trên (4,5 giây đầu), không còn đè lên hình.
+
 ## [0.36.1] - 2026-11-29: Nút chạy / nhịp trước / nhịp sau nổi ngay trên khung bạn mẫu
 
 ### Thay đổi

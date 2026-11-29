@@ -1142,19 +1142,27 @@ details { margin: 10px 0; }
   .vfig--3d .vfig__book .bookanim__stage { --h: min(26vh, 210px); }
 }
 
-/* ---------- Mục 2. Video: thanh điều khiển nổi, mờ, ngay trên khung bạn mẫu (không phải cuộn xuống mới bấm được) ---------- */
-.vfig__float { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 2px;
-  padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(15, 40, 28, .1);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(15, 40, 28, .16);
-  opacity: .88; transition: opacity var(--t-fast), background var(--t-fast); white-space: nowrap; }
-.vfig__float:hover, .vfig__float:focus-within { opacity: 1; background: rgba(255, 255, 255, .9); }
-.vfig__fcode { min-width: 4.2em; padding: 0 6px 0 10px; text-align: center; font-size: .8rem; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* ---------- Mục 2. Video: thanh điều khiển nổi ngay trên khung bạn mẫu — thấp, dàn ngang, trong suốt để vẫn thấy
+   chân và vòng hướng TRƯỚC/SAU/TRÁI/PHẢI bên dưới. ‹ ở mép trái · tên nhịp + ▶/❚❚ ở giữa · › ở mép phải. ---------- */
+.vfig__float { position: absolute; left: 8px; right: 8px; bottom: 6px; z-index: 3; display: flex; align-items: center; justify-content: space-between;
+  gap: 4px; height: 34px; padding: 0 2px; border-radius: 999px; background: rgba(255, 255, 255, .28); border: 1px solid rgba(15, 40, 28, .08);
+  -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); max-width: 420px; margin: 0 auto;
+  transition: background var(--t-fast); white-space: nowrap; }
+.vfig__float:hover, .vfig__float:focus-within { background: rgba(255, 255, 255, .6); }
+.vfig__fcode { order: 2; margin-left: auto; padding: 0 6px; font-size: .74rem; font-weight: 800; color: var(--ink-2); font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
 .vfig__fcode:empty { display: none; }
-.vfig__fbtn { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: transparent;
-  color: var(--brand-ink); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background var(--t-fast), transform var(--t-fast); }
-.vfig__fbtn:hover { background: rgba(11, 115, 80, .1); }
-.vfig__fbtn:active { transform: scale(.92); }
-.vfig__fbtn--play { width: 46px; height: 46px; background: var(--brand-ink); color: #fff; box-shadow: 0 4px 10px rgba(11, 115, 80, .35); }
+.vfig__fbtn { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .55); color: var(--brand-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background var(--t-fast), transform var(--t-fast); }
+.vfig__fbtn svg { width: 20px; height: 20px; }
+.vfig__fbtn[data-a="prev"] { order: 1; }
+.vfig__fbtn--play { order: 3; margin-right: auto; width: 32px; height: 32px; background: rgba(11, 115, 80, .88); color: #fff; box-shadow: 0 2px 6px rgba(11, 115, 80, .3); }
+.vfig__fbtn--play svg { width: 18px; height: 18px; }
+.vfig__fbtn[data-a="next"] { order: 4; }
+.vfig__fbtn:hover { background: rgba(255, 255, 255, .9); }
 .vfig__fbtn--play:hover { background: var(--brand-dark); }
+.vfig__fbtn:active { transform: scale(.9); }
 .vfig__fbtn:focus-visible { outline: 3px solid #2563eb; outline-offset: 1px; }
-@media (max-width: 380px) { .vfig__fcode { min-width: 0; font-size: .74rem; padding: 0 4px 0 8px; } .vfig__fbtn { width: 40px; height: 40px; } .vfig__fbtn--play { width: 44px; height: 44px; } }
+/* Ô bấm vẫn đủ lớn cho ngón tay (44px) dù nút trông nhỏ */
+@media (pointer: coarse) { .vfig__fbtn { position: relative; } .vfig__fbtn::after { content: ""; position: absolute; inset: -6px; } }
