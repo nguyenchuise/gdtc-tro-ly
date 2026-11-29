@@ -47,12 +47,12 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
   const n = (k) => (num ? `<span class="vsec__n" aria-hidden="true">${num + k}</span>` : '');
   const el = document.createElement('section');
   el.className = 'vsec vfig vfig--3d';
-  el.setAttribute('aria-label', 'Bạn mẫu tập cùng em (mô hình 3D) và động tác trong sách');
+  el.setAttribute('aria-label', 'Bạn mẫu tập cùng em (xoay 360°) và động tác trong sách');
   el.innerHTML = `
     <div class="vfig__stages">
       <figure class="vfig__pane vfig__pane--back">
-        <figcaption><h3 class="vfig__phead">${n(0)}Bạn mẫu tập cùng em</h3><span>Mô hình 3D · phía sau</span></figcaption>
-        <div class="vfig__3d"><iframe title="Mô hình 3D bạn mẫu nhìn từ phía sau" src="figures3d/${encodeURIComponent(ex.id)}.html" loading="lazy" allow="fullscreen"></iframe></div>
+        <figcaption><h3 class="vfig__phead">${n(0)}Bạn mẫu tập cùng em</h3><span>Xoay 360° · góc tự động</span></figcaption>
+        <div class="vfig__3d"><iframe title="Bạn mẫu xoay 360°, kéo ngang để xoay" src="figures3d/${encodeURIComponent(ex.id)}.html" loading="lazy" allow="fullscreen"></iframe></div>
       </figure>
       <figure class="vfig__pane vfig__pane--book">
         <figcaption><h3 class="vfig__phead">${n(1)}Động tác trong sách</h3><span>Ảnh gốc SGK · cùng nhịp</span></figcaption>
@@ -61,7 +61,7 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
         <p class="vfig__nobook" hidden>SGK không in hình nhịp này</p>
       </figure>
     </div>
-    <div class="vfig__steps" role="group" aria-label="Chọn nhịp"><span class="muted small">Đang tải mô hình 3D…</span></div>
+    <div class="vfig__steps" role="group" aria-label="Chọn nhịp"><span class="muted small">Đang tải bạn mẫu…</span></div>
     <p class="vfig__now" aria-live="polite"></p>
     <div class="vfig__ctrl">
       <button type="button" class="btn btn--ghost btn--small btn--icon" data-a="prev" aria-label="Nhịp trước">‹</button>
@@ -72,7 +72,8 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
       ${voiceButton()}
     </div>
     ${voiceNoticeHTML()}
-    <p class="muted small vfig__note">Bên trái là <b>mô hình 3D</b> nhìn từ phía sau (tay trái ở bên trái màn hình, em làm y hệt); kéo ngang trên hình để xoay xem các phía.
+    <p class="muted small vfig__note">Bên trái là <b>bạn mẫu xoay 360°</b>: máy tự chọn góc nhìn rõ nhất cho từng động tác (thường là phía sau — tay trái
+      ở bên trái màn hình, em làm y hệt). <b>Kéo ngang</b> trên hình để tự xoay; chạm nút 🎥 góc trên để về góc tự động.
       Bên phải là <b>ảnh gốc trong SGK</b>, chạy cùng nhịp để đối chiếu.</p>`;
   const frame = el.querySelector('iframe');
   const now = el.querySelector('.vfig__now');

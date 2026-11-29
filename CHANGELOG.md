@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.36.0] - 2026-11-29: Bạn mẫu 2.5D xoay 360° cho 10 bài thể dục đếm nhịp (lớp 6–9)
+
+### Thêm
+- **Mục 2. Video của cả 10 bài đếm nhịp** dùng mô hình mới *Vector SVG 2.5D xoay 360°* (tệp Gemini của cô):
+  lớp 6 nhịp 1–11, 12–23, 24–30 · lớp 7 nhịp 1–10, 11–20, 21–30 · lớp 8 nhịp điệu phần 1, 2 · lớp 9 nhịp điệu phần 1, 2.
+  Ảnh SGK cùng nhịp, giọng đọc nhịp, chọn nhịp, tốc độ, điểm khớp AI vẫn chạy như cũ.
+- **Cầu nối chung `js/svg360-bridge.js`** cho mọi tệp (dù tạo từ tài khoản Gemini nào) → trải nghiệm giống nhau giữa các bài:
+  - **Camera thông minh thống nhất:** đọc gợi ý góc của từng nhịp, gộp các nhịp gần góc nhau thành một góc ổn định;
+    chỉ xoay khi động tác thật sự cần góc khác (vd lớp 7 nhịp 25–29 chống tay → nhìn ngang 90°), xoay mượt ~1 giây.
+    Ví dụ lớp 9 phần 2 trước đây lắc 138° ↔ 222° mỗi nhịp, nay chỉ đổi góc khi sang động tác mới.
+  - **Tự căn khung** theo đoạn camera: phóng vừa khít, căn giữa, không phóng to thu nhỏ liên tục.
+  - **Kéo ngang để tự xoay 360°**; điện thoại vẫn vuốt dọc để cuộn trang. Đã xoay tay thì giữ góc em chọn, chạm nút 🎥 để về góc tự động.
+- **Công cụ `tools/import-360-figure.mjs`**: tự ghép tệp theo tên (lớp + dải nhịp / phần) vào đúng bài, lưu bản gốc ở
+  `tools/gemini-src/<mã-bài>.360.html`. Bài lớp 6 nhịp 1–11 nay cũng có mô hình xoay 360°.
+- **Trang chủ:** hình đại diện trên khung điện thoại là **bạn mẫu 2.5D** (lớp 6, nhịp 3 – hai tay dang ngang) thay hình nộm que.
+
+### Thay đổi
+- Mục 2. Video trên điện thoại: **bạn mẫu chiếm trọn bề ngang (to gấp đôi)**, ảnh SGK xếp ngay dưới; máy tính bảng / máy tính giữ hai ô cạnh nhau.
+
 ## [0.35.0] - 2026-11-29: Cờ Vua có đồng hồ ván đấu và thống kê ngắn khi hết ván
 
 ### Thêm

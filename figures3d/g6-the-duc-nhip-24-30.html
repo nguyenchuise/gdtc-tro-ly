@@ -1,650 +1,1397 @@
-<!-- TỰ SINH bởi tools/import-3d-figure.mjs từ tệp Gemini của thầy cô (src-g6-the-duc-nhip-24-30.html). Bài: g6-the-duc-nhip-24-30 — Bài thể dục liên hoàn (từ nhịp 24 đến nhịp 30) -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GDTC Lớp 6 — Mô hình 3D Góc nhìn Ngang & Phía sau (Nhịp 24–30 • Chuẩn SGK)</title>
-  <script src="../vendor/three-0.147.0.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js'"></script>
-  <script src="../js/fig3d-style.js"></script>
+  <title>GDTC Lớp 6 — Bài thể dục liên hoàn (Nhịp 24 – Nhịp 30) • Vector SVG 2.5D Xoay 360°</title>
+
+  <!-- Font Be Vietnam Pro tối ưu dấu tiếng Việt rõ nét cho học sinh THCS và giáo viên -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #F8FAFC;
       --card: #FFFFFF;
       --border: #E2E8F0;
+      --border-strong: #CBD5E1;
       --text: #0F172A;
       --muted: #475569;
+      --subtle: #64748B;
       --primary: #0284C7;
       --primary-dark: #0369A1;
+      --primary-soft: #E0F2FE;
       --accent: #F97316;
       --accent-dark: #EA580C;
-      --emerald: #059669;
-      --amber-bg: #FEF3C7;
-      --amber-txt: #92400E;
+      --accent-soft: #FFEDD5;
+      --green: #059669;
+      --green-dark: #047857;
+      --green-soft: #ECFDF5;
+      --amber-soft: #FEF3C7;
+      --amber-text: #92400E;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; padding: 18px 16px 40px; }
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
-    }
-    .badge {
-      display: inline-block; background: #E0F2FE; color: var(--primary-dark);
-      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.03em;
-    }
-    .badge-side { background: #FFEDD5; color: #9A3412; margin-left: 6px; }
-    h1 { margin: 4px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .subtitle { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 
-    .layout {
+    button, input { font-family: inherit; }
+
+    /* ===== TOP HEADER ===== */
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #BAE6FD;
+      margin-bottom: 3px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Two-Tab Navigation */
+    .tabs-nav {
       display: grid;
-      grid-template-columns: minmax(360px, 1.18fr) minmax(320px, 0.82fr);
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #F1F5F9;
+      padding: 5px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .tab-btn {
+      min-height: 46px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 44px;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 7fr) minmax(300px, 5fr);
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .stage-toolbar {
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .cam-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cam-btn {
-      border: 1px solid var(--border); background: #F8FAFC; color: var(--text);
-      font-weight: 700; font-size: 13px; padding: 7px 11px; border-radius: 10px;
-      cursor: pointer; min-height: 38px;
-    }
-    .cam-btn:hover { background: #E2E8F0; }
-    .cam-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .cam-btn.side-primary.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    .viewport-shell {
-      position: relative;
-      width: 100%;
-      height: 540px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #EEF4FA 65%, #E2EBF5 100%);
-      user-select: none;
-      touch-action: none;
-    }
-    @media (max-width: 640px) { .viewport-shell { height: 420px; } }
-    #glCanvas { width: 100%; height: 100%; display: block; cursor: grab; }
-    #glCanvas:active { cursor: grabbing; }
-
-    .hud-top {
-      position: absolute; top: 10px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none;
-    }
-    .hud-pill {
-      background: rgba(15, 23, 42, 0.8); color: #fff;
-      font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
-      letter-spacing: 0.03em; backdrop-filter: blur(4px);
-    }
-    .hud-pill.side { background: rgba(234, 88, 12, 0.92); }
-    .hud-pill.rear { background: rgba(2, 132, 199, 0.92); }
-    .hud-pill.front { background: rgba(5, 150, 105, 0.92); }
-
-    .split-divider {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
-      background: rgba(15, 23, 42, 0.22); pointer-events: none; display: none;
-    }
-    .split-divider.show { display: block; }
-
-    .hud-lr {
-      position: absolute; bottom: 12px; left: 14px; right: 14px;
-      display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none;
-    }
-    .lr-tag {
-      background: rgba(255, 255, 255, 0.92); color: #0F172A; border: 1px solid #CBD5E1;
-      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
-    }
-    .hint-tag {
-      background: rgba(255, 255, 255, 0.86); color: #475569;
-      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 8px;
-    }
-
-    .telemetry {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      margin-top: 10px;
-    }
-    @media (max-width: 560px) { .telemetry { grid-template-columns: repeat(2, 1fr); } }
-    .tel-box {
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 10px; text-align: center;
-    }
-    .tel-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .tel-val { font-size: 16px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
-
-    .pose-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
-    .pose-code {
-      background: var(--accent); color: #fff; font-weight: 800; font-size: 14px;
-      padding: 5px 12px; border-radius: 10px; white-space: nowrap;
-    }
-    .pose-title { margin: 0; font-size: 19px; font-weight: 800; }
-    .pose-caption { margin: 8px 0 10px; font-size: 15px; color: #1E293B; }
-    .view-box {
-      background: #FFF7ED; border-left: 4px solid var(--accent);
-      padding: 10px 12px; border-radius: 8px; font-size: 13.5px; color: #7C2D12;
+    /* ===== LEFT COLUMN: CAMERA BAR + 360 STAGE + TELEMETRY ===== */
+    .cam-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       margin-bottom: 12px;
     }
-    .view-box.rear-theme {
-      background: #F0F9FF; border-left-color: var(--primary); color: #0C4A6E;
+    .cam-btn {
+      min-height: 44px;
+      padding: 6px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+      flex: 1 1 auto;
     }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .angle-pill {
-      display: inline-block; background: var(--amber-bg); color: var(--amber-txt);
-      font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 7px;
+    .cam-btn:hover {
+      background: #F0F9FF;
+      border-color: #7DD3FC;
+      color: var(--primary-dark);
+    }
+    .cam-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.24);
+    }
+    .cam-btn.side-primary.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.25);
+    }
+    .cam-btn.turntable-on {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+    }
+
+    /* Interactive 360° SVG Viewport */
+    .viewport-shell {
+      position: relative;
+      border-radius: 18px;
+      border: 1.5px solid var(--border);
+      background: radial-gradient(circle at 50% 34%, #FFFFFF 0%, #F8FAFC 66%, #EFF6FF 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+    #stageSvg {
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #stageSvg:active { cursor: grabbing; }
+
+    .hud-angle {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .hud-angle.side { background: rgba(234, 88, 12, 0.92); }
+    .hud-angle.rear { background: rgba(2, 132, 199, 0.92); }
+    .hud-angle.front { background: rgba(5, 150, 105, 0.92); }
+
+    .hud-reset {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 7;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud-reset:hover { background: #F1F5F9; }
+
+    .hud-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .lr-pill {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      transition: opacity 0.2s ease;
+    }
+    .lr-pill.left { border-color: #7DD3FC; color: var(--primary-dark); }
+    .lr-pill.right { border-color: #FDBA74; color: var(--accent-dark); }
+    .drag-hint {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* 4-Box Live 3D Telemetry */
+    .tel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .tel-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .tel-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .tel-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--subtle);
+    }
+    .tel-val {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .tel-val.blue { color: var(--primary-dark); }
+    .tel-val.orange { color: var(--accent-dark); }
+
+    /* ===== RIGHT COLUMN: BEAT INFO + CONTROLS + EXPORT ===== */
+    .beat-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .beat-badge {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .beat-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .beat-caption {
+      margin: 6px 0 12px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #1E293B;
+      line-height: 1.55;
+    }
+
+    /* Highlighted Guidance Box */
+    .rear-guide {
+      background: #FFF7ED;
+      border: 1px solid #FED7AA;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .rear-guide.rear-theme {
+      background: #F0F9FF;
+      border-color: #BAE6FD;
+      border-left-color: var(--primary);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
     }
     .rec-pill {
-      display: inline-block; background: #0F172A; color: #FFFFFF;
-      font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 7px;
+      display: inline-block;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .angle-pill {
+      display: inline-block;
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+    .rear-tip-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7C2D12;
+      line-height: 1.48;
+    }
+    .rear-guide.rear-theme .rear-tip-text {
+      color: #0C4A6E;
     }
 
-    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    /* Playback Buttons */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .btn {
-      border: 1px solid var(--border); background: var(--card); color: var(--text);
-      font-weight: 700; font-size: 14px; padding: 9px 14px; border-radius: 12px;
-      cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 6px;
+      min-height: 46px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
     }
     .btn:hover { background: #F1F5F9; }
-    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .btn-accent:hover { background: var(--accent-dark); }
-    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-green { background: var(--emerald); border-color: var(--emerald); color: #fff; }
-    .btn-green:hover { background: #047857; }
-
-    .scrubber-wrap { margin: 10px 0 12px; }
-    .scrubber-label {
-      display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--muted);
-      margin-bottom: 4px;
+    .btn:active { transform: scale(0.98); }
+    .btn-cta {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      flex: 1 1 160px;
+      box-shadow: 0 4px 10px rgba(249, 115, 22, 0.24);
     }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .btn-cta:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-cta.playing {
+      background: var(--text);
+      border-color: var(--text);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+    }
+    .btn-blue {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-blue:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #FFFFFF;
+      width: 100%;
+    }
+    .btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); }
 
-    .toggles { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    /* Timeline Scrubber */
+    .scrubber-wrap { margin: 10px 0 14px; }
+    .scrubber-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .scrubber-num {
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
+      cursor: grab;
+    }
+    input[type="range"].scrubber::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
+      cursor: grab;
+    }
+
+    /* Overlay Toggle Chips */
+    .chips-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) { .chips-grid { grid-template-columns: 1fr; } }
     .chip {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: #F1F5F9; padding: 7px 11px; border-radius: 10px;
-      font-size: 13px; font-weight: 700; cursor: pointer; min-height: 40px; user-select: none;
+      min-height: 44px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
     }
-    .chip input { width: 16px; height: 16px; accent-color: var(--primary); }
+    .chip:hover { background: #F1F5F9; }
+    .chip input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
 
+    /* 8-Beat Quick-Jump Grid */
+    .section-lbl {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
     .beats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 7px; margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
     }
+    @media (max-width: 420px) { .beats-grid { grid-template-columns: repeat(2, 1fr); } }
     .beat-btn {
-      border: 1px solid var(--border); background: #F8FAFC; color: var(--text);
-      font-weight: 700; font-size: 13px; padding: 9px 4px; border-radius: 10px;
-      cursor: pointer; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 48px;
+      padding: 6px 4px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #F8FAFC;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      transition: all 0.14s ease;
     }
-    .beat-btn small { font-size: 10px; font-weight: 600; opacity: 0.78; }
-    .beat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .beat-btn small {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.78;
+      margin-top: 2px;
+    }
+    .beat-btn:hover { border-color: #FDBA74; background: #FFF7ED; }
+    .beat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.24);
+    }
 
-    details.tuner {
-      background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 14px;
+    /* Export Section */
+    .export-wrap {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    details.tuner summary { font-size: 13.5px; font-weight: 800; cursor: pointer; color: #334155; }
-    .tuner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 10px; }
-    .tuner-item label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 480px) { .export-row { grid-template-columns: 1fr; } }
 
-    .export-box {
-      border-top: 1px solid var(--border); padding-top: 12px;
-      display: flex; flex-direction: column; gap: 8px;
+    /* ===== SECOND TAB: GALLERY 8 POSES ===== */
+    .gallery-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    .export-title { font-size: 13px; font-weight: 800; color: #334155; }
-    .export-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .status-msg { font-size: 12.5px; font-weight: 700; color: var(--emerald); min-height: 18px; }
-    .error-banner {
-      display: none; background: #FEF2F2; border: 1px solid #FCA5A5; color: #991B1B;
-      padding: 12px; border-radius: 12px; margin-bottom: 12px; font-size: 14px; font-weight: 700;
+    .gallery-header h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
     }
+    .gallery-header p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .gallery-cam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .gal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .gal-card:hover {
+      border-color: #FDBA74;
+      box-shadow: var(--shadow-md);
+    }
+    .gal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .gal-code {
+      background: var(--accent-soft);
+      color: #9A3412;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .gal-short {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+    }
+    .gal-svg-wrap {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #F8FAFC 100%);
+      padding: 6px;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+    }
+    .gal-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .gal-caption {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .gal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Toast Notification (no alert/confirm) */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      background: var(--text);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+    }
+    .toast-ok {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .toast-show { transform: translateY(0); opacity: 1; }
+    .toast-hide { transform: translateY(18px); opacity: 0; pointer-events: none; }
+
+    .hidden { display: none !important; }
+
+    @keyframes dashFlow { to { stroke-dashoffset: -20; } }
+    .sgk-arrow-flow { animation: dashFlow 1.0s linear infinite; }
   </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <div>
-      <span class="badge">GDTC LỚP 6 • BÀI 3 (NHỊP 24–30)</span>
-      <span class="badge badge-side">TỐI ƯU: GÓC NGANG 90° (MẶT PHẲNG TRƯỚC–SAU)</span>
-      <h1>Mô hình 3D Bổ trợ Góc nhìn Ngang & Phía sau (Nhịp 24–30)</h1>
-      <p class="subtitle">Khớp mẫu học sinh nam SGK trang 58–60. Bài 3 gồm bật chống sấp, đánh tay sau, bật ưỡn căng trên không và tiếp đất nên góc nhìn NGANG 90° giúp học sinh và giám khảo đối chiếu rõ nhất.</p>
+
+  <!-- ===== TOP HEADER ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="4.8" r="2.2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 9.5L12 11l7-1.5M12 11v5.2m0 0l-3 5m3-5l3 5" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-badge">GDTC LỚP 6 • BÀI 3 • KẾT NỐI TRI THỨC • VECTOR SVG 2.5D XOAY 360° 60FPS</div>
+          <h1>Bài thể dục liên hoàn (Nhịp 24 – Nhịp 30)</h1>
+          <p class="brand-sub">Tối ưu góc nhìn Ngang 90° (chống sấp, đánh tay sau, bật nhảy ưỡn căng) • Kéo chuột/chạm xoay 360°</p>
+        </div>
+      </div>
+
+      <nav class="tabs-nav" role="tablist" aria-label="Chế độ xem bài thể dục">
+        <button id="tabStage" class="tab-btn active" type="button" role="tab" aria-selected="true">▶ Trình diễn 60fps (Xoay 360°)</button>
+        <button id="tabGallery" class="tab-btn" type="button" role="tab" aria-selected="false">▦ Bảng 8 tư thế Vector</button>
+      </nav>
     </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== TAB 1: TRÌNH DIỄN 60FPS (XOAY 360°) ===== -->
+    <section id="viewStage" class="stage-grid">
+      <!-- LEFT COLUMN: MAIN 360° SVG STAGE CARD -->
+      <div class="card">
+        <div class="cam-toolbar" role="group" aria-label="Chọn góc nhìn 360 độ">
+          <button class="cam-btn side-primary active" type="button" data-yaw="90" data-pitch="7">Ngang 90° (Khuyên dùng)</button>
+          <button class="cam-btn" type="button" data-yaw="180" data-pitch="7">Phía sau 180° (Cùng chiều)</button>
+          <button class="cam-btn" type="button" data-yaw="0" data-pitch="7">Chính diện 0° (So SGK)</button>
+          <button class="cam-btn" type="button" data-yaw="52" data-pitch="14">Chéo 3/4 ngang</button>
+          <button class="cam-btn" type="button" data-yaw="-90" data-pitch="7">◀ Ngang đối diện</button>
+          <button id="btnTurntable" class="cam-btn" type="button">⟳ Tự xoay 360°</button>
+        </div>
+
+        <div class="viewport-shell">
+          <span id="hudAngle" class="hud-angle side">GÓC NHÌN: NGANG PHẢI 90°</span>
+          <button id="btnResetSide" class="hud-reset" type="button" title="Quay về góc nhìn ngang 90°">↺ Ngang 90°</button>
+
+          <svg id="stageSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" role="img" aria-label="Nhân vật thể dục Bài 3 nhịp 24 đến 30 vector SVG 2.5D xoay 360 độ"></svg>
+
+          <div class="hud-bottom">
+            <span id="lrLeft" class="lr-pill left">◀ PHÍA SAU LƯNG</span>
+            <span class="drag-hint">Kéo ngang/dọc trên hình để xoay 360°</span>
+            <span id="lrRight" class="lr-pill right">PHÍA TRƯỚC MẶT ▶</span>
+          </div>
+        </div>
+
+        <!-- 4-Box Live 3D Angle Telemetry Strip -->
+        <div class="tel-grid">
+          <div class="tel-box">
+            <div class="tel-lbl">Gập / Ưỡn thân</div>
+            <div id="telTorso" class="tel-val orange">68°</div>
+          </div>
+          <div class="tel-box">
+            <div class="tel-lbl">Khuỷu tay</div>
+            <div id="telElbow" class="tel-val">180°</div>
+          </div>
+          <div class="tel-box">
+            <div class="tel-lbl">Khớp gối</div>
+            <div id="telKnee" class="tel-val blue">180°</div>
+          </div>
+          <div class="tel-box">
+            <div class="tel-lbl">Độ cao rời đất</div>
+            <div id="telAir" class="tel-val">0 cm</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: CONTROL & GUIDANCE CARD -->
+      <div class="card">
+        <div class="beat-header">
+          <span id="beatBadge" class="beat-badge">Nhịp 24</span>
+          <h2 id="beatTitle" class="beat-title">Bật chân ra sau chống sấp</h2>
+        </div>
+        <p id="beatCaption" class="beat-caption"></p>
+
+        <!-- Highlighted Guidance Box -->
+        <div id="guideBox" class="rear-guide">
+          <div class="pill-row">
+            <span id="viewRecPill" class="rec-pill">Bắt buộc: Góc NGANG 90°</span>
+            <span id="angleRefPill" class="angle-pill"></span>
+          </div>
+          <p id="rearTipText" class="rear-tip-text"></p>
+        </div>
+
+        <!-- Playback Controls Row -->
+        <div class="controls-row">
+          <button id="btnPlay" class="btn btn-cta playing" type="button">⏸ Tạm dừng</button>
+          <button id="btnPrev" class="btn" type="button">◀ Nhịp trước</button>
+          <button id="btnNext" class="btn" type="button">Nhịp sau ▶</button>
+          <button id="btnSpeed" class="btn" type="button">Tốc độ: 1x</button>
+        </div>
+
+        <!-- 60fps Timeline Scrubber -->
+        <div class="scrubber-wrap">
+          <div class="scrubber-head">
+            <span>Thanh tua liên hoàn mượt 60fps (Nhịp 23 → 30)</span>
+            <span id="timeReadout" class="scrubber-num">1.0 / 8.0</span>
+          </div>
+          <input id="scrubber" class="scrubber" type="range" min="0" max="8" step="0.02" value="1" aria-label="Thanh tua từ TTCB nhịp 23 đến Nhịp 30" />
+        </div>
+
+        <!-- Functional Overlay Toggle Chips -->
+        <div class="chips-grid">
+          <label class="chip">
+            <input id="chkArrows" type="checkbox" checked />
+            <span>Mũi tên SGK</span>
+          </label>
+          <label class="chip">
+            <input id="chkXray" type="checkbox" checked />
+            <span>X-quang tay khuất</span>
+          </label>
+          <label class="chip">
+            <input id="chkAI" type="checkbox" />
+            <span>Điểm khớp AI</span>
+          </label>
+          <label class="chip">
+            <input id="chkLabels" type="checkbox" />
+            <span>Nhãn Trái (T) / Phải (P)</span>
+          </label>
+        </div>
+
+        <!-- 8-Beat Quick-Jump Grid -->
+        <div class="section-lbl">Chọn nhanh nhịp (8 tư thế Bài 3):</div>
+        <div id="beatsGrid" class="beats-grid"></div>
+
+        <!-- Export Section -->
+        <div class="export-wrap">
+          <div class="section-lbl" style="margin-bottom:0;">Xuất file Vector SVG (đúng góc 360° &amp; lớp phủ đang xem):</div>
+          <div class="export-row">
+            <button id="btnDownloadOne" class="btn btn-blue" type="button">⬇ Tải .SVG góc đang xem</button>
+            <button id="btnCopySvg" class="btn" type="button">📋 Sao chép mã SVG</button>
+          </div>
+          <button id="btnDownloadSheet" class="btn btn-green" type="button">⬇ Tải bảng 8 tư thế (.svg)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB 2: BẢNG 8 TƯ THẾ VECTOR ===== -->
+    <section id="viewGallery" class="hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <div class="gallery-header">
+          <div>
+            <h2 id="galleryTitle">Bảng 8 tư thế Vector — Góc nhìn Ngang phải 90°</h2>
+            <p>Toàn bộ 8 tư thế Bài 3 (TTCB như nhịp 23 &amp; Nhịp 24 – Nhịp 30) được dựng trực tiếp từ động cơ 3D tại đúng góc máy hiện tại. Bấm vào thẻ bất kỳ để xoay 360° và xem chuyển động 60fps.</p>
+          </div>
+          <div class="gallery-cam-bar">
+            <button class="btn" type="button" data-gal-yaw="90" data-gal-pitch="7">Ngang 90°</button>
+            <button class="btn" type="button" data-gal-yaw="180" data-gal-pitch="7">Phía sau 180°</button>
+            <button class="btn" type="button" data-gal-yaw="0" data-gal-pitch="7">Chính diện 0°</button>
+            <button class="btn" type="button" data-gal-yaw="52" data-gal-pitch="14">Chéo 3/4 ngang</button>
+            <button id="btnGalDownload" class="btn btn-blue" type="button">⬇ Tải bảng 8 tư thế (.svg)</button>
+          </div>
+        </div>
+      </div>
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast toast-hide" role="status" aria-live="polite">
+    <span class="toast-ok">✓</span>
+    <span id="toastMsg">Đã hoàn tất!</span>
   </div>
-
-  <div id="errBanner" class="error-banner">
-    Không tải được thư viện Three.js. Vui lòng kiểm tra kết nối mạng rồi tải lại trang (F5).
-  </div>
-
-  <div class="layout">
-    <!-- LEFT: 3D STAGE -->
-    <div class="card">
-      <div class="stage-toolbar">
-        <div class="cam-group" id="camBtns">
-          <button class="cam-btn side-primary active" data-cam="right">Nghiêng 90° (Khuyên dùng)</button>
-          <button class="cam-btn" data-cam="rear">Phía sau 180°</button>
-          <button class="cam-btn" data-cam="front">Chính diện (So SGK)</button>
-          <button class="cam-btn" data-cam="left">Nghiêng đối diện</button>
-          <button class="cam-btn" data-cam="isoSide">Chéo 3/4</button>
-        </div>
-        <button class="cam-btn" id="btnSplit">◫ So sánh Chính diện | Ngang</button>
-      </div>
-
-      <div class="viewport-shell" id="viewportShell">
-        <canvas id="glCanvas"></canvas>
-        <div class="split-divider" id="splitDivider"></div>
-        <div class="hud-top">
-          <span class="hud-pill side" id="hudLeft">GÓC NHÌN NGANG • 90° (HƯỚNG MẶT PHẢI)</span>
-          <span class="hud-pill side" id="hudRight" style="display:none">GÓC NGANG 90° (XUẤT ẢNH)</span>
-        </div>
-        <div class="hud-lr">
-          <span class="lr-tag" id="tagLeft">◀ PHÍA SAU LƯNG</span>
-          <span class="hint-tag">Kéo để xoay 360° • Cuộn để thu phóng</span>
-          <span class="lr-tag" id="tagRight">PHÍA TRƯỚC MẶT ▶</span>
-        </div>
-      </div>
-
-      <div class="telemetry">
-        <div class="tel-box"><div class="tel-label">Góc Thân / Sàn</div><div class="tel-val" id="telTorso">0°</div></div>
-        <div class="tel-box"><div class="tel-label">Khuỷu tay</div><div class="tel-val" id="telElbow">180°</div></div>
-        <div class="tel-box"><div class="tel-label">Khớp Gối</div><div class="tel-val" id="telKnee">180°</div></div>
-        <div class="tel-box"><div class="tel-label">Độ cao rời đất</div><div class="tel-val" id="telAir">0 cm</div></div>
-      </div>
-    </div>
-
-    <!-- RIGHT: CONTROLS & EXPORT -->
-    <div class="card">
-      <div class="pose-head">
-        <span class="pose-code" id="poseCode">Nhịp 24</span>
-        <h2 class="pose-title" id="poseTitle">Bật chân ra sau chống sấp</h2>
-      </div>
-      <p class="pose-caption" id="poseCaption"></p>
-
-      <div class="view-box" id="viewBox">
-        <div class="pill-row">
-          <span class="rec-pill" id="recPill">Bắt buộc: Góc NGANG 90°</span>
-          <span class="angle-pill" id="angleRef"></span>
-        </div>
-        <div id="viewNote"></div>
-      </div>
-
-      <div class="controls-row">
-        <button class="btn btn-accent" id="btnPlay">▶ Chạy liền mạch</button>
-        <button class="btn" id="btnPrev">◀ Trước</button>
-        <button class="btn" id="btnNext">Sau ▶</button>
-        <button class="btn" id="btnSpeed">1x</button>
-      </div>
-
-      <div class="scrubber-wrap">
-        <div class="scrubber-label">
-          <span>Thanh tua liên hoàn 60fps (Nhịp 23 → 30)</span>
-          <span id="timeLabel">1.0 / 8.0</span>
-        </div>
-        <input type="range" id="scrubber" min="0" max="8" step="0.02" value="1" />
-      </div>
-
-      <div class="toggles">
-        <label class="chip"><input type="checkbox" id="chkAutoCam" /> Tự đổi góc tối ưu theo nhịp</label>
-        <label class="chip"><input type="checkbox" id="chkSkeleton" /> Khớp AI 3D</label>
-        <label class="chip"><input type="checkbox" id="chkXray" /> X-quang thân</label>
-        <label class="chip"><input type="checkbox" id="chkGrid" checked /> Lưới sàn</label>
-        <label class="chip"><input type="checkbox" id="chkPonytail" /> Đổi tóc nữ (đuôi ngựa)</label>
-        <label class="chip"><input type="checkbox" id="chkTransparent" checked /> PNG nền trong suốt</label>
-      </div>
-
-      <div class="beats-grid" id="beatsGrid"></div>
-
-      <details class="tuner">
-        <summary>⚙ Tinh chỉnh vi góc nhịp hiện tại (phòng giám khảo góp ý)</summary>
-        <div class="tuner-grid">
-          <div class="tuner-item">
-            <label><span>Gập / Ưỡn thân</span><span id="vBend">0°</span></label>
-            <input type="range" id="slBend" min="-32" max="85" step="1" value="0" />
-          </div>
-          <div class="tuner-item">
-            <label><span>Độ cao hông (Y)</span><span id="vPelvisY">0.83m</span></label>
-            <input type="range" id="slPelvisY" min="0.24" max="1.18" step="0.01" value="0.83" />
-          </div>
-          <div class="tuner-item">
-            <label><span>Góc vung tay</span><span id="vArmPitch">0°</span></label>
-            <input type="range" id="slArmPitch" min="-45" max="195" step="1" value="0" />
-          </div>
-          <div class="tuner-item">
-            <label><span>Ngửa / Cúi đầu</span><span id="vHeadPitch">0°</span></label>
-            <input type="range" id="slHeadPitch" min="-40" max="55" step="1" value="0" />
-          </div>
-        </div>
-        <div style="margin-top:8px;">
-          <button class="cam-btn" id="btnResetTune">↺ Khôi phục chuẩn SGK</button>
-        </div>
-      </details>
-
-      <div class="export-box">
-        <div class="export-title">Xuất ảnh PNG siêu nét (900×1040, ống kính tele ít méo):</div>
-        <div class="export-row">
-          <button class="btn btn-accent" id="btnExportOneSide">⬇ Tải PNG Ngang 90° (nhịp này)</button>
-          <button class="btn btn-primary" id="btnExportOneRear">⬇ Tải PNG Phía sau 180° (nhịp này)</button>
-        </div>
-        <div class="export-row">
-          <button class="btn btn-green" id="btnExportSheetSide">⬇ Tải bảng 8 tư thế Góc NGANG 90°</button>
-          <button class="btn" id="btnExportSheetRear">⬇ Tải bảng 8 tư thế Góc SAU 180°</button>
-        </div>
-        <div class="export-row">
-          <button class="btn" id="btnExportAllOptimal">⬇ Tải lần lượt 8 PNG lẻ (tự chọn góc tối ưu mỗi nhịp)</button>
-        </div>
-        <div class="status-msg" id="statusMsg"></div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <script>
+// @@ENGINE-START
+/**
+ * BẢNG MÀU CHUẨN ĐỒNG PHỤC GDTC LỚP 6 — BỘ KẾT NỐI TRI THỨC
+ */
+const COLORS = {
+  outline: '#1E293B',
+  hair: '#334155',
+  hairHi: '#475569',
+  skin: '#F8C9A4',
+  skinShade: '#E3AC82',
+  shirtTop: '#FFFFFF',
+  shirtTopFar: '#EFF4F9',
+  shirtBottom: '#FFEB00',
+  shirtBottomShade: '#E6CF00',
+  collar: '#1868B7',
+  collarFar: '#125190',
+  pants: '#146BC0',
+  pantsFar: '#0F5AA3',
+  stripe: '#FFFFFF',
+  stripeFar: '#D8E8FA',
+  sock: '#FDE047',
+  sockFar: '#E6CC32',
+  shoe: '#F97316',
+  shoeHeel: '#C2410C',
+  sole: '#FFFFFF',
+  soleFar: '#E2E8F0',
+  floorRing: '#CBD5E1',
+  floorAxis: '#94A3B8',
+  shadow: 'rgba(15, 23, 42, 0.16)',
+  arrowRed: '#DC2626',
+  arrowBlue: '#0284C7',
+  xrayStroke: '#0EA5E9',
+  xrayFill: 'rgba(14, 165, 233, 0.18)',
+  aiBone: '#0284C7',
+  aiJoint: '#EA580C',
+  aiRing: '#FFFFFF',
+  badgeL: '#0284C7',
+  badgeR: '#EA580C',
+};
+
+/**
+ * THÔNG SỐ GIẢI PHẪU 3D (Body Space: +X = TRÁI nhân vật, -Y = LÊN TRÊN, +Z = PHÍA TRƯỚC)
+ * Sàn nằm tại y = 342, tâm chiếu (180, 198).
+ * Tỉ lệ quy đổi chuẩn đồng bộ với Bài 1: ~145 SVG units / 1 mét thực tế.
+ */
+const ANATOMY = {
+  cx: 180,
+  cy: 198,
+  groundY: 342,
+  fov: 620,
+  hipHalfW: 11.8,
+  waistHalfW: 15.0,
+  shoulderHalfW: 20.8,
+  torsoLower: 34,
+  torsoUpper: 38,
+  neckLen: 9.5,
+  headR: 17.5,
+  thighLen: 58,
+  shinLen: 56,
+  upperArmLen: 41,
+  forearmLen: 38,
+  handLen: 14.5,
+  sleeveRatio: 0.44,
+};
+
+/**
+ * 8 TƯ THẾ CHUẨN SGK GDTC LỚP 6 — BÀI 3 (TTCB NHƯ NHỊP 23 & NHỊP 24 – NHỊP 30)
+ * Tham chiếu trực tiếp SGK Kết nối tri thức trang 58–60 & hình học bản 3D:
+ *   - pelvisH: độ cao hông tính từ mặt sàn groundY (lớn = cao hơn)
+ *   - pelvisZ: độ lệch hông trước(+)/sau(-) theo mặt phẳng dọc
+ *   - torsoBend: góc gập thân ra trước (+) hoặc ưỡn căng ra sau (-) so với trục đứng (độ)
+ *   - headPitch: góc ngửa(+) / cúi(-) đầu TƯƠNG ĐỐI so với trục thân trên (độ)
+ *   - stance: nửa khoảng cách hai chân (X)
+ *   - ankleZ: vị trí cổ chân theo trục trước(+)/sau(-)
+ *   - airLift: độ cao nhấc khỏi mặt sàn của mũi giày (SVG units; 145 units = 100cm)
+ *   - shoePitch: góc chúi mũi / kiễng gót giày (rad; 0 = bàn chân phẳng, ~0.55 = ngồi kiễng gót, ~0.95 = chống mũi chân plank / duỗi mũi nhảy)
+ *   - legStraight: mức độ duỗi thẳng gối (0 = giải IK tự nhiên, 1 = thẳng trục)
+ *   - armPitch: góc vung tay trong mặt phẳng dọc so với trục xuống của thân (0° = xuôi thân, 90° = trước ngang vai, 180° = lên cao, -20° = đánh sau)
+ *   - armSpread: góc mở hai tay sang ngang (0° = song song, 22° = hình chữ V)
+ *   - armPlant: 1 = bàn tay chống phẳng trên mặt đất (giải 2-Bone IK), 0 = tay vung tự do (FK)
+ *   - plantZ / plantSpread: vị trí bàn tay chống đất khi armPlant = 1
+ */
 const POSES = [
   {
-    "code": "TTCB",
-    "shortTitle": "Như nhịp 23 (Chuẩn bị)",
-    "caption": "Như nhịp 23: ngồi trên hai gót chân, hai tay duỗi thẳng chống đất bằng cả bàn tay, mắt nhìn tay.",
-    "viewRec": "side",
-    "viewRecLabel": "Khuyên dùng: Góc NGANG 90°",
-    "viewNote": "Góc nghiêng 90° cho thấy rõ độ gập gối, tư thế ngồi trên hai gót kiễng và hai tay duỗi thẳng chống đất trước mũi chân.",
-    "angleRef": "Gối ~35° • Khuỷu ~170° • Gót kiễng",
-    "pelvisY": 0.29,
-    "pelvisZ": -0.14,
-    "torsoBend": 54,
-    "headPitch": -22,
-    "stance": 0.092,
-    "ankleZ": -0.075,
-    "ankleY": 0.106,
-    "shoePitch": 0.58,
-    "legStraight": 0,
-    "armPitch": 42,
-    "armSpread": 12,
-    "armPlant": 1,
-    "plantZ": 0.22,
-    "plantSpread": 0.195,
-    "palm": "down"
+    code: 'TTCB',
+    btnLabel: 'TTCB',
+    btnSub: 'Như N23',
+    shortTitle: 'Như nhịp 23 (Chuẩn bị)',
+    caption: 'Như nhịp 23: Ngồi trên hai gót chân, hai tay duỗi thẳng chống đất bằng cả bàn tay, mắt nhìn tay.',
+    viewRec: 'side',
+    viewRecLabel: 'Khuyên dùng: Góc NGANG 90°',
+    rearTip: 'Góc nghiêng 90° cho thấy rõ độ gập gối, tư thế ngồi trên hai gót kiễng và hai tay duỗi thẳng chống đất trước mũi chân.',
+    angleRef: 'Gối ~34° • Khuỷu ~170° • Gót kiễng',
+    pelvisH: 48,
+    pelvisZ: -18,
+    torsoBend: 58,
+    headPitch: -20,
+    stance: 13,
+    ankleZ: -8,
+    airLift: 0,
+    shoePitch: 0.56,
+    legStraight: 0,
+    armPitch: 44,
+    armSpread: 10,
+    armPlant: 1,
+    plantZ: 32,
+    plantSpread: 25,
+    palmMode: 'down',
+    arrow: 'none',
   },
   {
-    "code": "Nhịp 24",
-    "shortTitle": "Bật chân ra sau chống sấp",
-    "caption": "Hai chân bật ra sau, thân người duỗi thẳng, hai chân khép, nửa trước bàn chân chống đất, đầu ngửa, mắt nhìn phía trước.",
-    "viewRec": "side",
-    "viewRecLabel": "Bắt buộc: Góc NGANG 90°",
-    "viewNote": "Góc nghiêng 90° là góc tối ưu nhất: thể hiện rõ trục thẳng vai–hông–gối–cổ chân (không võng lưng/nhô mông), tay chống thẳng và đầu ngửa nhìn trước.",
-    "angleRef": "Thân thẳng ~175° • Gối 180° • Nửa trước bàn chân chống đất",
-    "pelvisY": 0.405,
-    "pelvisZ": 0.08,
-    "torsoBend": 68,
-    "headPitch": 46,
-    "stance": 0.068,
-    "ankleZ": -0.635,
-    "ankleY": 0.135,
-    "shoePitch": 0.98,
-    "legStraight": 1,
-    "armPitch": 88,
-    "armSpread": 2,
-    "armPlant": 1,
-    "plantZ": 0.515,
-    "plantSpread": 0.158,
-    "palm": "down"
+    code: 'Nhịp 24',
+    btnLabel: 'N24',
+    btnSub: 'Ngang 90°',
+    shortTitle: 'Bật chân ra sau chống sấp',
+    caption: 'Nhịp 24. Hai chân bật ra sau, thân người duỗi thẳng, hai chân khép, nửa trước bàn chân chống đất, đầu ngửa, mắt nhìn phía trước.',
+    viewRec: 'side',
+    viewRecLabel: 'Bắt buộc: Góc NGANG 90°',
+    rearTip: 'Góc nghiêng 90° là góc tối ưu nhất: thể hiện rõ trục thẳng vai–hông–gối–cổ chân (không võng lưng/nhô mông), tay chống thẳng và đầu ngửa nhìn trước.',
+    angleRef: 'Thân thẳng ~175° • Gối 178° • Chống nửa trước bàn chân',
+    pelvisH: 57,
+    pelvisZ: 8,
+    torsoBend: 68,
+    headPitch: 58,
+    stance: 10,
+    ankleZ: -96,
+    airLift: 0,
+    shoePitch: 0.96,
+    legStraight: 1,
+    armPitch: 88,
+    armSpread: 2,
+    armPlant: 1,
+    plantZ: 74,
+    plantSpread: 22,
+    palmMode: 'down',
+    arrow: 'plank_back',
   },
   {
-    "code": "Nhịp 25",
-    "shortTitle": "Bật thu hai chân về nhịp 23",
-    "caption": "Hai chân bật thu về như nhịp 23: ngồi trên hai gót chân, hai tay duỗi thẳng chống đất bằng cả bàn tay, mắt nhìn tay.",
-    "viewRec": "side",
-    "viewRecLabel": "Khuyên dùng: Góc NGANG 90°",
-    "viewNote": "Góc nghiêng 90° khớp liền mạch với nhịp 24, giúp học sinh hình dung rõ quỹ đạo bật thu hai gối gọn về giữa hai cánh tay.",
-    "angleRef": "Gối ~35° • Khuỷu ~170° • Bàn tay giữ nguyên trên đất",
-    "pelvisY": 0.29,
-    "pelvisZ": -0.14,
-    "torsoBend": 54,
-    "headPitch": -22,
-    "stance": 0.092,
-    "ankleZ": -0.075,
-    "ankleY": 0.106,
-    "shoePitch": 0.58,
-    "legStraight": 0,
-    "armPitch": 42,
-    "armSpread": 12,
-    "armPlant": 1,
-    "plantZ": 0.22,
-    "plantSpread": 0.195,
-    "palm": "down"
+    code: 'Nhịp 25',
+    btnLabel: 'N25',
+    btnSub: 'Ngang 90°',
+    shortTitle: 'Bật thu hai chân về nhịp 23',
+    caption: 'Nhịp 25. Hai chân bật thu về như nhịp 23: ngồi trên hai gót chân, hai tay duỗi thẳng chống đất bằng cả bàn tay, mắt nhìn tay.',
+    viewRec: 'side',
+    viewRecLabel: 'Khuyên dùng: Góc NGANG 90°',
+    rearTip: 'Góc nghiêng 90° khớp liền mạch với nhịp 24, giúp học sinh hình dung rõ quỹ đạo bật thu hai gối gọn về giữa hai cánh tay.',
+    angleRef: 'Gối ~34° • Khuỷu ~170° • Bàn tay giữ nguyên trên đất',
+    pelvisH: 48,
+    pelvisZ: -18,
+    torsoBend: 58,
+    headPitch: -20,
+    stance: 13,
+    ankleZ: -8,
+    airLift: 0,
+    shoePitch: 0.56,
+    legStraight: 0,
+    armPitch: 44,
+    armSpread: 10,
+    armPlant: 1,
+    plantZ: 32,
+    plantSpread: 25,
+    palmMode: 'down',
+    arrow: 'plank_tuck',
   },
   {
-    "code": "Nhịp 26",
-    "shortTitle": "Đứng thẳng, hai tay lên cao",
-    "caption": "Đứng thẳng, hai chân khép, hai tay đưa lên cao, lòng bàn tay hướng vào nhau, mắt nhìn theo tay.",
-    "viewRec": "rear",
-    "viewRecLabel": "Phù hợp: Góc NGANG 90° hoặc PHÍA SAU 180°",
-    "viewNote": "Góc ngang 90° kiểm tra thẳng lưng–tay không ngửa sớm (như Hình 4 SGK tr.60); góc phía sau 180° kiểm tra hai tay song song khép sát tai.",
-    "angleRef": "Vai 180° • Khuỷu 180° • Gối 180°",
-    "pelvisY": 0.83,
-    "pelvisZ": 0.0,
-    "torsoBend": 0,
-    "headPitch": 24,
-    "stance": 0.068,
-    "ankleZ": 0.0,
-    "ankleY": 0.062,
-    "shoePitch": 0.0,
-    "legStraight": 1,
-    "armPitch": 180,
-    "armSpread": 3,
-    "armPlant": 0,
-    "plantZ": 0.0,
-    "plantSpread": 0.16,
-    "palm": "in"
+    code: 'Nhịp 26',
+    btnLabel: 'N26',
+    btnSub: 'Ngang / Sau',
+    shortTitle: 'Đứng thẳng, hai tay lên cao',
+    caption: 'Nhịp 26. Đứng thẳng, hai chân khép, hai tay đưa lên cao, lòng bàn tay hướng vào nhau, mắt nhìn theo tay.',
+    viewRec: 'rear',
+    viewRecLabel: 'Phù hợp: Góc NGANG 90° hoặc PHÍA SAU 180°',
+    rearTip: 'Góc ngang 90° kiểm tra thẳng lưng–tay không ngửa sớm (như Hình 4 SGK tr.60); góc phía sau 180° kiểm tra hai tay song song khép sát tai.',
+    angleRef: 'Vai 180° • Khuỷu 180° • Gối 180°',
+    pelvisH: 124,
+    pelvisZ: 0,
+    torsoBend: 0,
+    headPitch: 24,
+    stance: 10,
+    ankleZ: 0,
+    airLift: 0,
+    shoePitch: 0,
+    legStraight: 1,
+    armPitch: 180,
+    armSpread: 3,
+    armPlant: 0,
+    plantZ: 0,
+    plantSpread: 22,
+    palmMode: 'in',
+    arrow: 'stand_up',
   },
   {
-    "code": "Nhịp 27",
-    "shortTitle": "Khuỵu gối, đánh tay ra sau tạo đà",
-    "caption": "Hai gối khuỵu, hai tay đưa thẳng ra trước, xuống dưới, ra sau, lòng bàn tay hướng vào nhau. Thân trên ngả ra trước, đầu ngửa, mắt nhìn phía trước.",
-    "viewRec": "side",
-    "viewRecLabel": "Bắt buộc: Góc NGANG 90°",
-    "viewNote": "Góc chính diện và phía sau đều che khuất cánh tay đánh sau lưng. Góc nghiêng 90° hiển thị trọn vẹn góc khuỵu gối, độ ngả thân 30° và tay duỗi thẳng ra sau.",
-    "angleRef": "Gối ~112° • Ngả thân 30° • Tay đánh sau ~45°",
-    "pelvisY": 0.71,
-    "pelvisZ": -0.12,
-    "torsoBend": 30,
-    "headPitch": 28,
-    "stance": 0.075,
-    "ankleZ": 0.0,
-    "ankleY": 0.062,
-    "shoePitch": 0.0,
-    "legStraight": 0,
-    "armPitch": -18,
-    "armSpread": 8,
-    "armPlant": 0,
-    "plantZ": 0.0,
-    "plantSpread": 0.16,
-    "palm": "in"
+    code: 'Nhịp 27',
+    btnLabel: 'N27',
+    btnSub: 'Ngang 90°',
+    shortTitle: 'Khuỵu gối, đánh tay ra sau tạo đà',
+    caption: 'Nhịp 27. Hai gối khuỵu, hai tay đưa thẳng ra trước, xuống dưới, ra sau, lòng bàn tay hướng vào nhau. Thân trên ngả ra trước, đầu ngửa, mắt nhìn phía trước.',
+    viewRec: 'side',
+    viewRecLabel: 'Bắt buộc: Góc NGANG 90°',
+    rearTip: 'Góc chính diện và phía sau đều che khuất cánh tay đánh sau lưng. Góc nghiêng 90° hiển thị trọn vẹn góc khuỵu gối, độ ngả thân 30° và tay duỗi thẳng ra sau.',
+    angleRef: 'Gối ~110° • Ngả thân 30° • Tay đánh sau ~48°',
+    pelvisH: 106,
+    pelvisZ: -16,
+    torsoBend: 30,
+    headPitch: 32,
+    stance: 11,
+    ankleZ: 0,
+    airLift: 0,
+    shoePitch: 0,
+    legStraight: 0,
+    armPitch: -18,
+    armSpread: 8,
+    armPlant: 0,
+    plantZ: 0,
+    plantSpread: 22,
+    palmMode: 'in',
+    arrow: 'swing_back',
   },
   {
-    "code": "Nhịp 28",
-    "shortTitle": "Bật nhảy trên không, toàn thân ưỡn căng",
-    "caption": "Hai tay đưa nhanh ra trước, lên cao thành hình chữ V, lòng bàn tay hướng vào nhau, kết hợp hai chân bật mạnh đưa cơ thể rời đất, toàn thân ưỡn căng, mắt nhìn theo tay.",
-    "viewRec": "side",
-    "viewRecLabel": "Khuyên dùng: Góc NGANG 90° (kèm đối chiếu SAU)",
-    "viewNote": "Góc nghiêng 90° cho thấy rõ cơ thể bật rời khỏi mặt đất, mũi bàn chân duỗi thẳng và đường cong ưỡn căng toàn thân; bật Chéo 3/4 hoặc Sau để xem độ mở chữ V của tay.",
-    "angleRef": "Rời đất ~24cm • Ưỡn thân -16° • Tay mở chữ V",
-    "pelvisY": 1.05,
-    "pelvisZ": 0.04,
-    "torsoBend": -16,
-    "headPitch": 24,
-    "stance": 0.072,
-    "ankleZ": -0.16,
-    "ankleY": 0.3,
-    "shoePitch": 0.92,
-    "legStraight": 0.9,
-    "armPitch": 176,
-    "armSpread": 22,
-    "armPlant": 0,
-    "plantZ": 0.0,
-    "plantSpread": 0.16,
-    "palm": "in"
+    code: 'Nhịp 28',
+    btnLabel: 'N28',
+    btnSub: 'Ngang 90°',
+    shortTitle: 'Bật nhảy trên không, toàn thân ưỡn căng',
+    caption: 'Nhịp 28. Hai tay đưa nhanh ra trước, lên cao thành hình chữ V, lòng bàn tay hướng vào nhau, kết hợp hai chân bật mạnh đưa cơ thể rời đất, toàn thân ưỡn căng, mắt nhìn theo tay.',
+    viewRec: 'side',
+    viewRecLabel: 'Khuyên dùng: Góc NGANG 90° (kèm đối chiếu SAU)',
+    rearTip: 'Góc nghiêng 90° cho thấy rõ cơ thể bật rời khỏi mặt đất, mũi bàn chân duỗi thẳng và đường cong ưỡn căng toàn thân; xoay Chéo 3/4 hoặc Sau 180° để xem độ mở chữ V của tay.',
+    angleRef: 'Rời đất ~24cm • Ưỡn thân -16° • Tay mở chữ V',
+    pelvisH: 166,
+    pelvisZ: 6,
+    torsoBend: -16,
+    headPitch: 20,
+    stance: 10.5,
+    ankleZ: -22,
+    airLift: 34,
+    shoePitch: 0.88,
+    legStraight: 0.98,
+    armPitch: 176,
+    armSpread: 22,
+    armPlant: 0,
+    plantZ: 0,
+    plantSpread: 22,
+    palmMode: 'in',
+    arrow: 'jump_v',
   },
   {
-    "code": "Nhịp 29",
-    "shortTitle": "Tiếp đất khuỵu gối, tay đưa thẳng ra trước",
-    "caption": "Hai chân chạm đất bằng nửa trước bàn chân, gối khuỵu. Hai tay đưa nhanh ra trước, lòng bàn tay sấp, đầu thẳng, mắt nhìn theo tay.",
-    "viewRec": "side",
-    "viewRecLabel": "Bắt buộc: Góc NGANG 90°",
-    "viewNote": "Góc nghiêng 90° loại bỏ hiện tượng co ngắn hai cánh tay khi đưa ra trước, cho thấy rõ hai tay song song ngang vai (lòng bàn tay sấp), gối khuỵu giảm chấn và gót chân kiễng.",
-    "angleRef": "Tay ngang vai 90° • Gối ~108° • Chạm nửa trước bàn chân",
-    "pelvisY": 0.73,
-    "pelvisZ": -0.1,
-    "torsoBend": 15,
-    "headPitch": 15,
-    "stance": 0.075,
-    "ankleZ": -0.02,
-    "ankleY": 0.098,
-    "shoePitch": 0.48,
-    "legStraight": 0,
-    "armPitch": 105,
-    "armSpread": 2,
-    "armPlant": 0,
-    "plantZ": 0.0,
-    "plantSpread": 0.16,
-    "palm": "down"
+    code: 'Nhịp 29',
+    btnLabel: 'N29',
+    btnSub: 'Ngang 90°',
+    shortTitle: 'Tiếp đất khuỵu gối, tay đưa thẳng ra trước',
+    caption: 'Nhịp 29. Hai chân chạm đất bằng nửa trước bàn chân, gối khuỵu. Hai tay đưa nhanh ra trước, lòng bàn tay sấp, đầu thẳng, mắt nhìn theo tay.',
+    viewRec: 'side',
+    viewRecLabel: 'Bắt buộc: Góc NGANG 90°',
+    rearTip: 'Góc nghiêng 90° loại bỏ hiện tượng co ngắn hai cánh tay khi đưa ra trước, cho thấy rõ hai tay song song ngang vai (lòng bàn tay sấp), gối khuỵu giảm chấn và gót chân kiễng.',
+    angleRef: 'Tay ngang vai 90° • Gối ~106° • Chạm nửa trước bàn chân',
+    pelvisH: 112,
+    pelvisZ: -15,
+    torsoBend: 15,
+    headPitch: 15,
+    stance: 11,
+    ankleZ: -3,
+    airLift: 0,
+    shoePitch: 0.46,
+    legStraight: 0,
+    armPitch: 105,
+    armSpread: 2,
+    armPlant: 0,
+    plantZ: 0,
+    plantSpread: 22,
+    palmMode: 'down',
+    arrow: 'land_fwd',
   },
   {
-    "code": "Nhịp 30",
-    "shortTitle": "Trở về TTCB (Đứng nghiêm)",
-    "caption": "Trở về TTCB: đứng nghiêm, hai chân khép sát, lưng thẳng, hai tay duỗi thẳng sát đùi, mắt nhìn thẳng.",
-    "viewRec": "rear",
-    "viewRecLabel": "Phù hợp: Góc NGANG 90° hoặc PHÍA SAU 180°",
-    "viewNote": "Kết thúc bài thể dục liên hoàn 30 nhịp: toàn thân đứng thẳng trục, hai gót khép sát, hai tay khép nhẹ sát hai bên thân.",
-    "angleRef": "Thân thẳng 0° • Gối 180° • Khuỷu 180°",
-    "pelvisY": 0.83,
-    "pelvisZ": 0.0,
-    "torsoBend": 0,
-    "headPitch": 0,
-    "stance": 0.068,
-    "ankleZ": 0.0,
-    "ankleY": 0.062,
-    "shoePitch": 0.0,
-    "legStraight": 1,
-    "armPitch": 0,
-    "armSpread": 5,
-    "armPlant": 0,
-    "plantZ": 0.0,
-    "plantSpread": 0.16,
-    "palm": "in"
-  }
+    code: 'Nhịp 30',
+    btnLabel: 'N30',
+    btnSub: 'Ngang / Sau',
+    shortTitle: 'Trở về TTCB (Đứng nghiêm)',
+    caption: 'Nhịp 30. Trở về TTCB: đứng nghiêm, hai gót chân khép sát, thân người thẳng, hai tay duỗi thẳng sát đùi, mắt nhìn thẳng.',
+    viewRec: 'rear',
+    viewRecLabel: 'Phù hợp: Góc NGANG 90° hoặc PHÍA SAU 180°',
+    rearTip: 'Kết thúc bài thể dục liên hoàn 30 nhịp: toàn thân đứng thẳng trục, hai gót khép sát, hai tay khép nhẹ sát hai bên thân.',
+    angleRef: 'Thân thẳng 0° • Gối 180° • Khuỷu 180°',
+    pelvisH: 124,
+    pelvisZ: 0,
+    torsoBend: 0,
+    headPitch: 0,
+    stance: 10,
+    ankleZ: 0,
+    airLift: 0,
+    shoePitch: 0,
+    legStraight: 1,
+    armPitch: 0,
+    armSpread: 5,
+    armPlant: 0,
+    plantZ: 0,
+    plantSpread: 22,
+    palmMode: 'in',
+    arrow: 'to_ttcb',
+  },
 ];
 
-const RIG = {
-  hipHalfW: 0.092,
-  waistHalfW: 0.112,
-  shoulderHalfW: 0.162,
-  torsoLower: 0.21,
-  torsoUpper: 0.24,
-  neckLen: 0.06,
-  headR: 0.105,
-  thighLen: 0.395,
-  shinLen: 0.375,
-  upperArmLen: 0.275,
-  forearmLen: 0.255,
-  handLen: 0.125
-};
-
-const state = {
-  t: 1, // Start directly on Nhịp 24 (High Plank)
-  playing: false,
-  speed: 1,
-  splitMode: false,
-  camPreset: 'right', // Side View 90° facing right — best for Bài 3 (Nhịp 24-30)
-  autoOptimalCam: false,
-  showSkeleton: false,
-  xray: false,
-  showGrid: true,
-  ponytail: false,
-  transparentExport: true,
-  lastTs: null,
-  overrides: {},
-  orbit: {
-    theta: -Math.PI * 0.5,
-    phi: 0.06,
-    radius: 4.15,
-    targetY: 0.96
-  }
-};
-
+/* ---------------------------------------------------------------------------
+   TOÁN HỌC 3D, PHÉP CHIẾU ORBIT 360° & 2-BONE IK
+   --------------------------------------------------------------------------- */
 function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
 function lerp(a, b, t) { return a + (b - a) * t; }
-function smoothstep(t) { const x = clamp(t, 0, 1); return x * x * (3 - 2 * x); }
-function deg2rad(d) { return d * Math.PI / 180; }
-function rad2deg(r) { return r * 180 / Math.PI; }
+function deg2rad(d) { return (d * Math.PI) / 180; }
+function rad2deg(r) { return (r * 180) / Math.PI; }
+function f1(n) { return Math.round((Number.isFinite(n) ? n : 0) * 10) / 10; }
+function normDeg360(d) { return ((d % 360) + 360) % 360; }
 
-function getPoseBase(idx) {
-  const base = POSES[idx];
-  const ov = state.overrides[idx];
-  return ov ? Object.assign({}, base, ov) : base;
+function smoothstep(t) {
+  const x = clamp(t, 0, 1);
+  return x * x * (3 - 2 * x);
 }
 
-function samplePose(t) {
+function vAdd(a, b) { return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }; }
+function vSub(a, b) { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+function vScale(a, s) { return { x: a.x * s, y: a.y * s, z: a.z * s }; }
+function vLerp(a, b, t) { return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), z: lerp(a.z, b.z, t) }; }
+function vLen(a) { return Math.hypot(a.x, a.y, a.z) || 1e-6; }
+function vNorm(a) { const l = vLen(a); return { x: a.x / l, y: a.y / l, z: a.z / l }; }
+function vDot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+
+function angleBetween3D(a, b, c) {
+  const v1 = vNorm(vSub(a, b));
+  const v2 = vNorm(vSub(c, b));
+  return Math.round(rad2deg(Math.acos(clamp(vDot(v1, v2), -1, 1))));
+}
+
+/**
+ * Biến đổi điểm 3D (x, y, z) sang không gian camera theo góc quỹ đạo camYaw & camPitch
+ * - camYaw = 90°  (Ngang phải): +Z (Trước) -> +screenX (Mặt hướng sang PHẢI!)
+ * - camYaw = 180° (Phía sau):   +X (Trái cơ thể) -> -screenX (TRÁI màn hình!)
+ * - camYaw = 0°   (Chính diện): +Z (Trước) -> +zCam (Đối diện người xem)
+ */
+function worldToCam(pt, camYawDeg, camPitchDeg) {
+  const yaw = deg2rad(camYawDeg || 0);
+  const pitch = deg2rad(clamp(camPitchDeg || 0, -12, 38));
+  const cy = Math.cos(yaw), sy = Math.sin(yaw);
+  const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+  const rx = pt.x * cy + pt.z * sy;
+  const rz1 = -pt.x * sy + pt.z * cy;
+  const dy = pt.y - ANATOMY.cy;
+  const ry2 = dy * cp + rz1 * sp;
+  const rz2 = -dy * sp + rz1 * cp;
+
+  return { x: rx, y: ANATOMY.cy + ry2, z: rz2 };
+}
+
+/**
+ * Chiếu phối cảnh 3D -> 2D trong viewBox="0 0 360 390"
+ */
+function project3D(x, y, z) {
+  const zSafe = clamp(z, -260, 260);
+  const scale = ANATOMY.fov / (ANATOMY.fov - zSafe);
+  return {
+    x: ANATOMY.cx + x * scale,
+    y: ANATOMY.cy + (y - ANATOMY.cy) * scale,
+    z: zSafe,
+    scale,
+  };
+}
+
+function projectWorld(pt, camYaw, camPitch) {
+  const c = worldToCam(pt, camYaw, camPitch);
+  return project3D(c.x, c.y, c.z);
+}
+
+/**
+ * Giải 2-Bone IK trong không gian 3D cho khớp gối & khớp khuỷu
+ */
+function solveTwoBoneIK(root, target, l1, l2, hintDir) {
+  const diff = vSub(target, root);
+  const dist = clamp(vLen(diff), Math.abs(l1 - l2) + 1.5, l1 + l2 - 0.25);
+  const dir = vNorm(diff);
+  const cosA = clamp((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist), -1, 1);
+  const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+
+  const d = vDot(hintDir, dir);
+  let perp = {
+    x: hintDir.x - dir.x * d,
+    y: hintDir.y - dir.y * d,
+    z: hintDir.z - dir.z * d,
+  };
+  perp = vLen(perp) < 1e-4 ? { x: 0, y: 0, z: 1 } : vNorm(perp);
+  return vAdd(root, vAdd(vScale(dir, l1 * cosA), vScale(perp, l1 * sinA)));
+}
+
+/**
+ * Tính toạ độ gót & mũi giày quanh cổ chân dựa trên shoePitch (rad)
+ * Đảm bảo khi airLift = 0, điểm thấp nhất của bàn chân chạm đúng groundY!
+ */
+function getShoeOffsets(shoePitch) {
+  const c = Math.cos(shoePitch);
+  const s = Math.sin(shoePitch);
+  // Khi shoePitch = 0: gót (dy=+10.5, dz=-7), mũi (dy=+10.5, dz=+20)
+  const heelDy = -7 * s + 10.5 * c;
+  const heelDz = -7 * c - 10.5 * s;
+  const toeDy = 20 * s + 10.5 * c;
+  const toeDz = 20 * c - 10.5 * s;
+  const lowestDy = Math.max(heelDy, toeDy);
+  return { heelDy, heelDz, toeDy, toeDz, lowestDy };
+}
+
+/**
+ * Nội suy mượt 60fps tại mốc thời gian t ∈ [0, POSES.length), tự nối vòng 7 -> 0
+ */
+function samplePoseAtTime(t) {
   const n = POSES.length;
   const wrapped = ((t % n) + n) % n;
   const i0 = Math.floor(wrapped) % n;
   const i1 = (i0 + 1) % n;
   const frac = wrapped - Math.floor(wrapped);
-  const u = smoothstep((frac - 0.12) / 0.80);
+  const u = smoothstep((frac - 0.14) / 0.78);
 
-  const p0 = getPoseBase(i0);
-  const p1 = getPoseBase(i1);
+  const p0 = POSES[i0];
+  const p1 = POSES[i1];
   const nearestIdx = Math.round(wrapped) % n;
-  const meta = getPoseBase(nearestIdx);
+  const meta = POSES[nearestIdx];
 
-  // Dynamic hop arcs when shooting legs back (23->24) or tucking in (24->25)
+  // Nhịp 23 -> 24 và 24 -> 25: bật nhẹ hai chân khi duỗi ra sau / thu về
   const isPlankHop = (i0 === 0 && i1 === 1) || (i0 === 1 && i1 === 2);
-  const hopY = isPlankHop ? Math.sin(u * Math.PI) * 0.09 : 0;
+  const hopLift = isPlankHop ? Math.sin(Math.PI * u) * 14 : 0;
 
-  // Dynamic arm swing forward-down-back during 26 -> 27 transition (per SGK: "đưa thẳng ra trước, xuống dưới, ra sau")
+  // Quỹ đạo tay chuẩn SGK giữa các nhịp:
+  // 26 -> 27: đưa thẳng ra trước (+90°), xuống dưới (0°), ra sau (-18°)
+  // 27 -> 28: đánh nhanh ra trước (+90°), lên cao (+176°) bật nhảy
   let armPitch = lerp(p0.armPitch, p1.armPitch, u);
   if (i0 === 3 && i1 === 4) {
-    // Swing cleanly from 180° -> +90° (forward) -> 0° (down) -> -18° (back)
     armPitch = lerp(180, -18, u);
   } else if (i0 === 4 && i1 === 5) {
-    // Swing explosively forward & up from -18° -> +90° -> +176° for jump!
     armPitch = lerp(-18, 176, u);
+  }
+
+  // Độ mờ mũi tên SGK quanh đỉnh mỗi nhịp
+  let arrow = 'none';
+  let arrowOpacity = 0;
+  if (frac < 0.44 && p0.arrow && p0.arrow !== 'none') {
+    arrow = p0.arrow;
+    arrowOpacity = 1 - frac / 0.44;
+  } else if (frac > 0.56 && p1.arrow && p1.arrow !== 'none') {
+    arrow = p1.arrow;
+    arrowOpacity = (frac - 0.56) / 0.44;
   }
 
   return {
     nearestIdx,
+    fromIdx: i0,
+    toIdx: i1,
+    phase: u,
     code: meta.code,
     shortTitle: meta.shortTitle,
     caption: meta.caption,
     viewRec: meta.viewRec,
     viewRecLabel: meta.viewRecLabel,
-    viewNote: meta.viewNote,
+    rearTip: meta.rearTip,
     angleRef: meta.angleRef,
-    pelvisY: lerp(p0.pelvisY, p1.pelvisY, u) + hopY * 0.6,
+    pelvisH: lerp(p0.pelvisH, p1.pelvisH, u) + hopLift * 0.55,
     pelvisZ: lerp(p0.pelvisZ, p1.pelvisZ, u),
     torsoBend: lerp(p0.torsoBend, p1.torsoBend, u),
     headPitch: lerp(p0.headPitch, p1.headPitch, u),
     stance: lerp(p0.stance, p1.stance, u),
     ankleZ: lerp(p0.ankleZ, p1.ankleZ, u),
-    ankleY: lerp(p0.ankleY, p1.ankleY, u) + hopY,
+    airLift: lerp(p0.airLift, p1.airLift, u) + hopLift,
     shoePitch: lerp(p0.shoePitch, p1.shoePitch, u),
     legStraight: lerp(p0.legStraight, p1.legStraight, u),
     armPitch,
@@ -652,914 +1399,1425 @@ function samplePose(t) {
     armPlant: lerp(p0.armPlant, p1.armPlant, u),
     plantZ: lerp(p0.plantZ, p1.plantZ, u),
     plantSpread: lerp(p0.plantSpread, p1.plantSpread, u),
-    palm: u < 0.5 ? p0.palm : p1.palm
+    palmMode: u < 0.5 ? p0.palmMode : p1.palmMode,
+    arrow,
+    arrowOpacity,
   };
 }
 
-if (typeof THREE === 'undefined') {
-  document.getElementById('errBanner').style.display = 'block';
-} else {
-  init3D();
-}
+/**
+ * Dựng khung xương 3D đầy đủ trong World Space & chiếu sang Camera Space (camYaw, camPitch)
+ */
+function computeSkeleton(pose, camYaw, camPitch) {
+  const A = ANATOMY;
+  const bendRad = deg2rad(pose.torsoBend || 0);
 
-function init3D() {
-  const canvas = document.getElementById('glCanvas');
-  const shell = document.getElementById('viewportShell');
-
-  const renderer = new THREE.WebGLRenderer({
-    canvas, antialias: true, alpha: true, preserveDrawingBuffer: true
-  });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.outputEncoding = THREE.sRGBEncoding;
-
-  const scene = new THREE.Scene();
-  const cameraMain = new THREE.PerspectiveCamera(32, 1, 0.1, 30);
-  const cameraFront = new THREE.PerspectiveCamera(32, 1, 0.1, 30);
-
-  // Studio 3-point lighting optimized for both Side View & Rear View
-  const hemi = new THREE.HemisphereLight(0xFFFFFF, 0xD9E4F0, 0.88);
-  hemi.position.set(0, 4, 0);
-  scene.add(hemi);
-
-  const keyLight = new THREE.DirectionalLight(0xFFFDF8, 0.78);
-  keyLight.position.set(-2.6, 4.6, 2.4);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.width = 1024;
-  keyLight.shadow.mapSize.height = 1024;
-  keyLight.shadow.camera.near = 0.5;
-  keyLight.shadow.camera.far = 14;
-  keyLight.shadow.camera.left = -1.8;
-  keyLight.shadow.camera.right = 1.8;
-  keyLight.shadow.camera.top = 2.4;
-  keyLight.shadow.camera.bottom = -0.8;
-  keyLight.shadow.bias = -0.0005;
-  scene.add(keyLight);
-
-  const fillLight = new THREE.DirectionalLight(0xE0F2FE, 0.50);
-  fillLight.position.set(2.8, 2.6, -2.8);
-  scene.add(fillLight);
-
-  const shadowFloor = new THREE.Mesh(
-    new THREE.PlaneGeometry(7, 7),
-    new THREE.ShadowMaterial({ opacity: 0.20 })
-  );
-  shadowFloor.rotation.x = -Math.PI / 2;
-  shadowFloor.receiveShadow = true;
-  scene.add(shadowFloor);
-
-  const gridHelper = new THREE.GridHelper(3.4, 17, 0x94A3B8, 0xCBD5E1);
-  gridHelper.position.y = 0.001;
-  gridHelper.material.transparent = true;
-  gridHelper.material.opacity = 0.45;
-  scene.add(gridHelper);
-
-  // Exact SGK Kết nối tri thức PE uniform palette
-  const mats = {
-    skin: new THREE.MeshStandardMaterial({ color: 0xF5C29B, roughness: 0.65 }),
-    hair: new THREE.MeshStandardMaterial({ color: 0x2F3640, roughness: 0.78 }),
-    hairTie: new THREE.MeshStandardMaterial({ color: 0x1868B7, roughness: 0.5 }),
-    shirtWhite: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.68 }),
-    shirtYellow: new THREE.MeshStandardMaterial({ color: 0xFFEB00, roughness: 0.62 }),
-    collarBlue: new THREE.MeshStandardMaterial({ color: 0x1868B7, roughness: 0.55 }),
-    pantsBlue: new THREE.MeshStandardMaterial({ color: 0x146BC0, roughness: 0.62 }),
-    stripeWhite: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.5 }),
-    sockYellow: new THREE.MeshStandardMaterial({ color: 0xFDE047, roughness: 0.7 }),
-    shoeOrange: new THREE.MeshStandardMaterial({ color: 0xF97316, roughness: 0.52 }),
-    soleWhite: new THREE.MeshStandardMaterial({ color: 0xF8FAFC, roughness: 0.6 }),
-    eyeDark: new THREE.MeshStandardMaterial({ color: 0x1E293B, roughness: 0.3 }),
-    mouth: new THREE.MeshStandardMaterial({ color: 0xC26D5E, roughness: 0.5 }),
-    aiJoint: new THREE.MeshBasicMaterial({ color: 0xEA580C, depthTest: false }),
-    aiBone: new THREE.MeshBasicMaterial({ color: 0x0284C7, depthTest: false })
+  // 1. Hông & Cột sống
+  const pelvis = {
+    x: 0,
+    y: A.groundY - pose.pelvisH,
+    z: pose.pelvisZ,
   };
 
-  const translucentMats = [mats.shirtWhite, mats.shirtYellow, mats.collarBlue, mats.pantsBlue, mats.stripeWhite];
-  const charRoot = new THREE.Group();
-  scene.add(charRoot);
+  // Hệ trục trực chuẩn của thân trên (+X Trái, -Y Lên, +Z Trước)
+  const tUp = { x: 0, y: -Math.cos(bendRad), z: Math.sin(bendRad) };
+  const tLeft = { x: 1, y: 0, z: 0 };
+  const tFwd = { x: 0, y: Math.sin(bendRad), z: Math.cos(bendRad) };
 
-  function makeLimbMesh(rBot, rTop, mat, hasStripe, stripeSide) {
-    const g = new THREE.Group();
-    const cyl = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, 1, 20), mat);
-    cyl.position.y = 0.5;
-    cyl.castShadow = true;
-    g.add(cyl);
+  const waist = vAdd(pelvis, vScale(tUp, A.torsoLower));
+  const chest = vAdd(waist, vScale(tUp, A.torsoUpper));
+  const shL = vAdd(chest, vScale(tLeft, A.shoulderHalfW));
+  const shR = vAdd(chest, vScale(tLeft, -A.shoulderHalfW));
+  const hipL = vAdd(pelvis, { x: A.hipHalfW, y: 2.5, z: 0 });
+  const hipR = vAdd(pelvis, { x: -A.hipHalfW, y: 2.5, z: 0 });
 
-    const c0 = new THREE.Mesh(new THREE.SphereGeometry(rBot * 0.99, 16, 14), mat);
-    c0.castShadow = true;
-    g.add(c0);
+  // 2. Cổ & Đầu với hướng 3D chuẩn (worldTilt = torsoBend - headPitch: dương là cúi/nghiêng trước, âm là ngửa)
+  const worldHeadTiltDeg = (pose.torsoBend || 0) - (pose.headPitch || 0);
+  const htRad = deg2rad(worldHeadTiltDeg);
+  const hUp = { x: 0, y: -Math.cos(htRad), z: Math.sin(htRad) };
+  const hFwd = { x: 0, y: Math.sin(htRad), z: Math.cos(htRad) };
 
-    const c1 = new THREE.Mesh(new THREE.SphereGeometry(rTop * 0.99, 16, 14), mat);
-    c1.position.y = 1.0;
-    c1.castShadow = true;
-    g.add(c1);
+  const neckBase = vAdd(chest, vScale(tUp, 1.5));
+  const neckTop = vAdd(neckBase, vScale(tUp, A.neckLen));
+  const headCenter = vAdd(neckTop, vScale(hUp, A.headR * 0.90));
 
-    if (hasStripe) {
-      const sGeo = new THREE.BoxGeometry(0.011, 0.96, 0.017);
-      const stripe = new THREE.Mesh(sGeo, mats.stripeWhite);
-      stripe.position.set(stripeSide * ((rBot + rTop) * 0.5 - 0.002), 0.5, 0);
-      g.add(stripe);
-    }
-    return g;
-  }
+  // 3. Hai chân (2-Bone IK có giữ gót/mũi giày khớp mặt sàn & bật nhảy rời đất ở Nhịp 28)
+  const shoeOff = getShoeOffsets(pose.shoePitch || 0);
+  const ankleY = A.groundY - 1.5 - shoeOff.lowestDy - (pose.airLift || 0);
 
-  function makeSleeveMesh() {
-    const g = new THREE.Group();
-    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.056, 0.46, 20), mats.shirtWhite);
-    sleeve.position.y = 0.23;
-    sleeve.castShadow = true;
-    g.add(sleeve);
-    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.056, 16, 14), mats.shirtWhite);
-    cap.castShadow = true;
-    g.add(cap);
-    const trim = new THREE.Mesh(new THREE.CylinderGeometry(0.053, 0.054, 0.045, 20), mats.collarBlue);
-    trim.position.y = 0.46;
-    g.add(trim);
-    return g;
-  }
+  function buildLeg(hipPt, leftSign) {
+    const ankle = {
+      x: leftSign * pose.stance,
+      y: ankleY,
+      z: pose.ankleZ,
+    };
+    const ikKnee = solveTwoBoneIK(
+      hipPt, ankle, A.thighLen, A.shinLen,
+      { x: leftSign * 0.14, y: -0.15, z: 1.0 }
+    );
+    const straightMid = vLerp(hipPt, ankle, 0.51);
+    straightMid.z += 1.2;
+    const straightW = smoothstep(((pose.legStraight || 0) - 0.82) / 0.18);
+    const knee = vLerp(ikKnee, straightMid, straightW);
 
-  function makeHandMesh(leftSign) {
-    const g = new THREE.Group();
-    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.072, 0.022), mats.skin);
-    palm.position.set(0, 0.04, 0);
-    palm.castShadow = true;
-    g.add(palm);
-    const fingers = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.055, 0.018), mats.skin);
-    fingers.position.set(0, 0.098, 0);
-    fingers.castShadow = true;
-    g.add(fingers);
-    const thumb = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.011, 0.046, 10), mats.skin);
-    thumb.position.set(-leftSign * 0.036, 0.042, 0.008);
-    thumb.rotation.z = leftSign * 0.48;
-    thumb.castShadow = true;
-    g.add(thumb);
-    return g;
-  }
+    const heel = {
+      x: ankle.x,
+      y: ankle.y + shoeOff.heelDy,
+      z: ankle.z + shoeOff.heelDz,
+    };
+    const toe = {
+      x: ankle.x + leftSign * 1.6,
+      y: ankle.y + shoeOff.toeDy,
+      z: ankle.z + shoeOff.toeDz,
+    };
 
-  function makeShoeMesh() {
-    const g = new THREE.Group();
-    const sock = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.038, 0.065, 16), mats.sockYellow);
-    sock.position.set(0, -0.01, 0);
-    sock.castShadow = true;
-    g.add(sock);
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.084, 0.054, 0.195), mats.shoeOrange);
-    upper.position.set(0, -0.034, 0.052);
-    upper.castShadow = true;
-    g.add(upper);
-    const toeCap = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 12), mats.shoeOrange);
-    toeCap.scale.set(1.0, 0.62, 1.15);
-    toeCap.position.set(0, -0.038, 0.145);
-    toeCap.castShadow = true;
-    g.add(toeCap);
-    const heelBack = new THREE.Mesh(new THREE.SphereGeometry(0.042, 14, 12), mats.shoeOrange);
-    heelBack.scale.set(0.98, 0.72, 0.7);
-    heelBack.position.set(0, -0.034, -0.042);
-    heelBack.castShadow = true;
-    g.add(heelBack);
-    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.090, 0.018, 0.228), mats.soleWhite);
-    sole.position.set(0, -0.058, 0.054);
-    sole.castShadow = true;
-    g.add(sole);
-    for (let i = 0; i < 2; i++) {
-      const lace = new THREE.Mesh(new THREE.BoxGeometry(0.046, 0.008, 0.014), mats.soleWhite);
-      lace.position.set(0, -0.005, 0.055 + i * 0.032);
-      g.add(lace);
-    }
-    return g;
-  }
-
-  // Pelvis & 2-segment Torso
-  const pelvisMesh = new THREE.Group();
-  const pelvisCore = new THREE.Mesh(new THREE.SphereGeometry(0.132, 24, 18), mats.pantsBlue);
-  pelvisCore.scale.set(1.12, 0.72, 0.82);
-  pelvisCore.castShadow = true;
-  pelvisMesh.add(pelvisCore);
-  charRoot.add(pelvisMesh);
-
-  const torsoLowerMesh = new THREE.Group();
-  const yellowBody = new THREE.Mesh(new THREE.CylinderGeometry(0.142, 0.138, 1, 24), mats.shirtYellow);
-  yellowBody.scale.set(1.06, 1, 0.74);
-  yellowBody.position.y = 0.5;
-  yellowBody.castShadow = true;
-  torsoLowerMesh.add(yellowBody);
-  const yellowHipHem = new THREE.Mesh(new THREE.SphereGeometry(0.138, 20, 14), mats.shirtYellow);
-  yellowHipHem.scale.set(1.06, 0.35, 0.74);
-  yellowHipHem.position.y = 0.04;
-  torsoLowerMesh.add(yellowHipHem);
-  charRoot.add(torsoLowerMesh);
-
-  const torsoUpperMesh = new THREE.Group();
-  const whiteBody = new THREE.Mesh(new THREE.CylinderGeometry(0.162, 0.144, 1, 24), mats.shirtWhite);
-  whiteBody.scale.set(1.08, 1, 0.75);
-  whiteBody.position.y = 0.5;
-  whiteBody.castShadow = true;
-  torsoUpperMesh.add(whiteBody);
-  const shoulderCap = new THREE.Mesh(new THREE.SphereGeometry(0.162, 22, 16), mats.shirtWhite);
-  shoulderCap.scale.set(1.08, 0.38, 0.74);
-  shoulderCap.position.y = 0.96;
-  shoulderCap.castShadow = true;
-  torsoUpperMesh.add(shoulderCap);
-  const collarRing = new THREE.Mesh(new THREE.TorusGeometry(0.068, 0.018, 12, 24), mats.collarBlue);
-  collarRing.rotation.x = Math.PI / 2;
-  collarRing.position.set(0, 1.06, 0.005);
-  torsoUpperMesh.add(collarRing);
-  const collarBackFlap = new THREE.Mesh(new THREE.BoxGeometry(0.125, 0.045, 0.025), mats.collarBlue);
-  collarBackFlap.position.set(0, 1.01, -0.068);
-  torsoUpperMesh.add(collarBackFlap);
-  const collarFrontPlacket = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.11, 0.024), mats.collarBlue);
-  collarFrontPlacket.position.set(0, 0.93, 0.105);
-  torsoUpperMesh.add(collarFrontPlacket);
-  charRoot.add(torsoUpperMesh);
-
-  const neckMesh = makeLimbMesh(0.044, 0.042, mats.skin, false, 0);
-  charRoot.add(neckMesh);
-
-  // Head (Boy short neat black hair matching SGK Bài 3 p.58-59, plus optional ponytail group)
-  const headGroup = new THREE.Group();
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(RIG.headR, 26, 22), mats.skin);
-  skull.scale.set(0.92, 1.04, 0.96);
-  skull.castShadow = true;
-  headGroup.add(skull);
-
-  [-1, 1].forEach(s => {
-    const ear = new THREE.Mesh(new THREE.SphereGeometry(0.021, 12, 10), mats.skin);
-    ear.scale.set(0.55, 1.1, 0.8);
-    ear.position.set(s * 0.096, -0.005, -0.005);
-    headGroup.add(ear);
-  });
-
-  const hairCap = new THREE.Mesh(new THREE.SphereGeometry(RIG.headR * 1.04, 26, 22, 0, Math.PI * 2, 0, Math.PI * 0.60), mats.hair);
-  hairCap.scale.set(0.93, 1.05, 0.98);
-  hairCap.rotation.x = -0.34;
-  hairCap.castShadow = true;
-  headGroup.add(hairCap);
-
-  const hairBack = new THREE.Mesh(new THREE.SphereGeometry(RIG.headR * 0.96, 20, 16), mats.hair);
-  hairBack.scale.set(0.90, 0.93, 0.72);
-  hairBack.position.set(0, -0.006, -0.036);
-  hairBack.castShadow = true;
-  headGroup.add(hairBack);
-
-  // Optional ponytail (hidden by default to match SGK Bài 3 male student)
-  const ponyGroup = new THREE.Group();
-  const hairTie = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.007, 10, 18), mats.hairTie);
-  hairTie.position.set(0, -0.018, -0.102);
-  ponyGroup.add(hairTie);
-  const ponyUpper = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 12), mats.hair);
-  ponyUpper.scale.set(0.9, 1.25, 0.85);
-  ponyUpper.position.set(0, -0.044, -0.123);
-  ponyUpper.castShadow = true;
-  ponyGroup.add(ponyUpper);
-  const ponyTail = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.115, 14), mats.hair);
-  ponyTail.rotation.x = Math.PI + 0.16;
-  ponyTail.position.set(0, -0.108, -0.134);
-  ponyTail.castShadow = true;
-  ponyGroup.add(ponyTail);
-  ponyGroup.visible = false;
-  headGroup.add(ponyGroup);
-
-  // Clean front & side profile face features (clearly readable in Side 90° & Front views)
-  [-1, 1].forEach(s => {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.010, 10, 10), mats.eyeDark);
-    eye.position.set(s * 0.034, 0.008, 0.094);
-    headGroup.add(eye);
-  });
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 10), mats.skin);
-  nose.scale.set(0.75, 1.1, 1.35);
-  nose.position.set(0, -0.012, 0.104);
-  headGroup.add(nose);
-  const mouth = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.006, 0.008), mats.mouth);
-  mouth.position.set(0, -0.044, 0.095);
-  headGroup.add(mouth);
-
-  charRoot.add(headGroup);
-
-  const parts = {
-    thighL: makeLimbMesh(0.068, 0.054, mats.pantsBlue, true, 1),
-    shinL:  makeLimbMesh(0.052, 0.042, mats.pantsBlue, true, 1),
-    shoeL:  makeShoeMesh(),
-    thighR: makeLimbMesh(0.068, 0.054, mats.pantsBlue, true, -1),
-    shinR:  makeLimbMesh(0.052, 0.042, mats.pantsBlue, true, -1),
-    shoeR:  makeShoeMesh(),
-    upperArmL: makeLimbMesh(0.042, 0.036, mats.skin, false, 0),
-    sleeveL:   makeSleeveMesh(),
-    foreArmL:  makeLimbMesh(0.035, 0.028, mats.skin, false, 0),
-    handL:     makeHandMesh(1),
-    upperArmR: makeLimbMesh(0.042, 0.036, mats.skin, false, 0),
-    sleeveR:   makeSleeveMesh(),
-    foreArmR:  makeLimbMesh(0.035, 0.028, mats.skin, false, 0),
-    handR:     makeHandMesh(-1)
-  };
-  Object.values(parts).forEach(m => charRoot.add(m));
-
-  // AI 3D Skeleton Overlay
-  const aiGroup = new THREE.Group();
-  const aiJointMeshes = [];
-  for (let i = 0; i < 12; i++) {
-    const s = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 10), mats.aiJoint);
-    s.renderOrder = 999;
-    aiGroup.add(s);
-    aiJointMeshes.push(s);
-  }
-  const aiBoneMeshes = [];
-  for (let i = 0; i < 12; i++) {
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 1, 8), mats.aiBone);
-    b.renderOrder = 998;
-    aiGroup.add(b);
-    aiBoneMeshes.push(b);
-  }
-  charRoot.add(aiGroup);
-
-  const UP_Y = new THREE.Vector3(0, 1, 0);
-  function alignLimb(mesh, pStart, pEnd) {
-    const dir = new THREE.Vector3().subVectors(pEnd, pStart);
-    const len = Math.max(dir.length(), 1e-4);
-    mesh.position.copy(pStart);
-    mesh.scale.set(1, len, 1);
-    mesh.quaternion.setFromUnitVectors(UP_Y, dir.clone().normalize());
-  }
-
-  function solveTwoBoneIK(root, target, l1, l2, hintDir) {
-    const diff = new THREE.Vector3().subVectors(target, root);
-    const dist = clamp(diff.length(), Math.abs(l1 - l2) + 0.01, l1 + l2 - 0.001);
-    const dir = diff.clone().normalize();
-    const cosA = clamp((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist), -1, 1);
-    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
-    const perp = hintDir.clone().addScaledVector(dir, -hintDir.dot(dir));
-    if (perp.lengthSq() < 1e-6) perp.set(0, 0, 1);
-    perp.normalize();
-    return root.clone().addScaledVector(dir, l1 * cosA).addScaledVector(perp, l1 * sinA);
-  }
-
-  function jointAngleDeg(a, b, c) {
-    const v1 = new THREE.Vector3().subVectors(a, b).normalize();
-    const v2 = new THREE.Vector3().subVectors(c, b).normalize();
-    return Math.round(rad2deg(Math.acos(clamp(v1.dot(v2), -1, 1))));
-  }
-
-  function applyPose3D(pose) {
-    const R = RIG;
-    const bendRad = deg2rad(pose.torsoBend);
-    const pelvis = new THREE.Vector3(0, pose.pelvisY, pose.pelvisZ);
-
-    // Orthonormal sagittal torso frame: +X = left, +Y = up, +Z = front
-    const torsoUp = new THREE.Vector3(0, Math.cos(bendRad), Math.sin(bendRad)).normalize();
-    const torsoLeft = new THREE.Vector3(1, 0, 0);
-    const torsoFwd = new THREE.Vector3().crossVectors(torsoLeft, torsoUp).normalize();
-
-    const waist = pelvis.clone().addScaledVector(torsoUp, R.torsoLower);
-    const chest = waist.clone().addScaledVector(torsoUp, R.torsoUpper);
-    const shoulderL = chest.clone().addScaledVector(torsoLeft, R.shoulderHalfW);
-    const shoulderR = chest.clone().addScaledVector(torsoLeft, -R.shoulderHalfW);
-    const hipL = pelvis.clone().add(new THREE.Vector3(R.hipHalfW, -0.02, 0));
-    const hipR = pelvis.clone().add(new THREE.Vector3(-R.hipHalfW, -0.02, 0));
-
-    // Align Pelvis & Torso halves
-    pelvisMesh.position.copy(pelvis);
-    const torsoMat4 = new THREE.Matrix4().makeBasis(torsoLeft, torsoUp, torsoFwd);
-    const torsoQuat = new THREE.Quaternion().setFromRotationMatrix(torsoMat4);
-
-    torsoLowerMesh.position.copy(pelvis);
-    torsoLowerMesh.quaternion.copy(torsoQuat);
-    torsoLowerMesh.scale.set(1, R.torsoLower, 1);
-
-    torsoUpperMesh.position.copy(waist);
-    torsoUpperMesh.quaternion.copy(torsoQuat);
-    torsoUpperMesh.scale.set(1, R.torsoUpper, 1);
-
-    // Neck & Head
-    const neckBase = chest.clone().addScaledVector(torsoUp, 0.015);
-    const headPitchRad = deg2rad(pose.headPitch);
-    const headLocalQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-headPitchRad, 0, 0, 'YXZ'));
-    const headQuat = torsoQuat.clone().multiply(headLocalQuat);
-    const headUp = UP_Y.clone().applyQuaternion(headQuat);
-    const neckTop = neckBase.clone().addScaledVector(torsoUp, R.neckLen);
-    const headCenter = neckTop.clone().addScaledVector(headUp, R.headR * 0.88);
-
-    alignLimb(neckMesh, neckBase, neckTop);
-    headGroup.position.copy(headCenter);
-    headGroup.quaternion.copy(headQuat);
-
-    // Legs (symmetrical left/right in Bài 3)
-    function updateLeg(hipPt, leftSign, thighM, shinM, shoeM) {
-      const ankle = new THREE.Vector3(leftSign * pose.stance, pose.ankleY, pose.ankleZ);
-      const ikKnee = solveTwoBoneIK(hipPt, ankle, R.thighLen, R.shinLen, new THREE.Vector3(leftSign * 0.14, 0.16, 1.0));
-      const straightMid = hipPt.clone().lerp(ankle, 0.51).add(new THREE.Vector3(0, 0, 0.008));
-      const knee = ikKnee.clone().lerp(straightMid, smoothstep((pose.legStraight - 0.85) / 0.15));
-
-      alignLimb(thighM, hipPt, knee);
-      alignLimb(shinM, knee, ankle);
-
-      shoeM.position.copy(ankle);
-      shoeM.quaternion.setFromEuler(new THREE.Euler(pose.shoePitch, leftSign * 0.06, 0, 'YXZ'));
-      return { hip: hipPt, knee, ankle };
-    }
-
-    const lgL = updateLeg(hipL, 1, parts.thighL, parts.shinL, parts.shoeL);
-    const lgR = updateLeg(hipR, -1, parts.thighR, parts.shinR, parts.shoeR);
-
-    // Arms (clean sagittal pitch + V-spread FK, blended with floor-plant IK)
-    function updateArm(shPt, leftSign, upM, slvM, foreM, handM) {
-      const pr = deg2rad(pose.armPitch);
-      const sr = deg2rad(pose.armSpread);
-      const vSag = new THREE.Vector3()
-        .addScaledVector(torsoUp, -Math.cos(pr))
-        .addScaledVector(torsoFwd, Math.sin(pr));
-      const dirFK = new THREE.Vector3()
-        .addScaledVector(vSag, Math.cos(sr))
-        .addScaledVector(torsoLeft, leftSign * Math.sin(sr))
-        .normalize();
-
-      const elFK = shPt.clone().addScaledVector(dirFK, R.upperArmLen);
-      const wrFK = elFK.clone().addScaledVector(dirFK, R.forearmLen);
-
-      const wrPlant = new THREE.Vector3(leftSign * pose.plantSpread, 0.030, pose.plantZ);
-      const elPlant = solveTwoBoneIK(
-        shPt, wrPlant, R.upperArmLen, R.forearmLen,
-        new THREE.Vector3(leftSign * 0.22, 0.1, -0.8)
-      );
-
-      const plant = clamp(pose.armPlant, 0, 1);
-      const elbow = elFK.clone().lerp(elPlant, plant);
-      const wrist = wrFK.clone().lerp(wrPlant, plant);
-
-      alignLimb(upM, shPt, elbow);
-      alignLimb(slvM, shPt, elbow);
-      alignLimb(foreM, elbow, wrist);
-
-      handM.position.copy(wrist);
-      if (plant > 0.6) {
-        // Flat palm planted on ground pointing forward (+Z)
-        handM.quaternion.setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0));
-        handM.position.y = 0.016;
-      } else {
-        const armDir = wrist.clone().sub(elbow).normalize();
-        const qBase = new THREE.Quaternion().setFromUnitVectors(UP_Y, armDir);
-        let twist = 0;
-        if (pose.palm === 'in') twist = leftSign > 0 ? -Math.PI * 0.5 : Math.PI * 0.5;
-        else if (pose.palm === 'down') twist = 0;
-        else if (pose.palm === 'up') twist = Math.PI;
-        handM.quaternion.copy(qBase).multiply(new THREE.Quaternion().setFromAxisAngle(UP_Y, twist));
-      }
-      return { shoulder: shPt, elbow, wrist };
-    }
-
-    const arL = updateArm(shoulderL, 1, parts.upperArmL, parts.sleeveL, parts.foreArmL, parts.handL);
-    const arR = updateArm(shoulderR, -1, parts.upperArmR, parts.sleeveR, parts.foreArmR, parts.handR);
-
-    // Update AI 3D skeleton overlay
-    aiGroup.visible = state.showSkeleton;
-    if (state.showSkeleton) {
-      const jList = [
-        arL.shoulder, arR.shoulder, arL.elbow, arR.elbow, arL.wrist, arR.wrist,
-        lgL.hip, lgR.hip, lgL.knee, lgR.knee, lgL.ankle, lgR.ankle
-      ];
-      const bPairs = [
-        [0,1],[0,2],[2,4],[1,3],[3,5],[0,6],[1,7],[6,7],[6,8],[8,10],[7,9],[9,11]
-      ];
-      jList.forEach((p, i) => aiJointMeshes[i].position.copy(p));
-      bPairs.forEach(([a, b], i) => alignLimb(aiBoneMeshes[i], jList[a], jList[b]));
-    }
-
-    // Estimate lowest foot clearance above floor (cm)
-    const toeEstY = Math.max(0, pose.ankleY - 0.062 - Math.sin(pose.shoePitch) * 0.13);
     return {
-      torsoBend: Math.round(pose.torsoBend),
-      elbow: jointAngleDeg(arL.shoulder, arL.elbow, arL.wrist),
-      knee: jointAngleDeg(lgL.hip, lgL.knee, lgL.ankle),
-      airCm: Math.max(0, Math.round(toeEstY * 100))
+      leftSign,
+      hip: hipPt,
+      knee,
+      ankle,
+      heel,
+      toe,
+      kneeAngle: angleBetween3D(hipPt, knee, ankle),
     };
   }
 
-  function setXray(enabled) {
-    translucentMats.forEach(m => {
-      m.transparent = enabled;
-      m.opacity = enabled ? 0.34 : 1.0;
-      m.depthWrite = !enabled;
-      m.needsUpdate = true;
-    });
+  const legL = buildLeg(hipL, 1);
+  const legR = buildLeg(hipR, -1);
+
+  // 4. Hai cánh tay: FK chuẩn mặt phẳng dọc + mở chữ V, hòa mượt với IK chống bàn tay trên đất
+  function buildArm(shPt, leftSign) {
+    const pr = deg2rad(pose.armPitch);
+    const sr = deg2rad(pose.armSpread);
+    const vSag = vAdd(vScale(tUp, -Math.cos(pr)), vScale(tFwd, Math.sin(pr)));
+    const dirFK = vNorm(vAdd(vScale(vSag, Math.cos(sr)), vScale(tLeft, leftSign * Math.sin(sr))));
+
+    const elFK = vAdd(shPt, vScale(dirFK, A.upperArmLen));
+    const wrFK = vAdd(elFK, vScale(dirFK, A.forearmLen));
+    const hdFK = vAdd(wrFK, vScale(dirFK, A.handLen));
+
+    const wrPlant = {
+      x: leftSign * pose.plantSpread,
+      y: A.groundY - 4.2,
+      z: pose.plantZ,
+    };
+    const elPlant = solveTwoBoneIK(
+      shPt, wrPlant, A.upperArmLen, A.forearmLen,
+      { x: leftSign * 0.18, y: -0.10, z: -0.85 }
+    );
+    const hdPlant = {
+      x: wrPlant.x,
+      y: A.groundY - 2.2,
+      z: wrPlant.z + A.handLen * 1.05,
+    };
+
+    const plant = clamp(pose.armPlant || 0, 0, 1);
+    const elbow = vLerp(elFK, elPlant, plant);
+    const wrist = vLerp(wrFK, wrPlant, plant);
+    const handTip = vLerp(hdFK, hdPlant, plant);
+    const sleeveEnd = vLerp(shPt, elbow, A.sleeveRatio);
+
+    return {
+      leftSign,
+      shoulder: shPt,
+      sleeveEnd,
+      elbow,
+      wrist,
+      handTip,
+      elAngle: angleBetween3D(shPt, elbow, wrist),
+      planted: plant > 0.55,
+    };
   }
 
-  const CAM_PRESETS = {
-    right:   { theta: -Math.PI * 0.5, phi: 0.06, radius: 4.15, label: 'GÓC NHÌN NGANG • 90° (HƯỚNG MẶT PHẢI)', cls: 'side', tl: '◀ PHÍA SAU LƯNG', tr: 'PHÍA TRƯỚC MẶT ▶' },
-    rear:    { theta: Math.PI,        phi: 0.06, radius: 4.15, label: 'GÓC NHÌN PHÍA SAU • 180° (CÙNG CHIỀU)', cls: 'rear', tl: '◀ BÊN TRÁI', tr: 'BÊN PHẢI ▶' },
-    front:   { theta: 0,              phi: 0.06, radius: 4.15, label: 'GÓC NHÌN CHÍNH DIỆN (SO ẢNH SGK)', cls: 'front', tl: '', tr: '' },
-    left:    { theta: Math.PI * 0.5,  phi: 0.06, radius: 4.15, label: 'GÓC NHÌN NGANG ĐỐI DIỆN • 90°', cls: 'side', tl: '◀ PHÍA TRƯỚC MẶT', tr: 'PHÍA SAU LƯNG ▶' },
-    isoSide: { theta: -Math.PI * 0.68, phi: 0.22, radius: 4.25, label: 'CHÉO 3/4 NGANG–SAU', cls: 'rear', tl: '', tr: '' }
+  const armL = buildArm(shL, 1);
+  const armR = buildArm(shR, -1);
+
+  const P = (pt) => projectWorld(pt, camYaw, camPitch);
+  const airCm = Math.max(0, Math.round(((pose.airLift || 0) / 145) * 100));
+
+  return {
+    w: {
+      pelvis, waist, chest, hipL, hipR, shL, shR, neckBase, neckTop, headCenter,
+      tUp, tLeft, tFwd, hUp, hFwd, worldHeadTiltDeg, legL, legR, armL, armR,
+    },
+    p: {
+      pelvis: P(pelvis),
+      waist: P(waist),
+      chest: P(chest),
+      hipL: P(hipL),
+      hipR: P(hipR),
+      shL: P(shL),
+      shR: P(shR),
+      neckBase: P(neckBase),
+      neckTop: P(neckTop),
+      headCenter: P(headCenter),
+      headTopRef: P(vAdd(headCenter, vScale(hUp, A.headR))),
+      legL: { hip: P(legL.hip), knee: P(legL.knee), ankle: P(legL.ankle), heel: P(legL.heel), toe: P(legL.toe) },
+      legR: { hip: P(legR.hip), knee: P(legR.knee), ankle: P(legR.ankle), heel: P(legR.heel), toe: P(legR.toe) },
+      armL: { shoulder: P(armL.shoulder), sleeveEnd: P(armL.sleeveEnd), elbow: P(armL.elbow), wrist: P(armL.wrist), handTip: P(armL.handTip), planted: armL.planted },
+      armR: { shoulder: P(armR.shoulder), sleeveEnd: P(armR.sleeveEnd), elbow: P(armR.elbow), wrist: P(armR.wrist), handTip: P(armR.handTip), planted: armR.planted },
+    },
+    telemetry: {
+      torsoBend: Math.round(pose.torsoBend || 0),
+      elbow: armL.elAngle,
+      knee: legL.kneeAngle,
+      airCm,
+    },
+  };
+}
+
+/* ---------------------------------------------------------------------------
+   CÁC HÀM VẼ VECTOR SVG 2.5D SẮC NÉT Ở MỌI GÓC 360°
+   --------------------------------------------------------------------------- */
+function capsulePath(p1, p2, r1, r2) {
+  const dx = p2.x - p1.x, dy = p2.y - p1.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 1.8) {
+    const r = Math.max(r1, r2);
+    return `M ${f1(p1.x - r)} ${f1(p1.y)} A ${f1(r)} ${f1(r)} 0 1 0 ${f1(p1.x + r)} ${f1(p1.y)} A ${f1(r)} ${f1(r)} 0 1 0 ${f1(p1.x - r)} ${f1(p1.y)} Z`;
+  }
+  const nx = -dy / dist, ny = dx / dist;
+  return `M ${f1(p1.x + nx * r1)} ${f1(p1.y + ny * r1)} L ${f1(p2.x + nx * r2)} ${f1(p2.y + ny * r2)} A ${f1(r2)} ${f1(r2)} 0 0 1 ${f1(p2.x - nx * r2)} ${f1(p2.y - ny * r2)} L ${f1(p1.x - nx * r1)} ${f1(p1.y - ny * r1)} A ${f1(r1)} ${f1(r1)} 0 0 1 ${f1(p1.x + nx * r1)} ${f1(p1.y + ny * r1)} Z`;
+}
+
+function quadTube(p1, p2, r1, r2) {
+  const dx = p2.x - p1.x, dy = p2.y - p1.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  const nx = -dy / dist, ny = dx / dist;
+  const x1a = p1.x + nx * r1, y1a = p1.y + ny * r1;
+  const x2a = p2.x + nx * r2, y2a = p2.y + ny * r2;
+  const x2b = p2.x - nx * r2, y2b = p2.y - ny * r2;
+  const x1b = p1.x - nx * r1, y1b = p1.y - ny * r1;
+  return {
+    path: `M ${f1(x1a)} ${f1(y1a)} L ${f1(x2a)} ${f1(y2a)} L ${f1(x2b)} ${f1(y2b)} L ${f1(x1b)} ${f1(y1b)} Z`,
+    cuff: `M ${f1(x2a)} ${f1(y2a)} L ${f1(x2b)} ${f1(y2b)}`,
+  };
+}
+
+/**
+ * Vòng la bàn định hướng 3D trên mặt sàn (TRƯỚC / SAU / TRÁI / PHẢI) xoay thực 360°
+ * Kèm bóng đổ động theo tư thế (dài khi chống sấp, thu nhỏ và nhạt đi khi bật nhảy rời đất!)
+ */
+function renderFloorCompass3D(sk, pose, camYaw, camPitch) {
+  const yFloor = ANATOMY.groundY;
+  const ringOuter = [];
+  const ringInner = [];
+  for (let i = 0; i < 36; i++) {
+    const a = (i / 36) * Math.PI * 2;
+    const po = projectWorld({ x: Math.cos(a) * 102, y: yFloor, z: Math.sin(a) * 102 }, camYaw, camPitch);
+    const pi = projectWorld({ x: Math.cos(a) * 54, y: yFloor, z: Math.sin(a) * 54 }, camYaw, camPitch);
+    ringOuter.push(`${f1(po.x)},${f1(po.y)}`);
+    ringInner.push(`${f1(pi.x)},${f1(pi.y)}`);
+  }
+
+  const pF = projectWorld({ x: 0, y: yFloor, z: 112 }, camYaw, camPitch);
+  const pB = projectWorld({ x: 0, y: yFloor, z: -112 }, camYaw, camPitch);
+  const pL = projectWorld({ x: 112, y: yFloor, z: 0 }, camYaw, camPitch);
+  const pR = projectWorld({ x: -112, y: yFloor, z: 0 }, camYaw, camPitch);
+
+  const lF = projectWorld({ x: 0, y: yFloor, z: 122 }, camYaw, camPitch);
+  const lB = projectWorld({ x: 0, y: yFloor, z: -122 }, camYaw, camPitch);
+  const lL = projectWorld({ x: 122, y: yFloor, z: 0 }, camYaw, camPitch);
+  const lR = projectWorld({ x: -122, y: yFloor, z: 0 }, camYaw, camPitch);
+
+  // Bóng đổ thích ứng theo độ dài thân trên sàn & độ cao nhảy
+  const zMin = Math.min(sk.w.legL.toe.z, sk.w.pelvis.z - 16, sk.w.armL.handTip.z);
+  const zMax = Math.max(sk.w.legL.toe.z, sk.w.headCenter.z + 10, sk.w.armL.handTip.z);
+  const zMid = (zMin + zMax) * 0.5;
+  const zHalf = clamp((zMax - zMin) * 0.48, 22, 95);
+  const xHalf = clamp(pose.stance + 20, 28, 42);
+  const airFade = clamp(1 - (pose.airLift || 0) / 80, 0.35, 1);
+
+  const shadowPts = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const sp = projectWorld({
+      x: Math.cos(a) * xHalf * airFade,
+      y: yFloor,
+      z: zMid + Math.sin(a) * zHalf * airFade,
+    }, camYaw, camPitch);
+    shadowPts.push(`${f1(sp.x)},${f1(sp.y)}`);
+  }
+
+  const lbl = (pt, text, col) =>
+    `<text x="${f1(clamp(pt.x, 24, 336))}" y="${f1(clamp(pt.y + 3, 290, 383))}" text-anchor="middle" font-size="9.0" font-weight="800" fill="${col}" opacity="0.82">${text}</text>`;
+
+  return `
+    <g>
+      <polygon points="${ringOuter.join(' ')}" fill="#F1F5F9" fill-opacity="0.72" stroke="${COLORS.floorRing}" stroke-width="1.35" />
+      <polygon points="${ringInner.join(' ')}" fill="none" stroke="${COLORS.floorRing}" stroke-width="1.1" stroke-dasharray="4 4" />
+      <line x1="${f1(pL.x)}" y1="${f1(pL.y)}" x2="${f1(pR.x)}" y2="${f1(pR.y)}" stroke="${COLORS.floorRing}" stroke-width="1.1" />
+      <line x1="${f1(pB.x)}" y1="${f1(pB.y)}" x2="${f1(pF.x)}" y2="${f1(pF.y)}" stroke="${COLORS.floorAxis}" stroke-width="1.4" stroke-dasharray="5 4" />
+      ${lbl(lF, 'TRƯỚC', '#0284C7')}
+      ${lbl(lB, 'SAU', '#64748B')}
+      ${lbl(lL, 'TRÁI', '#0369A1')}
+      ${lbl(lR, 'PHẢI', '#EA580C')}
+      <polygon points="${shadowPts.join(' ')}" fill="${COLORS.shadow}" opacity="${(0.95 * airFade).toFixed(2)}" />
+    </g>
+  `;
+}
+
+/**
+ * Vẽ GIÀY THỂ THAO CAM + TẤT VÀNG + ĐẾ TRẮNG hỗ trợ cả kiễng gót, chống mũi chân & duỗi mũi trên không
+ */
+function renderShoe360(legW, legP, pose, camYaw, camPitch, isNear) {
+  const ank = legP.ankle;
+  const heel = legP.heel;
+  const toe = legP.toe;
+  const s = ank.scale;
+
+  const shoeCol = isNear ? COLORS.shoe : '#DF6410';
+  const soleCol = isNear ? COLORS.sole : COLORS.soleFar;
+  const sockCol = isNear ? COLORS.sock : COLORS.sockFar;
+
+  // Cổ tất vàng nối từ ống chân sang cổ chân
+  const shinDir = vNorm(vSub(legW.knee, legW.ankle));
+  const sockTop = projectWorld(vAdd(legW.ankle, vScale(shinDir, 5.5)), camYaw, camPitch);
+  const sockHtml = `<path d="${capsulePath(sockTop, ank, 5.1 * s, 5.2 * s)}" fill="${sockCol}" stroke="${COLORS.outline}" stroke-width="1.45" />`;
+
+  // Xác định hướng nhìn vào giày trong camera space
+  const footVecCam = worldToCam(
+    { x: legW.toe.x - legW.heel.x, y: ANATOMY.cy, z: legW.toe.z - legW.heel.z },
+    camYaw, camPitch
+  );
+  const fLen = Math.hypot(footVecCam.x, footVecCam.z) || 1;
+  const frontFactor = footVecCam.z / fLen;
+
+  // Khi nhìn thẳng trước hoặc thẳng sau (và bàn chân không chống mũi quá dốc)
+  if (Math.abs(frontFactor) > 0.78 && (pose.shoePitch || 0) < 0.72) {
+    const midX = heel.x * 0.45 + toe.x * 0.55;
+    const halfW = 7.6 * s;
+    const topY = Math.min(ank.y, heel.y) + 1 * s;
+    const botY = Math.max(heel.y, toe.y) + 1.5 * s;
+
+    if (frontFactor < 0) {
+      return `
+        <g>
+          ${sockHtml}
+          <rect x="${f1(midX - halfW)}" y="${f1(topY)}" width="${f1(halfW * 2)}" height="${f1(Math.max(10 * s, botY - topY))}" rx="${f1(5 * s)}"
+                fill="${shoeCol}" stroke="${COLORS.outline}" stroke-width="1.65" />
+          <rect x="${f1(midX - 2.2 * s)}" y="${f1(topY + 2 * s)}" width="${f1(4.4 * s)}" height="${f1(6.5 * s)}" rx="1.5" fill="${COLORS.shoeHeel}" opacity="0.65" />
+          <rect x="${f1(midX - halfW)}" y="${f1(botY - 3.6 * s)}" width="${f1(halfW * 2)}" height="${f1(3.8 * s)}" rx="1.8"
+                fill="${soleCol}" stroke="${COLORS.outline}" stroke-width="1.3" />
+        </g>
+      `;
+    }
+    return `
+      <g>
+        ${sockHtml}
+        <path d="M ${f1(midX - halfW * 0.84)} ${f1(topY)} L ${f1(midX + halfW * 0.84)} ${f1(topY)}
+                 Q ${f1(midX + halfW * 1.15)} ${f1(botY - 5 * s)} ${f1(midX + halfW)} ${f1(botY - 1 * s)}
+                 L ${f1(midX - halfW)} ${f1(botY - 1 * s)}
+                 Q ${f1(midX - halfW * 1.15)} ${f1(botY - 5 * s)} ${f1(midX - halfW * 0.84)} ${f1(topY)} Z"
+              fill="${shoeCol}" stroke="${COLORS.outline}" stroke-width="1.65" stroke-linejoin="round" />
+        <rect x="${f1(midX - halfW)}" y="${f1(botY - 3.5 * s)}" width="${f1(halfW * 2)}" height="${f1(3.7 * s)}" rx="1.8"
+              fill="${soleCol}" stroke="${COLORS.outline}" stroke-width="1.3" />
+        <line x1="${f1(midX - 3.6 * s)}" y1="${f1(topY + 4.5 * s)}" x2="${f1(midX + 3.6 * s)}" y2="${f1(topY + 4.5 * s)}" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+        <line x1="${f1(midX - 4.0 * s)}" y1="${f1(topY + 7.5 * s)}" x2="${f1(midX + 4.0 * s)}" y2="${f1(topY + 7.5 * s)}" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+    `;
+  }
+
+  // Vẽ hình khối giày 2D tổng quát nối từ gót (heel) -> mũi (toe) với mu giày bám cổ chân (ank)
+  const dx = toe.x - heel.x, dy = toe.y - heel.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  // Pháp tuyến hướng về phía mu bàn chân (cùng phía với ank so với đường nối heel->toe)
+  let nx = -dy / dist, ny = dx / dist;
+  const toAnkX = ank.x - (heel.x + toe.x) * 0.5;
+  const toAnkY = ank.y - (heel.y + toe.y) * 0.5;
+  if (nx * toAnkX + ny * toAnkY < 0) { nx = -nx; ny = -ny; }
+
+  const soleH = 3.2 * s;
+  const toeTopX = toe.x + nx * 6.5 * s;
+  const toeTopY = toe.y + ny * 6.5 * s;
+  const heelTopX = heel.x + nx * 7.5 * s;
+  const heelTopY = heel.y + ny * 7.5 * s;
+  const instepX = (ank.x * 0.58 + toeTopX * 0.42);
+  const instepY = (ank.y * 0.58 + toeTopY * 0.42);
+
+  const upperPath = `
+    M ${f1(heel.x)} ${f1(heel.y)}
+    L ${f1(toe.x)} ${f1(toe.y)}
+    Q ${f1(toeTopX + (dx / dist) * 2.5 * s)} ${f1(toeTopY + (dy / dist) * 2.5 * s)} ${f1(instepX)} ${f1(instepY)}
+    L ${f1(ank.x)} ${f1(ank.y)}
+    Q ${f1(heelTopX - (dx / dist) * 2.5 * s)} ${f1(heelTopY - (dy / dist) * 2.5 * s)} ${f1(heel.x)} ${f1(heel.y)} Z
+  `;
+
+  return `
+    <g>
+      ${sockHtml}
+      <path d="${upperPath}" fill="${shoeCol}" stroke="${COLORS.outline}" stroke-width="1.65" stroke-linejoin="round" />
+      <line x1="${f1(heel.x - nx * 1.0)}" y1="${f1(heel.y - ny * 1.0)}" x2="${f1(toe.x - nx * 1.0)}" y2="${f1(toe.y - ny * 1.0)}"
+            stroke="${soleCol}" stroke-width="${f1(soleH)}" stroke-linecap="round" />
+      <line x1="${f1(heel.x - nx * 2.4)}" y1="${f1(heel.y - ny * 2.4)}" x2="${f1(toe.x - nx * 2.4)}" y2="${f1(toe.y - ny * 2.4)}"
+            stroke="${COLORS.outline}" stroke-width="1.15" stroke-linecap="round" />
+      <line x1="${f1(lerp(ank.x, instepX, 0.35))}" y1="${f1(lerp(ank.y, instepY, 0.35))}"
+            x2="${f1(lerp(ank.x, instepX, 0.85))}" y2="${f1(lerp(ank.y, instepY, 0.85))}"
+            stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+  `;
+}
+
+/**
+ * Tạo các mảnh Z-sorted cho MỘT CHÂN (đùi, cẳng chân + sọc trắng má ngoài xoay 360°, giày)
+ */
+function buildLegParts360(legW, legP, pose, camYaw, camPitch, isNear) {
+  const hip = legP.hip, kn = legP.knee, an = legP.ankle;
+  const pantsCol = isNear ? COLORS.pants : COLORS.pantsFar;
+  const stripeCol = isNear ? COLORS.stripe : COLORS.stripeFar;
+
+  const rHip = 10.4 * hip.scale;
+  const rKn = 8.6 * kn.scale;
+  const rAn = 6.9 * an.scale;
+
+  // Sọc trắng chạy dọc má ngoài chân trong không gian 3D
+  const outerC = worldToCam({ x: legW.leftSign, y: ANATOMY.cy, z: 0 }, camYaw, camPitch);
+  const stripeVis = outerC.z > -0.58;
+  const stripeOff = outerC.x * 0.78;
+
+  const tStripe = stripeVis
+    ? `<line x1="${f1(hip.x + stripeOff * rHip)}" y1="${f1(hip.y)}" x2="${f1(kn.x + stripeOff * rKn)}" y2="${f1(kn.y)}" stroke="${stripeCol}" stroke-width="${isNear ? '2.5' : '2.0'}" stroke-linecap="round" opacity="${isNear ? '0.96' : '0.75'}" />`
+    : '';
+  const sStripe = stripeVis
+    ? `<line x1="${f1(kn.x + stripeOff * rKn)}" y1="${f1(kn.y)}" x2="${f1(an.x + stripeOff * rAn)}" y2="${f1(an.y)}" stroke="${stripeCol}" stroke-width="${isNear ? '2.4' : '1.9'}" stroke-linecap="round" opacity="${isNear ? '0.96' : '0.75'}" />`
+    : '';
+
+  const thighHtml = `
+    <g>
+      <path d="${capsulePath(hip, kn, rHip, rKn)}" fill="${pantsCol}" stroke="${COLORS.outline}" stroke-width="1.65" stroke-linejoin="round" />
+      ${tStripe}
+    </g>
+  `;
+
+  const shinQ = quadTube(kn, an, rKn * 0.96, rAn);
+  const shinHtml = `
+    <g>
+      <path d="${shinQ.path}" fill="${pantsCol}" stroke="${COLORS.outline}" stroke-width="1.65" stroke-linejoin="round" />
+      <circle cx="${f1(kn.x)}" cy="${f1(kn.y)}" r="${f1(rKn - 0.8)}" fill="${pantsCol}" />
+      <path d="${shinQ.cuff}" stroke="${COLORS.outline}" stroke-width="1.7" stroke-linecap="round" />
+      ${sStripe}
+    </g>
+  `;
+
+  const shoeHtml = renderShoe360(legW, legP, pose, camYaw, camPitch, isNear);
+  const footZ = (an.z + legP.toe.z) * 0.5;
+
+  return [
+    { z: (hip.z + kn.z) * 0.5, html: thighHtml },
+    { z: (kn.z + an.z) * 0.5 - 0.15, html: shinHtml },
+    { z: footZ - 0.25, html: shoeHtml },
+  ];
+}
+
+/**
+ * Tạo các mảnh Z-sorted cho MỘT CÁNH TAY (tay áo trắng viền xanh, cánh tay trên, cẳng tay, bàn tay chống đất / vung tự do)
+ */
+function buildArmParts360(armP, palmMode, isNear) {
+  const sh = armP.shoulder, sl = armP.sleeveEnd, el = armP.elbow, wr = armP.wrist, hd = armP.handTip;
+  const skinCol = isNear ? COLORS.skin : COLORS.skinShade;
+  const sleeveCol = isNear ? COLORS.shirtTop : COLORS.shirtTopFar;
+  const cuffCol = isNear ? COLORS.collar : COLORS.collarFar;
+
+  const rSh = 8.4 * sh.scale;
+  const rSl = 7.5 * sl.scale;
+  const rArm = 5.3 * sl.scale;
+  const rEl = 4.8 * el.scale;
+  const rWr = 3.8 * wr.scale;
+
+  const slDist = Math.hypot(sl.x - sh.x, sl.y - sh.y);
+  let sleeveHtml;
+  if (slDist < 3.2) {
+    sleeveHtml = `
+      <circle cx="${f1(sh.x)}" cy="${f1(sh.y)}" r="${f1(rSh)}" fill="${sleeveCol}" stroke="${COLORS.outline}" stroke-width="1.6" />
+      <circle cx="${f1(sl.x)}" cy="${f1(sl.y)}" r="${f1(rSl)}" fill="${sleeveCol}" stroke="${cuffCol}" stroke-width="2.6" />
+    `;
+  } else {
+    const slQ = quadTube(sh, sl, rSh, rSl);
+    sleeveHtml = `
+      <g>
+        <circle cx="${f1(sh.x)}" cy="${f1(sh.y)}" r="${f1(rSh)}" fill="${sleeveCol}" stroke="${COLORS.outline}" stroke-width="1.6" />
+        <path d="${slQ.path}" fill="${sleeveCol}" stroke="${COLORS.outline}" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cx="${f1(sh.x)}" cy="${f1(sh.y)}" r="${f1(rSh - 1.0)}" fill="${sleeveCol}" />
+        <path d="${slQ.cuff}" stroke="${cuffCol}" stroke-width="${f1(3.0 * sl.scale)}" stroke-linecap="round" />
+      </g>
+    `;
+  }
+
+  const upperSkinHtml = `<path d="${capsulePath(sl, el, rArm, rEl)}" fill="${skinCol}" stroke="${COLORS.outline}" stroke-width="1.6" stroke-linejoin="round" />`;
+  const foreSkinHtml = `<path d="${capsulePath(el, wr, rEl, rWr)}" fill="${skinCol}" stroke="${COLORS.outline}" stroke-width="1.6" stroke-linejoin="round" />`;
+
+  const handR1 = armP.planted ? 3.5 * wr.scale : 3.9 * wr.scale;
+  const handR2 = armP.planted ? 2.8 * hd.scale : 4.4 * hd.scale;
+  const handHtml = `<path d="${capsulePath(wr, hd, handR1, handR2)}" fill="${skinCol}" stroke="${COLORS.outline}" stroke-width="1.55" stroke-linejoin="round" />`;
+
+  return [
+    { z: (sh.z + el.z) * 0.5, html: upperSkinHtml },
+    { z: (sh.z + sl.z) * 0.5 + 0.35, html: sleeveHtml },
+    { z: (el.z + wr.z) * 0.5 + 0.15, html: `<g>${foreSkinHtml}${handHtml}</g>` },
+  ];
+}
+
+/**
+ * Vẽ THÂN ÁO POLO ĐỒNG PHỤC LỚP 6 (Nửa trên trắng cổ xanh #1868B7, nửa dưới vàng #FFEB00)
+ * Tự động căn trục theo góc gập thân 67° (Chống sấp), 52° (Ngồi), -16° (Ưỡn căng) & xoay 360°!
+ */
+function buildTorsoParts360(sk, pose, camYaw, camPitch) {
+  const pel = sk.p.pelvis;
+  const wai = sk.p.waist;
+  const che = sk.p.chest;
+
+  const relRad = deg2rad(camYaw);
+  const cosR = Math.cos(relRad);
+  const sinR = Math.sin(relRad);
+
+  const wPel = Math.hypot(16.6 * cosR, 12.2 * sinR) * pel.scale;
+  const wWai = Math.hypot(17.0 * cosR, 12.4 * sinR) * wai.scale;
+  const wChe = Math.hypot(21.0 * cosR, 13.2 * sinR) * che.scale;
+
+  // Vector hướng lên của thân trong 2D (từ pel -> che)
+  const dx = che.x - pel.x, dy = che.y - pel.y;
+  const len = Math.hypot(dx, dy);
+  let ux = 0, uy = -1;
+  if (len > 2.5) { ux = dx / len; uy = dy / len; }
+  // Vector ngang vuông góc trục thân
+  const rx = -uy, ry = ux;
+
+  const pL = { x: pel.x - rx * wPel, y: pel.y - ry * wPel };
+  const pR = { x: pel.x + rx * wPel, y: pel.y + ry * wPel };
+  const wL = { x: wai.x - rx * wWai, y: wai.y - ry * wWai };
+  const wR = { x: wai.x + rx * wWai, y: wai.y + ry * wWai };
+  const cL = { x: che.x - rx * wChe, y: che.y - ry * wChe };
+  const cR = { x: che.x + rx * wChe, y: che.y + ry * wChe };
+
+  // Hông quần xanh dương bo tròn theo hướng trục thân
+  const hipBot = { x: pel.x - ux * 12 * pel.scale, y: pel.y - uy * 12 * pel.scale };
+  const pelvisHtml = `
+    <path d="M ${f1(pL.x)} ${f1(pL.y)} L ${f1(pR.x)} ${f1(pR.y)}
+             L ${f1(hipBot.x + rx * wPel * 0.92)} ${f1(hipBot.y + ry * wPel * 0.92)}
+             Q ${f1(pel.x - ux * 16.5 * pel.scale)} ${f1(pel.y - uy * 16.5 * pel.scale)}
+               ${f1(hipBot.x - rx * wPel * 0.92)} ${f1(hipBot.y - ry * wPel * 0.92)} Z"
+          fill="${COLORS.pants}" stroke="${COLORS.outline}" stroke-width="1.65" stroke-linejoin="round" />
+  `;
+
+  // Nửa áo dưới màu vàng tươi (#FFEB00)
+  const lowerShirtHtml = `
+    <path d="M ${f1(wL.x)} ${f1(wL.y)} L ${f1(wR.x)} ${f1(wR.y)}
+             L ${f1(pR.x)} ${f1(pR.y)}
+             Q ${f1(pel.x - ux * 5 * pel.scale)} ${f1(pel.y - uy * 5 * pel.scale)} ${f1(pL.x)} ${f1(pL.y)} Z"
+          fill="${COLORS.shirtBottom}" stroke="${COLORS.outline}" stroke-width="1.7" stroke-linejoin="round" />
+  `;
+
+  // Nửa áo trên màu trắng (#FFFFFF)
+  const upperShirtHtml = `
+    <path d="M ${f1(cL.x)} ${f1(cL.y)}
+             Q ${f1(che.x + ux * 6.5 * che.scale)} ${f1(che.y + uy * 6.5 * che.scale)} ${f1(cR.x)} ${f1(cR.y)}
+             L ${f1(wR.x)} ${f1(wR.y)} L ${f1(wL.x)} ${f1(wL.y)} Z"
+          fill="${COLORS.shirtTop}" stroke="${COLORS.outline}" stroke-width="1.7" stroke-linejoin="round" />
+  `;
+
+  // Cổ áo polo xanh dương (#1868B7) xoay đồng bộ góc nghiêng thân!
+  const torsoTiltScreenDeg = rad2deg(Math.atan2(ux, -uy));
+  const cS = che.scale;
+  let collarInner = `
+    <ellipse cx="0" cy="0" rx="${f1(10.8 * cS)}" ry="${f1(4.6 * cS)}"
+             fill="${COLORS.collar}" stroke="${COLORS.outline}" stroke-width="1.5" />
+  `;
+
+  if (cosR > 0.25) {
+    // Mặt trước ngực hướng về camera
+    const wingW = (9.2 * Math.max(0.35, Math.abs(cosR))) * cS;
+    collarInner += `
+      <rect x="${f1(-2.2 * cS)}" y="${f1(2 * cS)}" width="${f1(4.4 * cS)}" height="${f1(11 * cS)}" rx="1.4"
+            fill="${COLORS.collar}" stroke="${COLORS.outline}" stroke-width="1.3" />
+      <circle cx="0" cy="${f1(5.6 * cS)}" r="0.95" fill="#FFFFFF" />
+      <circle cx="0" cy="${f1(9.8 * cS)}" r="0.95" fill="#FFFFFF" />
+      <path d="M ${f1(-wingW - 2)} ${f1(-2 * cS)} L -0.5 ${f1(5.8 * cS)} L ${f1(-wingW - 3.2)} ${f1(4.8 * cS)} Z"
+            fill="${COLORS.collar}" stroke="${COLORS.outline}" stroke-width="1.45" stroke-linejoin="round" />
+      <path d="M ${f1(wingW + 2)} ${f1(-2 * cS)} L 0.5 ${f1(5.8 * cS)} L ${f1(wingW + 3.2)} ${f1(4.8 * cS)} Z"
+            fill="${COLORS.collar}" stroke="${COLORS.outline}" stroke-width="1.45" stroke-linejoin="round" />
+    `;
+  } else if (cosR < -0.25) {
+    // Mặt lưng hướng về camera
+    const bw = 12.0 * cS;
+    collarInner += `
+      <path d="M ${f1(-bw)} ${f1(-1.5 * cS)} Q 0 ${f1(-5.5 * cS)} ${f1(bw)} ${f1(-1.5 * cS)}
+               L ${f1(bw * 1.06)} ${f1(5.8 * cS)} Q 0 ${f1(8.2 * cS)} ${f1(-bw * 1.06)} ${f1(5.8 * cS)} Z"
+            fill="${COLORS.collar}" stroke="${COLORS.outline}" stroke-width="1.55" stroke-linejoin="round" />
+    `;
+  } else {
+    // Nhìn nghiêng ngang 90°: cổ bẻ xanh nổi gọn quanh cổ
+    const dir = sinR >= 0 ? 1 : -1;
+    collarInner += `
+      <path d="M ${f1(-dir * 10.5 * cS)} ${f1(-1.5 * cS)} L ${f1(dir * 10.5 * cS)} ${f1(-1.5 * cS)}
+               L ${f1(dir * 9.5 * cS)} ${f1(5.2 * cS)} L ${f1(-dir * 9.5 * cS)} ${f1(4.2 * cS)} Z"
+            fill="${COLORS.collar}" stroke="${COLORS.outline}" stroke-width="1.5" stroke-linejoin="round" />
+    `;
+  }
+
+  const collarHtml = `<g transform="translate(${f1(che.x)}, ${f1(che.y)}) rotate(${f1(torsoTiltScreenDeg)})">${collarInner}</g>`;
+
+  return [
+    { z: pel.z - 0.5, html: pelvisHtml },
+    { z: (pel.z + wai.z) * 0.5, html: lowerShirtHtml },
+    { z: (wai.z + che.z) * 0.5 + 0.1, html: `${upperShirtHtml}${collarHtml}` },
+  ];
+}
+
+/**
+ * Vẽ ĐẦU & KHUÔN MẶT XOAY 360° + NGHIÊNG THEO GÓC THỰC TRONG KHÔNG GIAN (nhìn trước khi chống sấp, cúi nhìn tay khi ngồi, ngửa nhìn tay khi nhảy!)
+ */
+function buildHeadPart360(sk, pose, camYaw, camPitch) {
+  const nb = sk.p.neckBase;
+  const hc = sk.p.headCenter;
+  const ht = sk.p.headTopRef;
+  const s = hc.scale;
+  const r = ANATOMY.headR * s;
+
+  // Góc nghiêng thực của đầu trên màn hình 2D (từ headCenter -> headTopRef)
+  const hdx = ht.x - hc.x, hdy = ht.y - hc.y;
+  const headScreenRot = Math.hypot(hdx, hdy) > 2 ? rad2deg(Math.atan2(hdx, -hdy)) : 0;
+
+  // Hướng mặt thực trong không gian camera
+  const fwdCam = worldToCam(vAdd(sk.w.headCenter, vScale(sk.w.hFwd, 20)), camYaw, camPitch);
+  const ctrCam = worldToCam(sk.w.headCenter, camYaw, camPitch);
+  const fVecX = fwdCam.x - ctrCam.x;
+  const fVecZ = fwdCam.z - ctrCam.z;
+  const fHoriz = Math.hypot(fVecX, fVecZ) || 1;
+  const fCamX = fVecX / fHoriz;
+  const fCamZ = fVecZ / fHoriz;
+  const relAbsDeg = Math.abs(rad2deg(Math.atan2(fCamX, fCamZ)));
+
+  // Góc ngửa(+)/cúi(-) trên mặt phẳng thế giới dùng cho vị trí mắt/mái khi chính diện
+  const worldLookUp = clamp(-(sk.w.worldHeadTiltDeg || 0) / 36, -1, 1);
+
+  // Cổ nối mềm
+  const neckHtml = `
+    <path d="${capsulePath(nb, hc, 5.4 * s, 5.0 * s)}"
+          fill="${COLORS.skinShade}" stroke="${COLORS.outline}" stroke-width="1.65" />
+  `;
+
+  // Hai tai 3D
+  const eL = projectWorld(vAdd(sk.w.headCenter, { x: ANATOMY.headR * 0.96, y: 1.5, z: -1.5 }), camYaw, camPitch);
+  const eR = projectWorld(vAdd(sk.w.headCenter, { x: -ANATOMY.headR * 0.96, y: 1.5, z: -1.5 }), camYaw, camPitch);
+  const earSvg = (e) => `<ellipse cx="${f1(e.x)}" cy="${f1(e.y)}" rx="${f1(3.0 * e.scale)}" ry="${f1(4.5 * e.scale)}" fill="${COLORS.skin}" stroke="${COLORS.outline}" stroke-width="1.5" />`;
+  let backEars = '', frontEars = '';
+  if (eL.z < hc.z - 2) backEars += earSvg(eL); else frontEars += earSvg(eL);
+  if (eR.z < hc.z - 2) backEars += earSvg(eR); else frontEars += earSvg(eR);
+
+  // Vẽ đầu trong hệ tọa độ địa phương xoay theo headScreenRot quanh hc
+  const headOval = `<ellipse cx="0" cy="0" rx="${f1(r * 0.94)}" ry="${f1(r * 1.03)}" fill="${COLORS.skin}" stroke="${COLORS.outline}" stroke-width="1.8" />`;
+  let localHead = '';
+
+  if (relAbsDeg > 125) {
+    // QUAY LƯNG (Rear View 180°)
+    const napeY = r * (0.64 + worldLookUp * 0.22);
+    const hairBack = `
+      <path d="M ${f1(-r * 0.96)} ${f1(r * 0.16)}
+               C ${f1(-r * 1.12)} ${f1(-r * 1.2)}, ${f1(r * 1.12)} ${f1(-r * 1.2)}, ${f1(r * 0.96)} ${f1(r * 0.16)}
+               Q ${f1(r * 0.55)} ${f1(napeY + 2 * s)} 0 ${f1(napeY)}
+               Q ${f1(-r * 0.55)} ${f1(napeY + 2 * s)} ${f1(-r * 0.96)} ${f1(r * 0.16)} Z"
+            fill="${COLORS.hair}" stroke="${COLORS.outline}" stroke-width="1.75" stroke-linejoin="round" />
+      <path d="M ${f1(-7.5 * s)} ${f1(-(7.5 - worldLookUp * 4) * s)} Q 0 ${f1(-(11.5 - worldLookUp * 4) * s)} ${f1(7.5 * s)} ${f1(-(7.5 - worldLookUp * 4) * s)}"
+            fill="none" stroke="${COLORS.hairHi}" stroke-width="2.0" stroke-linecap="round" opacity="0.68" />
+    `;
+    localHead = `${headOval}${hairBack}`;
+  } else if (relAbsDeg >= 48) {
+    // GÓC NGHIÊNG / CHÉO 3/4 (Mặc định Ngang 90° của Bài 3!)
+    const dir = fCamX >= 0 ? 1 : -1;
+    const noseBaseX = dir * r * 0.88;
+    const noseTipX = dir * (r + 3.4 * s);
+    const noseY = 2.0 * s;
+    const eyeX = dir * r * 0.54;
+    const eyeY = -0.8 * s;
+    const mouthX = dir * r * 0.68;
+    const mouthY = 8.4 * s;
+
+    const profileNose = `<path d="M ${f1(noseBaseX)} ${f1(noseY - 3.3 * s)} L ${f1(noseTipX)} ${f1(noseY + 1.2 * s)} L ${f1(noseBaseX)} ${f1(noseY + 3.1 * s)}" fill="${COLORS.skin}" stroke="${COLORS.outline}" stroke-width="1.55" stroke-linejoin="round" />`;
+    const eyeEl = `<circle cx="${f1(eyeX)}" cy="${f1(eyeY)}" r="${f1(2.0 * s)}" fill="${COLORS.outline}" /><circle cx="${f1(eyeX + dir * 0.5 * s)}" cy="${f1(eyeY - 0.7 * s)}" r="${f1(0.65 * s)}" fill="#FFFFFF" />`;
+    const browEl = `<path d="M ${f1(eyeX - 3.2 * s)} ${f1(eyeY - 4.4 * s)} Q ${f1(eyeX)} ${f1(eyeY - 5.8 * s)} ${f1(eyeX + 3.2 * s)} ${f1(eyeY - 4.4 * s)}" fill="none" stroke="${COLORS.outline}" stroke-width="1.5" stroke-linecap="round" />`;
+    const smileEl = `<path d="M ${f1(mouthX - dir * 3.5 * s)} ${f1(mouthY)} Q ${f1(mouthX)} ${f1(mouthY + 2.0 * s)} ${f1(mouthX + dir * 2.0 * s)} ${f1(mouthY - 0.3 * s)}" fill="none" stroke="#9A3412" stroke-width="1.6" stroke-linecap="round" />`;
+
+    const hairSide = `
+      <path d="M ${f1(-dir * r * 0.34)} ${f1(r * 0.72)}
+               C ${f1(-dir * r * 1.10)} ${f1(r * 0.58)}, ${f1(-dir * r * 1.14)} ${f1(-r * 0.96)}, 0 ${f1(-r * 1.08)}
+               C ${f1(dir * r * 0.84)} ${f1(-r * 1.06)}, ${f1(dir * r * 1.02)} ${f1(-r * 0.54)}, ${f1(dir * r * 0.88)} ${f1(-r * 0.26)}
+               Q ${f1(dir * r * 0.25)} ${f1(-r * 0.40)} ${f1(-dir * r * 0.14)} ${f1(-r * 0.04)}
+               Q ${f1(-dir * r * 0.24)} ${f1(r * 0.38)} ${f1(-dir * r * 0.34)} ${f1(r * 0.72)} Z"
+            fill="${COLORS.hair}" stroke="${COLORS.outline}" stroke-width="1.75" stroke-linejoin="round" />
+    `;
+    localHead = `${profileNose}${headOval}${browEl}${eyeEl}${smileEl}${hairSide}`;
+  } else {
+    // CHÍNH DIỆN (Front View 0°)
+    const shiftX = fCamX * r * 0.60;
+    const shiftY = -worldLookUp * 6.2 * s;
+    const eyeOff = 5.6 * s;
+    const eyeY = 0.5 * s + shiftY;
+    const browY = eyeY - 4.5 * s;
+
+    const drawEye = (ex) => worldLookUp < -0.62
+      ? `<path d="M ${f1(ex - 2.5 * s)} ${f1(eyeY)} Q ${f1(ex)} ${f1(eyeY + 2.4 * s)} ${f1(ex + 2.5 * s)} ${f1(eyeY)}" fill="none" stroke="${COLORS.outline}" stroke-width="1.8" stroke-linecap="round" />`
+      : `<circle cx="${f1(ex)}" cy="${f1(eyeY)}" r="${f1(1.95 * s)}" fill="${COLORS.outline}" /><circle cx="${f1(ex + 0.55 * s)}" cy="${f1(eyeY - 0.65 * s)}" r="${f1(0.65 * s)}" fill="#FFFFFF" />`;
+
+    const faceFront = `
+      <path d="M ${f1(shiftX - eyeOff - 2.9 * s)} ${f1(browY + 0.5)} Q ${f1(shiftX - eyeOff)} ${f1(browY - 1.5 * s)} ${f1(shiftX - eyeOff + 2.9 * s)} ${f1(browY + 0.5)}" fill="none" stroke="${COLORS.outline}" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M ${f1(shiftX + eyeOff - 2.9 * s)} ${f1(browY + 0.5)} Q ${f1(shiftX + eyeOff)} ${f1(browY - 1.5 * s)} ${f1(shiftX + eyeOff + 2.9 * s)} ${f1(browY + 0.5)}" fill="none" stroke="${COLORS.outline}" stroke-width="1.5" stroke-linecap="round" />
+      ${drawEye(shiftX - eyeOff)}
+      ${drawEye(shiftX + eyeOff)}
+      <path d="M ${f1(shiftX)} ${f1(eyeY + 3.2 * s)} Q ${f1(shiftX + 1.3 * s)} ${f1(eyeY + 5.0 * s)} ${f1(shiftX - 0.3 * s)} ${f1(eyeY + 5.8 * s)}" fill="none" stroke="#C48A62" stroke-width="1.45" stroke-linecap="round" />
+      <path d="M ${f1(shiftX - 4.4 * s)} ${f1(eyeY + 9.0 * s)} Q ${f1(shiftX)} ${f1(eyeY + 11.8 * s)} ${f1(shiftX + 4.4 * s)} ${f1(eyeY + 9.0 * s)}" fill="none" stroke="#9A3412" stroke-width="1.65" stroke-linecap="round" />
+    `;
+    const bangY = -(5.2 + worldLookUp * 4.2) * s;
+    const hairFront = `
+      <path d="M ${f1(-r * 0.96)} ${f1(-1 * s)}
+               C ${f1(-r * 1.10)} ${f1(-r * 1.22)}, ${f1(r * 1.10)} ${f1(-r * 1.22)}, ${f1(r * 0.96)} ${f1(-1 * s)}
+               L ${f1(r * 0.80)} ${f1(bangY + 1.5 * s)}
+               Q ${f1(shiftX * 0.4 + 4.5 * s)} ${f1(bangY - 2.5 * s)} ${f1(shiftX * 0.4)} ${f1(bangY + 1.2 * s)}
+               Q ${f1(shiftX * 0.4 - 5.5 * s)} ${f1(bangY - 2.5 * s)} ${f1(-r * 0.80)} ${f1(bangY + 1.5 * s)} Z"
+            fill="${COLORS.hair}" stroke="${COLORS.outline}" stroke-width="1.75" stroke-linejoin="round" />
+    `;
+    localHead = `${headOval}${faceFront}${hairFront}`;
+  }
+
+  return {
+    z: hc.z + 1.5,
+    html: `<g>${neckHtml}${backEars}<g transform="translate(${f1(hc.x)}, ${f1(hc.y)}) rotate(${f1(headScreenRot)})">${localHead}</g>${frontEars}</g>`,
+  };
+}
+
+/**
+ * Lớp phủ X-Quang 3D (nét đứt xanh ngọc #0EA5E9) cho cánh tay bị thân che khuất
+ */
+function renderXrayOverlay360(sk) {
+  const torsoZ = (sk.p.pelvis.z + sk.p.chest.z) * 0.5;
+  const torsoX = (sk.p.pelvis.x + sk.p.chest.x) * 0.5;
+  const items = [];
+
+  [sk.p.armL, sk.p.armR].forEach((arm) => {
+    const behind = arm.wrist.z < torsoZ - 6 || arm.elbow.z < torsoZ - 6;
+    const overlaps = Math.abs(arm.wrist.x - torsoX) < 62 || Math.abs(arm.elbow.x - torsoX) < 58;
+    if (behind && overlaps) {
+      items.push(`
+        <g opacity="0.88">
+          <line x1="${f1(arm.shoulder.x)}" y1="${f1(arm.shoulder.y)}" x2="${f1(arm.elbow.x)}" y2="${f1(arm.elbow.y)}"
+                stroke="${COLORS.xrayStroke}" stroke-width="5.2" stroke-linecap="round" stroke-dasharray="5 4" />
+          <line x1="${f1(arm.elbow.x)}" y1="${f1(arm.elbow.y)}" x2="${f1(arm.wrist.x)}" y2="${f1(arm.wrist.y)}"
+                stroke="${COLORS.xrayStroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="5 4" />
+          <circle cx="${f1(arm.handTip.x)}" cy="${f1(arm.handTip.y)}" r="5.2"
+                  fill="${COLORS.xrayFill}" stroke="${COLORS.xrayStroke}" stroke-width="1.8" stroke-dasharray="3 2" />
+        </g>
+      `);
+    }
+  });
+
+  return items.length ? `<g>${items.join('')}</g>` : '';
+}
+
+/**
+ * Vẽ MŨI TÊN CHUYỂN ĐỘNG SGK TRONG KHÔNG GIAN 3D CHO BÀI 3 (NHỊP 24 – 30)
+ */
+function renderArrows360(sk, pose, camYaw, camPitch, prefix) {
+  if (!pose.arrow || pose.arrow === 'none' || pose.arrowOpacity <= 0.04) return '';
+  const op = pose.arrowOpacity.toFixed(2);
+  const mkR = `url(#${prefix}arrRed)`;
+  const mkB = `url(#${prefix}arrBlue)`;
+  const P = (pt) => projectWorld(pt, camYaw, camPitch);
+  const cl = (pt) => ({ x: clamp(pt.x, 18, 342), y: clamp(pt.y, 18, 372) });
+
+  const arc3D = (pts, stroke, marker) => {
+    const d = pts.map((pt, i) => {
+      const c = cl(P(pt));
+      return `${i === 0 ? 'M' : 'L'} ${f1(c.x)} ${f1(c.y)}`;
+    }).join(' ');
+    return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="${marker}" class="sgk-arrow-flow" />`;
   };
 
-  function updateCameras(w, h) {
-    const o = state.orbit;
-    cameraMain.position.set(
-      o.radius * Math.sin(o.theta) * Math.cos(o.phi),
-      o.targetY + o.radius * Math.sin(o.phi),
-      o.radius * Math.cos(o.theta) * Math.cos(o.phi)
-    );
-    cameraMain.lookAt(0, o.targetY, 0);
-
-    cameraFront.position.set(0, 0.96 + 4.15 * Math.sin(0.06), 4.15 * Math.cos(0.06));
-    cameraFront.lookAt(0, 0.96, 0);
-
-    if (state.splitMode) {
-      const halfW = w * 0.5;
-      cameraFront.aspect = halfW / h;
-      cameraFront.updateProjectionMatrix();
-      cameraMain.aspect = halfW / h;
-      cameraMain.updateProjectionMatrix();
-    } else {
-      cameraMain.aspect = w / h;
-      cameraMain.updateProjectionMatrix();
-    }
+  const a = pose.arrow;
+  if (a === 'plank_back') {
+    const shoot = arc3D([{ x: 0, y: 292, z: -18 }, { x: 0, y: 288, z: -58 }, { x: 0, y: 312, z: -96 }], COLORS.arrowRed, mkR);
+    const align = arc3D([{ x: 0, y: 238, z: 54 }, { x: 0, y: 266, z: -18 }, { x: 0, y: 294, z: -86 }], COLORS.arrowBlue, mkB);
+    return `<g opacity="${op}">${shoot}${align}</g>`;
   }
-
-  function renderScene() {
-    const rect = shell.getBoundingClientRect();
-    const w = Math.max(100, Math.floor(rect.width));
-    const h = Math.max(100, Math.floor(rect.height));
-    if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
-      renderer.setSize(w, h, false);
-    }
-    updateCameras(w, h);
-
-    if (state.splitMode) {
-      const halfW = Math.floor(w / 2);
-      renderer.setScissorTest(true);
-      // Left: Front view (compare SGK!)
-      renderer.setViewport(0, 0, halfW, h);
-      renderer.setScissor(0, 0, halfW, h);
-      renderer.render(scene, cameraFront);
-      // Right: Side View 90° (or Rear if Rear was active)
-      const rightTheta = state.camPreset === 'rear' ? Math.PI : -Math.PI * 0.5;
-      cameraMain.position.set(
-        4.15 * Math.sin(rightTheta) * Math.cos(0.06),
-        0.96 + 4.15 * Math.sin(0.06),
-        4.15 * Math.cos(rightTheta) * Math.cos(0.06)
-      );
-      cameraMain.lookAt(0, 0.96, 0);
-      renderer.setViewport(halfW, 0, w - halfW, h);
-      renderer.setScissor(halfW, 0, w - halfW, h);
-      renderer.render(scene, cameraMain);
-      renderer.setScissorTest(false);
-    } else {
-      renderer.setScissorTest(false);
-      renderer.setViewport(0, 0, w, h);
-      renderer.render(scene, cameraMain);
-    }
+  if (a === 'plank_tuck') {
+    const tuck = arc3D([{ x: 0, y: 316, z: -88 }, { x: 0, y: 292, z: -48 }, { x: 0, y: 314, z: -12 }], COLORS.arrowBlue, mkB);
+    return `<g opacity="${op}">${tuck}</g>`;
   }
-
-  function applyCamPreset(name) {
-    state.camPreset = name;
-    state.splitMode = false;
-    const p = CAM_PRESETS[name];
-    state.orbit.theta = p.theta;
-    state.orbit.phi = p.phi;
-    state.orbit.radius = p.radius;
-    document.querySelectorAll('#camBtns .cam-btn').forEach(b => b.classList.toggle('active', b.dataset.cam === name));
-    document.getElementById('btnSplit').classList.remove('active');
-    document.getElementById('splitDivider').classList.remove('show');
-    document.getElementById('hudRight').style.display = 'none';
-    const hl = document.getElementById('hudLeft');
-    hl.textContent = p.label;
-    hl.className = 'hud-pill ' + p.cls;
-    const tl = document.getElementById('tagLeft');
-    const tr = document.getElementById('tagRight');
-    tl.textContent = p.tl; tr.textContent = p.tr;
-    tl.style.visibility = p.tl ? 'visible' : 'hidden';
-    tr.style.visibility = p.tr ? 'visible' : 'hidden';
-    renderScene();
+  if (a === 'stand_up') {
+    const aL = arc3D([{ x: 26, y: 224, z: 32 }, { x: 24, y: 152, z: 36 }, { x: 22, y: 76, z: 10 }], COLORS.arrowRed, mkR);
+    const aR = arc3D([{ x: -26, y: 224, z: 32 }, { x: -24, y: 152, z: 36 }, { x: -22, y: 76, z: 10 }], COLORS.arrowRed, mkR);
+    return `<g opacity="${op}">${aL}${aR}</g>`;
   }
+  if (a === 'swing_back') {
+    const swL = arc3D([{ x: 26, y: 144, z: 56 }, { x: 26, y: 212, z: 30 }, { x: 24, y: 244, z: -38 }], COLORS.arrowRed, mkR);
+    const swR = arc3D([{ x: -26, y: 144, z: 56 }, { x: -26, y: 212, z: 30 }, { x: -24, y: 244, z: -38 }], COLORS.arrowRed, mkR);
+    const dip = arc3D([{ x: 0, y: 196, z: -34 }, { x: 0, y: 234, z: -34 }], COLORS.arrowBlue, mkB);
+    return `<g opacity="${op}">${swL}${swR}${dip}</g>`;
+  }
+  if (a === 'jump_v') {
+    const up = arc3D([{ x: 0, y: 336, z: -16 }, { x: 0, y: 296, z: -16 }], COLORS.arrowRed, mkR);
+    const vL = arc3D([{ x: 28, y: 162, z: 34 }, { x: 38, y: 104, z: 18 }, { x: 46, y: 48, z: -6 }], COLORS.arrowRed, mkR);
+    const vR = arc3D([{ x: -28, y: 162, z: 34 }, { x: -38, y: 104, z: 18 }, { x: -46, y: 48, z: -6 }], COLORS.arrowRed, mkR);
+    return `<g opacity="${op}">${up}${vL}${vR}</g>`;
+  }
+  if (a === 'land_fwd') {
+    const land = arc3D([{ x: 0, y: 288, z: -22 }, { x: 0, y: 326, z: -22 }], COLORS.arrowBlue, mkB);
+    const fwdL = arc3D([{ x: 24, y: 112, z: 22 }, { x: 24, y: 142, z: 62 }, { x: 24, y: 166, z: 86 }], COLORS.arrowRed, mkR);
+    const fwdR = arc3D([{ x: -24, y: 112, z: 22 }, { x: -24, y: 142, z: 62 }, { x: -24, y: 166, z: 86 }], COLORS.arrowRed, mkR);
+    return `<g opacity="${op}">${land}${fwdL}${fwdR}</g>`;
+  }
+  if (a === 'to_ttcb') {
+    const dL = arc3D([{ x: 28, y: 166, z: 60 }, { x: 28, y: 204, z: 30 }, { x: 24, y: 230, z: 6 }], COLORS.arrowBlue, mkB);
+    const dR = arc3D([{ x: -28, y: 166, z: 60 }, { x: -28, y: 204, z: 30 }, { x: -24, y: 230, z: 6 }], COLORS.arrowBlue, mkB);
+    return `<g opacity="${op}">${dL}${dR}</g>`;
+  }
+  return '';
+}
 
-  // Orbit Drag & Wheel Zoom
-  let dragging = false, lastX = 0, lastY = 0;
-  canvas.addEventListener('pointerdown', e => {
-    if (state.splitMode) return;
-    dragging = true; lastX = e.clientX; lastY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
+/**
+ * Lớp phủ 12 điểm khớp AI (MediaPipe Pose Landmarks) + nhãn góc chính
+ */
+function renderAIOverlay360(sk) {
+  const j = {
+    shL: sk.p.armL.shoulder, shR: sk.p.armR.shoulder,
+    elL: sk.p.armL.elbow, elR: sk.p.armR.elbow,
+    wrL: sk.p.armL.wrist, wrR: sk.p.armR.wrist,
+    hipL: sk.p.legL.hip, hipR: sk.p.legR.hip,
+    knL: sk.p.legL.knee, knR: sk.p.legR.knee,
+    anL: sk.p.legL.ankle, anR: sk.p.legR.ankle,
+  };
+  const bones = [
+    [j.shL, j.shR], [j.hipL, j.hipR], [j.shL, j.hipL], [j.shR, j.hipR],
+    [j.shL, j.elL], [j.elL, j.wrL], [j.shR, j.elR], [j.elR, j.wrR],
+    [j.hipL, j.knL], [j.knL, j.anL], [j.hipR, j.knR], [j.knR, j.anR],
+  ];
+  const lines = bones.map(([a, b]) =>
+    `<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" stroke="${COLORS.aiBone}" stroke-width="2.2" stroke-linecap="round" opacity="0.90" />`
+  ).join('');
+  const dots = Object.values(j).map((pt) =>
+    `<circle cx="${f1(pt.x)}" cy="${f1(pt.y)}" r="4.0" fill="${COLORS.aiJoint}" stroke="${COLORS.aiRing}" stroke-width="1.6" />`
+  ).join('');
+
+  const tel = sk.telemetry;
+  const hipTagX = clamp(j.hipL.x, 52, 308);
+  const hipTagY = clamp(j.hipL.y - 24, 24, 336);
+  const knTagX = clamp(j.knL.x, 52, 308);
+  const knTagY = clamp(j.knL.y - 16, 44, 344);
+
+  return `
+    <g>
+      ${lines}${dots}
+      <rect x="${f1(hipTagX - 36)}" y="${f1(hipTagY - 10)}" width="72" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#7DD3FC" stroke-width="1.2" />
+      <text x="${f1(hipTagX)}" y="${f1(hipTagY + 3.5)}" text-anchor="middle" font-size="10" font-weight="800" fill="#0369A1">Thân ${tel.torsoBend}°</text>
+      ${tel.knee < 168 ? `
+        <rect x="${f1(knTagX - 33)}" y="${f1(knTagY - 10)}" width="66" height="20" rx="6" fill="#FFFFFF" fill-opacity="0.94" stroke="#FDBA74" stroke-width="1.2" />
+        <text x="${f1(knTagX)}" y="${f1(knTagY + 3.5)}" text-anchor="middle" font-size="10" font-weight="800" fill="#C2410C">Gối ${tel.knee}°</text>
+      ` : ''}
+    </g>
+  `;
+}
+
+/**
+ * Nhãn Trái (T) / Phải (P) trên tay và chân để học sinh không bao giờ nhầm bên
+ */
+function renderLRMarkers360(sk) {
+  const badge = (pt, text, col, dx, dy) => {
+    const x = clamp(pt.x + dx, 16, 344);
+    const y = clamp(pt.y + dy, 20, 368);
+    return `
+      <g transform="translate(${f1(x)}, ${f1(y)})">
+        <circle r="8.6" fill="${col}" stroke="#FFFFFF" stroke-width="1.8" />
+        <text x="0" y="3.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">${text}</text>
+      </g>
+    `;
+  };
+  return `
+    <g>
+      ${badge(sk.p.armL.handTip, 'T', COLORS.badgeL, -8, -11)}
+      ${badge(sk.p.armR.handTip, 'P', COLORS.badgeR, 8, -11)}
+      ${badge(sk.p.legL.ankle, 'T', COLORS.badgeL, -13, -6)}
+      ${badge(sk.p.legR.ankle, 'P', COLORS.badgeR, 13, -6)}
+    </g>
+  `;
+}
+
+/**
+ * HÀM RENDER CHÍNH: Trả về nội dung SVG bên trong <svg viewBox="0 0 360 390">
+ * Hoàn toàn thuần (pure), không chạm document/window!
+ */
+function buildSvgInner(pose, opts, prefix) {
+  const cfg = opts || {};
+  const camYaw = typeof cfg.camYaw === 'number' ? cfg.camYaw : 90;
+  const camPitch = typeof cfg.camPitch === 'number' ? cfg.camPitch : 7;
+  const showArrows = cfg.showArrows !== false;
+  const showXray = cfg.showXray !== false;
+  const showAI = !!cfg.showAI;
+  const showLabels = !!cfg.showLabels;
+  const pfx = prefix || 'svg360_';
+
+  const sk = computeSkeleton(pose, camYaw, camPitch);
+
+  const zDiff = Math.abs(sk.p.legL.hip.z - sk.p.legR.hip.z);
+  const leftNear = zDiff < 4 ? true : sk.p.legL.hip.z >= sk.p.legR.hip.z;
+  const rightNear = zDiff < 4 ? true : sk.p.legR.hip.z >= sk.p.legL.hip.z;
+
+  const drawQueue = [];
+  buildLegParts360(sk.w.legL, sk.p.legL, pose, camYaw, camPitch, leftNear).forEach((x) => drawQueue.push(x));
+  buildLegParts360(sk.w.legR, sk.p.legR, pose, camYaw, camPitch, rightNear).forEach((x) => drawQueue.push(x));
+  buildTorsoParts360(sk, pose, camYaw, camPitch).forEach((x) => drawQueue.push(x));
+  drawQueue.push(buildHeadPart360(sk, pose, camYaw, camPitch));
+  buildArmParts360(sk.p.armL, pose.palmMode, leftNear).forEach((x) => drawQueue.push(x));
+  buildArmParts360(sk.p.armR, pose.palmMode, rightNear).forEach((x) => drawQueue.push(x));
+
+  // Painter's Z-Sort: xa camera vẽ trước, gần camera vẽ sau
+  drawQueue.sort((a, b) => a.z - b.z);
+
+  const defs = `
+    <defs>
+      <marker id="${pfx}arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+        <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="${COLORS.arrowRed}" />
+      </marker>
+      <marker id="${pfx}arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+        <path d="M 0 1.4 L 9 5 L 0 8.6 z" fill="${COLORS.arrowBlue}" />
+      </marker>
+    </defs>
+  `;
+
+  const floorSvg = renderFloorCompass3D(sk, pose, camYaw, camPitch);
+  const xraySvg = showXray ? renderXrayOverlay360(sk) : '';
+  const arrowSvg = showArrows ? renderArrows360(sk, pose, camYaw, camPitch, pfx) : '';
+  const aiSvg = showAI ? renderAIOverlay360(sk) : '';
+  const lrSvg = showLabels ? renderLRMarkers360(sk) : '';
+
+  return `${defs}${floorSvg}${drawQueue.map((d) => d.html).join('')}${xraySvg}${arrowSvg}${aiSvg}${lrSvg}`;
+}
+// @@ENGINE-END
+
+/* =========================================================================
+   GIAO DIỆN TƯƠNG TÁC, XOAY 360°, VÒNG LẶP 60FPS & XUẤT FILE SVG
+   ========================================================================= */
+const appState = {
+  activeTab: 'stage',
+  t: 1,             // Mở ngay tại Nhịp 24 (Bật chân ra sau chống sấp)
+  playing: true,
+  speed: 1,
+  camYaw: 90,       // Mặc định: Ngang 90° hướng mặt phải — tối ưu nhất cho Bài 3!
+  camPitch: 7,
+  turntable: false,
+  showArrows: true,
+  showXray: true,
+  showAI: false,
+  showLabels: false,
+  camTween: null,
+  poseTween: null,
+  lastTs: 0,
+  lastBeatIdx: -1,
+};
+
+const stageSvg = document.getElementById('stageSvg');
+const scrubber = document.getElementById('scrubber');
+const timeReadout = document.getElementById('timeReadout');
+const beatsGrid = document.getElementById('beatsGrid');
+const btnPlay = document.getElementById('btnPlay');
+const btnSpeed = document.getElementById('btnSpeed');
+const btnTurntable = document.getElementById('btnTurntable');
+const hudAngle = document.getElementById('hudAngle');
+const lrLeft = document.getElementById('lrLeft');
+const lrRight = document.getElementById('lrRight');
+
+function getRenderOpts() {
+  return {
+    camYaw: appState.camYaw,
+    camPitch: appState.camPitch,
+    showArrows: appState.showArrows,
+    showXray: appState.showXray,
+    showAI: appState.showAI,
+    showLabels: appState.showLabels,
+  };
+}
+
+function getCameraLabel(yawDeg) {
+  const y = Math.round(normDeg360(yawDeg));
+  const near = (target, tol) => Math.min(Math.abs(y - target), 360 - Math.abs(y - target)) <= tol;
+  if (near(90, 14)) return { text: `GÓC NHÌN: NGANG PHẢI ${y}°`, cls: 'side', mode: 'sideR' };
+  if (near(270, 14)) return { text: `GÓC NHÌN: NGANG TRÁI (-90°)`, cls: 'side', mode: 'sideL' };
+  if (near(180, 14)) return { text: `GÓC NHÌN: PHÍA SAU ${y}°`, cls: 'rear', mode: 'rear' };
+  if (near(0, 14)) return { text: `GÓC NHÌN: CHÍNH DIỆN ${y}°`, cls: 'front', mode: 'front' };
+  if (y > 25 && y < 155) return { text: `GÓC NHÌN: CHÉO NGANG ${y}°`, cls: 'side', mode: 'free' };
+  return { text: `GÓC QUAY TỰ DO: ${y}°`, cls: '', mode: 'free' };
+}
+
+function buildBeatButtons() {
+  beatsGrid.innerHTML = POSES.map((p, i) => `
+    <button type="button" class="beat-btn" data-beat="${i}" title="${p.code} — ${p.shortTitle}">
+      <span>${p.btnLabel}</span>
+      <small>${p.btnSub}</small>
+    </button>
+  `).join('');
+
+  beatsGrid.querySelectorAll('.beat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => jumpToBeat(Number(btn.dataset.beat)));
   });
-  canvas.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX, dy = e.clientY - lastY;
-    lastX = e.clientX; lastY = e.clientY;
-    state.orbit.theta -= dx * 0.008;
-    state.orbit.phi = clamp(state.orbit.phi + dy * 0.006, -0.15, 1.15);
-    document.getElementById('hudLeft').textContent = 'GÓC QUAY TỰ DO 360°';
-    renderScene();
+}
+
+function updateCamPresetUI() {
+  const y = Math.round(normDeg360(appState.camYaw));
+  document.querySelectorAll('.cam-toolbar [data-yaw]').forEach((btn) => {
+    const tgt = normDeg360(Number(btn.dataset.yaw));
+    const diff = Math.min(Math.abs(y - tgt), 360 - Math.abs(y - tgt));
+    btn.classList.toggle('active', !appState.turntable && diff <= 3);
   });
-  canvas.addEventListener('pointerup', () => { dragging = false; });
-  canvas.addEventListener('wheel', e => {
-    e.preventDefault();
-    state.orbit.radius = clamp(state.orbit.radius + e.deltaY * 0.0022, 2.0, 6.2);
-    renderScene();
-  }, { passive: false });
+  btnTurntable.classList.toggle('turntable-on', appState.turntable);
+  btnTurntable.textContent = appState.turntable ? '⏸ Dừng xoay 360°' : '⟳ Tự xoay 360°';
+}
 
-  // Build Beat Buttons
-  const beatsGrid = document.getElementById('beatsGrid');
-  POSES.forEach((p, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'beat-btn';
-    const tag = p.viewRec === 'rear' ? 'Ngang / Sau' : 'Ngang 90°';
-    btn.innerHTML = `<span>${p.code.replace('Nhịp ', 'Nhịp ')}</span><small>${tag}</small>`;
-    btn.addEventListener('click', () => {
-      state.playing = false;
-      state.t = idx;
-      syncPlayBtn();
-      if (state.autoOptimalCam) applyCamPreset(p.viewRec === 'rear' ? 'rear' : 'right');
-      refreshAll();
-    });
-    beatsGrid.appendChild(btn);
-  });
+function renderStage() {
+  const pose = samplePoseAtTime(appState.t);
+  const opts = getRenderOpts();
+  const sk = computeSkeleton(pose, opts.camYaw, opts.camPitch);
 
-  const scrubber = document.getElementById('scrubber');
-  scrubber.max = String(POSES.length);
+  stageSvg.innerHTML = buildSvgInner(pose, opts, 'st_');
 
-  function syncPlayBtn() {
-    document.getElementById('btnPlay').textContent = state.playing ? '⏸ Tạm dừng' : '▶ Chạy liền mạch';
+  document.getElementById('beatBadge').textContent = pose.code;
+  document.getElementById('beatTitle').textContent = pose.shortTitle;
+  document.getElementById('beatCaption').textContent = pose.caption;
+  document.getElementById('viewRecPill').textContent = pose.viewRecLabel;
+  document.getElementById('angleRefPill').textContent = pose.angleRef;
+  document.getElementById('rearTipText').textContent = pose.rearTip;
+  document.getElementById('guideBox').classList.toggle('rear-theme', pose.viewRec === 'rear');
+
+  // Live 3D Telemetry
+  const tel = sk.telemetry;
+  document.getElementById('telTorso').textContent = `${tel.torsoBend}°`;
+  document.getElementById('telElbow').textContent = `${tel.elbow}°`;
+  document.getElementById('telKnee').textContent = `${tel.knee}°`;
+  document.getElementById('telAir').textContent = `${tel.airCm} cm`;
+
+  // Scrubber & HUD
+  scrubber.value = appState.t.toFixed(2);
+  timeReadout.textContent = `${appState.t.toFixed(1)} / ${POSES.length}.0`;
+
+  const camInfo = getCameraLabel(appState.camYaw);
+  hudAngle.textContent = camInfo.text;
+  hudAngle.className = 'hud-angle' + (camInfo.cls ? ' ' + camInfo.cls : '');
+
+  // Cập nhật nhãn định hướng trái/phải tự động theo góc nhìn đang xem
+  const yNorm = normDeg360(appState.camYaw);
+  if (yNorm >= 55 && yNorm <= 125) {
+    lrLeft.textContent = '◀ PHÍA SAU LƯNG';
+    lrRight.textContent = 'PHÍA TRƯỚC MẶT ▶';
+    lrLeft.style.opacity = '1';
+    lrRight.style.opacity = '1';
+  } else if (yNorm >= 235 && yNorm <= 305) {
+    lrLeft.textContent = '◀ PHÍA TRƯỚC MẶT';
+    lrRight.textContent = 'PHÍA SAU LƯNG ▶';
+    lrLeft.style.opacity = '1';
+    lrRight.style.opacity = '1';
+  } else if (yNorm >= 140 && yNorm <= 220) {
+    lrLeft.textContent = '◀ BÊN TRÁI';
+    lrRight.textContent = 'BÊN PHẢI ▶';
+    lrLeft.style.opacity = '1';
+    lrRight.style.opacity = '1';
+  } else {
+    lrLeft.style.opacity = '0';
+    lrRight.style.opacity = '0';
   }
 
-  function syncTunerSliders(idx) {
-    const p = getPoseBase(idx);
-    document.getElementById('slBend').value = p.torsoBend;
-    document.getElementById('vBend').textContent = p.torsoBend + '°';
-    document.getElementById('slPelvisY').value = p.pelvisY;
-    document.getElementById('vPelvisY').textContent = p.pelvisY.toFixed(2) + 'm';
-    document.getElementById('slArmPitch').value = p.armPitch;
-    document.getElementById('vArmPitch').textContent = p.armPitch + '°';
-    document.getElementById('slHeadPitch').value = p.headPitch;
-    document.getElementById('vHeadPitch').textContent = p.headPitch + '°';
-  }
-
-  let lastAutoIdx = -1;
-  function refreshAll() {
-    const pose = samplePose(state.t);
-    if (state.autoOptimalCam && !state.splitMode && pose.nearestIdx !== lastAutoIdx) {
-      lastAutoIdx = pose.nearestIdx;
-      const targetPreset = pose.viewRec === 'rear' ? 'rear' : 'right';
-      if (state.camPreset !== targetPreset) applyCamPreset(targetPreset);
-    }
-    const tel = applyPose3D(pose);
-    renderScene();
-
-    document.getElementById('poseCode').textContent = pose.code;
-    document.getElementById('poseTitle').textContent = pose.shortTitle;
-    document.getElementById('poseCaption').textContent = pose.caption;
-    document.getElementById('recPill').textContent = pose.viewRecLabel;
-    document.getElementById('angleRef').textContent = pose.angleRef;
-    document.getElementById('viewNote').textContent = pose.viewNote;
-    document.getElementById('viewBox').classList.toggle('rear-theme', pose.viewRec === 'rear');
-
-    document.getElementById('telTorso').textContent = `${tel.torsoBend}°`;
-    document.getElementById('telElbow').textContent = `${tel.elbow}°`;
-    document.getElementById('telKnee').textContent = `${tel.knee}°`;
-    document.getElementById('telAir').textContent = `${tel.airCm} cm`;
-
-    scrubber.value = state.t.toFixed(2);
-    document.getElementById('timeLabel').textContent = `${state.t.toFixed(1)} / ${POSES.length}.0`;
+  if (appState.lastBeatIdx !== pose.nearestIdx) {
+    appState.lastBeatIdx = pose.nearestIdx;
     beatsGrid.querySelectorAll('.beat-btn').forEach((b, i) => b.classList.toggle('active', i === pose.nearestIdx));
-    syncTunerSliders(pose.nearestIdx);
   }
+}
 
-  document.querySelectorAll('#camBtns .cam-btn').forEach(btn => {
-    btn.addEventListener('click', () => applyCamPreset(btn.dataset.cam));
-  });
+function renderGallery() {
+  const opts = getRenderOpts();
+  const camInfo = getCameraLabel(appState.camYaw);
+  document.getElementById('galleryTitle').textContent = `Bảng 8 tư thế Vector — ${camInfo.text.replace('GÓC NHÌN: ', '')}`;
 
-  document.getElementById('btnSplit').addEventListener('click', () => {
-    state.splitMode = !state.splitMode;
-    document.getElementById('btnSplit').classList.toggle('active', state.splitMode);
-    document.getElementById('splitDivider').classList.toggle('show', state.splitMode);
-    const hr = document.getElementById('hudRight');
-    hr.style.display = state.splitMode ? 'inline-block' : 'none';
-    if (state.splitMode) {
-      document.querySelectorAll('#camBtns .cam-btn').forEach(b => b.classList.remove('active'));
-      const hl = document.getElementById('hudLeft');
-      hl.textContent = 'CHÍNH DIỆN (SO ẢNH SGK)';
-      hl.className = 'hud-pill front';
-      const isRear = state.camPreset === 'rear';
-      hr.textContent = isRear ? 'PHÍA SAU 180° (XUẤT ẢNH)' : 'GÓC NGANG 90° (XUẤT ẢNH)';
-      hr.className = 'hud-pill ' + (isRear ? 'rear' : 'side');
-      document.getElementById('tagLeft').style.visibility = 'hidden';
-      document.getElementById('tagRight').style.visibility = 'hidden';
-    } else {
-      applyCamPreset('right');
-    }
-    renderScene();
-  });
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = POSES.map((p, idx) => {
+    const pose = samplePoseAtTime(idx);
+    const inner = buildSvgInner(pose, opts, `gal_${idx}_`);
+    return `
+      <article class="gal-card">
+        <div>
+          <div class="gal-top">
+            <span class="gal-code">${p.code}</span>
+            <span class="gal-short">${p.shortTitle}</span>
+          </div>
+          <button type="button" class="gal-svg-wrap" data-open="${idx}" aria-label="Xem động ${p.code}" style="margin-top:8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390">${inner}</svg>
+          </button>
+          <p class="gal-caption" style="margin-top:8px;">${p.caption}</p>
+        </div>
+        <div class="gal-actions">
+          <button type="button" class="btn" data-open="${idx}">▶ Xem 360°</button>
+          <button type="button" class="btn btn-blue" data-dl="${idx}">⬇ Tải .SVG</button>
+        </div>
+      </article>
+    `;
+  }).join('');
 
-  document.getElementById('btnPlay').addEventListener('click', () => {
-    state.playing = !state.playing; state.lastTs = null; syncPlayBtn();
-  });
-  document.getElementById('btnPrev').addEventListener('click', () => {
-    state.playing = false; syncPlayBtn();
-    const cur = samplePose(state.t).nearestIdx;
-    state.t = (cur - 1 + POSES.length) % POSES.length;
-    refreshAll();
-  });
-  document.getElementById('btnNext').addEventListener('click', () => {
-    state.playing = false; syncPlayBtn();
-    const cur = samplePose(state.t).nearestIdx;
-    state.t = (cur + 1) % POSES.length;
-    refreshAll();
-  });
-  const speeds = [0.5, 1, 1.5];
-  document.getElementById('btnSpeed').addEventListener('click', () => {
-    state.speed = speeds[(speeds.indexOf(state.speed) + 1) % speeds.length];
-    document.getElementById('btnSpeed').textContent = state.speed + 'x';
-  });
-  scrubber.addEventListener('input', () => {
-    state.playing = false; syncPlayBtn();
-    state.t = parseFloat(scrubber.value) % POSES.length;
-    refreshAll();
-  });
-
-  document.getElementById('chkAutoCam').addEventListener('change', e => {
-    state.autoOptimalCam = e.target.checked;
-    lastAutoIdx = -1;
-    refreshAll();
-  });
-  document.getElementById('chkSkeleton').addEventListener('change', e => {
-    state.showSkeleton = e.target.checked; refreshAll();
-  });
-  document.getElementById('chkXray').addEventListener('change', e => {
-    state.xray = e.target.checked; setXray(state.xray); renderScene();
-  });
-  document.getElementById('chkGrid').addEventListener('change', e => {
-    state.showGrid = e.target.checked; gridHelper.visible = state.showGrid; renderScene();
-  });
-  document.getElementById('chkPonytail').addEventListener('change', e => {
-    state.ponytail = e.target.checked; ponyGroup.visible = state.ponytail; renderScene();
-  });
-  document.getElementById('chkTransparent').addEventListener('change', e => {
-    state.transparentExport = e.target.checked;
-  });
-
-  function bindTuner(id, key) {
-    document.getElementById(id).addEventListener('input', e => {
-      state.playing = false; syncPlayBtn();
-      const idx = samplePose(state.t).nearestIdx;
-      state.t = idx;
-      if (!state.overrides[idx]) state.overrides[idx] = {};
-      state.overrides[idx][key] = parseFloat(e.target.value);
-      refreshAll();
+  grid.querySelectorAll('[data-open]').forEach((el) => {
+    el.addEventListener('click', () => {
+      appState.playing = false;
+      appState.poseTween = null;
+      appState.t = Number(el.dataset.open);
+      syncPlayBtn();
+      switchTab('stage');
+      renderStage();
     });
-  }
-  bindTuner('slBend', 'torsoBend');
-  bindTuner('slPelvisY', 'pelvisY');
-  bindTuner('slArmPitch', 'armPitch');
-  bindTuner('slHeadPitch', 'headPitch');
-  document.getElementById('btnResetTune').addEventListener('click', () => {
-    const idx = samplePose(state.t).nearestIdx;
-    delete state.overrides[idx];
-    refreshAll();
   });
 
-  // Offscreen High-Res Export Renderer (supports exact Side 90° OR Rear 180°)
-  function renderLockedViewDataURL(poseIdx, mode, width, height, transparentBg) {
-    const offRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-    offRenderer.setSize(width, height, false);
-    offRenderer.shadowMap.enabled = true;
-    offRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    offRenderer.outputEncoding = THREE.sRGBEncoding;
+  grid.querySelectorAll('[data-dl]').forEach((el) => {
+    el.addEventListener('click', () => downloadBeatByIndex(Number(el.dataset.dl)));
+  });
+}
 
-    const prevGrid = gridHelper.visible;
-    const prevBg = scene.background;
-    gridHelper.visible = !transparentBg && state.showGrid;
-    scene.background = transparentBg ? null : new THREE.Color(0xF8FAFC);
+function switchTab(tab) {
+  appState.activeTab = tab;
+  const isStage = tab === 'stage';
+  document.getElementById('viewStage').classList.toggle('hidden', !isStage);
+  document.getElementById('viewGallery').classList.toggle('hidden', isStage);
+  document.getElementById('tabStage').classList.toggle('active', isStage);
+  document.getElementById('tabGallery').classList.toggle('active', !isStage);
+  document.getElementById('tabStage').setAttribute('aria-selected', String(isStage));
+  document.getElementById('tabGallery').setAttribute('aria-selected', String(!isStage));
+  if (isStage) renderStage();
+  else renderGallery();
+}
 
-    const theta = mode === 'rear' ? Math.PI : -Math.PI * 0.5;
-    const camExp = new THREE.PerspectiveCamera(31, width / height, 0.1, 30);
-    camExp.position.set(
-      4.15 * Math.sin(theta) * Math.cos(0.05),
-      0.96 + 4.15 * Math.sin(0.05),
-      4.15 * Math.cos(theta) * Math.cos(0.05)
-    );
-    camExp.lookAt(0, 0.95, 0);
+function animateCameraTo(targetYaw, targetPitch) {
+  appState.turntable = false;
+  const cur = normDeg360(appState.camYaw);
+  const tgt = normDeg360(targetYaw);
+  let delta = tgt - cur;
+  if (delta > 180) delta -= 360;
+  if (delta < -180) delta += 360;
 
-    applyPose3D(samplePose(poseIdx));
-    offRenderer.render(scene, camExp);
-    const dataUrl = offRenderer.domElement.toDataURL('image/png');
+  appState.camTween = {
+    startYaw: cur,
+    endYaw: cur + delta,
+    startPitch: appState.camPitch,
+    endPitch: clamp(targetPitch, -12, 38),
+    t: 0,
+    dur: 0.36,
+  };
+  updateCamPresetUI();
+}
 
-    gridHelper.visible = prevGrid;
-    scene.background = prevBg;
-    offRenderer.dispose();
-    applyPose3D(samplePose(state.t));
-    renderScene();
-    return dataUrl;
+function jumpToBeat(idx) {
+  appState.playing = false;
+  syncPlayBtn();
+  const dist = Math.abs(idx - appState.t);
+  appState.poseTween = {
+    start: appState.t,
+    end: idx,
+    t: 0,
+    dur: clamp(dist * 0.16, 0.22, 0.55),
+  };
+}
+
+function stepRelative(delta) {
+  const n = POSES.length;
+  const cur = samplePoseAtTime(appState.t).nearestIdx;
+  jumpToBeat((cur + delta + n) % n);
+}
+
+function syncPlayBtn() {
+  btnPlay.classList.toggle('playing', appState.playing);
+  btnPlay.textContent = appState.playing ? '⏸ Tạm dừng' : '▶ Tự động chạy';
+}
+
+/* ===== KÉO CHUỘT / VUỐT CẢM ỨNG XOAY 360° TRỰC TIẾP TRÊN SVG ===== */
+let isDragging = false;
+let lastPtrX = 0;
+let lastPtrY = 0;
+
+stageSvg.addEventListener('pointerdown', (e) => {
+  isDragging = true;
+  lastPtrX = e.clientX;
+  lastPtrY = e.clientY;
+  appState.camTween = null;
+  if (appState.turntable) {
+    appState.turntable = false;
+    updateCamPresetUI();
   }
+  try { stageSvg.setPointerCapture(e.pointerId); } catch (_) {}
+});
 
-  function triggerDownload(filename, dataUrl) {
+stageSvg.addEventListener('pointermove', (e) => {
+  if (!isDragging) return;
+  const dx = e.clientX - lastPtrX;
+  const dy = e.clientY - lastPtrY;
+  lastPtrX = e.clientX;
+  lastPtrY = e.clientY;
+
+  appState.camYaw = normDeg360(appState.camYaw + dx * 0.72);
+  appState.camPitch = clamp(appState.camPitch + dy * 0.26, -12, 38);
+  updateCamPresetUI();
+  renderStage();
+});
+
+function stopDragging(e) {
+  if (!isDragging) return;
+  isDragging = false;
+  try { stageSvg.releasePointerCapture(e.pointerId); } catch (_) {}
+}
+stageSvg.addEventListener('pointerup', stopDragging);
+stageSvg.addEventListener('pointercancel', stopDragging);
+
+/* ===== GẮN SỰ KIỆN ĐIỀU KHIỂN ===== */
+document.getElementById('tabStage').addEventListener('click', () => switchTab('stage'));
+document.getElementById('tabGallery').addEventListener('click', () => switchTab('gallery'));
+
+document.querySelectorAll('.cam-toolbar [data-yaw]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    animateCameraTo(Number(btn.dataset.yaw), Number(btn.dataset.pitch));
+  });
+});
+
+btnTurntable.addEventListener('click', () => {
+  appState.camTween = null;
+  appState.turntable = !appState.turntable;
+  updateCamPresetUI();
+});
+
+document.getElementById('btnResetSide').addEventListener('click', () => animateCameraTo(90, 7));
+
+btnPlay.addEventListener('click', () => {
+  appState.poseTween = null;
+  appState.playing = !appState.playing;
+  syncPlayBtn();
+});
+document.getElementById('btnPrev').addEventListener('click', () => stepRelative(-1));
+document.getElementById('btnNext').addEventListener('click', () => stepRelative(1));
+
+const speedList = [0.5, 1, 1.5];
+btnSpeed.addEventListener('click', () => {
+  appState.speed = speedList[(speedList.indexOf(appState.speed) + 1) % speedList.length];
+  btnSpeed.textContent = `Tốc độ: ${appState.speed}x`;
+});
+
+scrubber.addEventListener('input', () => {
+  appState.playing = false;
+  appState.poseTween = null;
+  syncPlayBtn();
+  appState.t = parseFloat(scrubber.value) % POSES.length;
+  renderStage();
+});
+
+function bindCheck(id, prop) {
+  document.getElementById(id).addEventListener('change', (e) => {
+    appState[prop] = e.target.checked;
+    renderStage();
+    if (appState.activeTab === 'gallery') renderGallery();
+  });
+}
+bindCheck('chkArrows', 'showArrows');
+bindCheck('chkXray', 'showXray');
+bindCheck('chkAI', 'showAI');
+bindCheck('chkLabels', 'showLabels');
+
+document.querySelectorAll('[data-gal-yaw]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    appState.turntable = false;
+    appState.camYaw = normDeg360(Number(btn.dataset.galYaw));
+    appState.camPitch = Number(btn.dataset.galPitch);
+    updateCamPresetUI();
+    renderGallery();
+  });
+});
+
+/* ===== XUẤT FILE SVG SẠCH (KHÔNG DÙNG alert/confirm) ===== */
+function escapeXml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function buildStandaloneSvg(pose, prefix) {
+  const opts = getRenderOpts();
+  const yawDisp = Math.round(normDeg360(opts.camYaw));
+  const inner = buildSvgInner(pose, opts, prefix || 'exp_');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 390" width="360" height="390" role="img" aria-label="${escapeXml(pose.code + ' - ' + pose.shortTitle + ' (Góc ' + yawDisp + '°)')}">
+  <style>text { font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; }</style>
+  <rect width="360" height="390" rx="20" fill="#FFFFFF" />
+  ${inner}
+</svg>`;
+}
+
+function buildSheet8Svg() {
+  const opts = getRenderOpts();
+  const yawDisp = Math.round(normDeg360(opts.camYaw));
+  const cols = 4, rows = 2;
+  const cardW = 360, cardH = 435, padX = 32, padTop = 104, gap = 20;
+  const w = padX * 2 + cols * cardW + (cols - 1) * gap;
+  const h = padTop + rows * cardH + (rows - 1) * gap + 40;
+
+  const cards = POSES.map((p, i) => {
+    const c = i % cols, r = Math.floor(i / cols);
+    const x = padX + c * (cardW + gap), y = padTop + r * (cardH + gap);
+    const pose = samplePoseAtTime(i);
+    const inner = buildSvgInner(pose, opts, `sh_${i}_`);
+    return `
+      <g transform="translate(${x}, ${y})">
+        <rect width="${cardW}" height="${cardH}" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" />
+        <rect x="14" y="14" width="76" height="26" rx="8" fill="#FFEDD5" />
+        <text x="52" y="31.5" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">${escapeXml(p.code)}</text>
+        <g transform="translate(24, 14) scale(0.86)">${inner}</g>
+        <text x="180" y="388" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">${escapeXml(p.shortTitle)}</text>
+      </g>
+    `;
+  }).join('');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Bài thể dục liên hoàn (Nhịp 24 – Nhịp 30) — 8 tư thế">
+  <style>text { font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; }</style>
+  <rect width="${w}" height="${h}" fill="#F8FAFC" />
+  <text x="${padX}" y="46" font-size="26" font-weight="800" fill="#0F172A">Bài thể dục liên hoàn (TTCB &amp; Nhịp 24 – Nhịp 30)</text>
+  <text x="${padX}" y="76" font-size="15" font-weight="600" fill="#475569">GDTC Lớp 6 • Bài 3 (Kết nối tri thức) • Góc nhìn ${yawDisp}° • Vector SVG 2.5D</text>
+  ${cards}
+</svg>`;
+}
+
+function triggerDownload(svgStr, filename) {
+  try {
+    const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
-    a.href = dataUrl;
+    a.href = url;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast(`Đã tải xuống ${filename}`);
+  } catch (err) {
+    showToast('Không thể tải file trực tiếp, vui lòng dùng nút Sao chép mã SVG.');
   }
-
-  const statusMsg = document.getElementById('statusMsg');
-
-  document.getElementById('btnExportOneSide').addEventListener('click', () => {
-    const idx = samplePose(state.t).nearestIdx;
-    const p = POSES[idx];
-    const slug = p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const url = renderLockedViewDataURL(idx, 'side', 900, 1040, state.transparentExport);
-    triggerDownload(`g6-td-24-30-ngang-${slug}.png`, url);
-    statusMsg.textContent = `✓ Đã tải ảnh Góc NGANG 90° cho ${p.code} (900×1040 PNG).`;
-  });
-
-  document.getElementById('btnExportOneRear').addEventListener('click', () => {
-    const idx = samplePose(state.t).nearestIdx;
-    const p = POSES[idx];
-    const slug = p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const url = renderLockedViewDataURL(idx, 'rear', 900, 1040, state.transparentExport);
-    triggerDownload(`g6-td-24-30-sau-${slug}.png`, url);
-    statusMsg.textContent = `✓ Đã tải ảnh Góc PHÍA SAU 180° cho ${p.code} (900×1040 PNG).`;
-  });
-
-  async function exportSheet(mode) {
-    const label = mode === 'rear' ? 'Góc PHÍA SAU 180°' : 'Góc NGANG 90°';
-    statusMsg.textContent = `Đang kết xuất bảng 8 tư thế (${label})...`;
-    const cols = 4, rows = 2;
-    const cellW = 480, cellH = 580;
-    const out = document.createElement('canvas');
-    out.width = cols * cellW;
-    out.height = rows * cellH;
-    const ctx = out.getContext('2d');
-    ctx.fillStyle = '#F8FAFC';
-    ctx.fillRect(0, 0, out.width, out.height);
-
-    for (let i = 0; i < POSES.length; i++) {
-      const c = i % cols, r = Math.floor(i / cols);
-      const x0 = c * cellW, y0 = r * cellH;
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = '#CBD5E1';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(x0 + 12, y0 + 12, cellW - 24, cellH - 24, 18);
-      ctx.fill();
-      ctx.stroke();
-
-      const dataUrl = renderLockedViewDataURL(i, mode, 440, 480, true);
-      await new Promise(resolve => {
-        const img = new Image();
-        img.onload = () => { ctx.drawImage(img, x0 + 20, y0 + 20, 440, 480); resolve(); };
-        img.src = dataUrl;
-      });
-
-      ctx.fillStyle = mode === 'rear' ? '#0284C7' : '#EA580C';
-      ctx.font = 'bold 19px system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${POSES[i].code} — ${POSES[i].shortTitle}`, x0 + cellW / 2, y0 + 526);
-
-      ctx.fillStyle = '#64748B';
-      ctx.font = '600 13.5px system-ui, sans-serif';
-      const footTxt = mode === 'rear'
-        ? '◀ TRÁI   •   Góc nhìn phía sau 180°   •   PHẢI ▶'
-        : '◀ PHÍA SAU LƯNG   •   Góc nhìn ngang 90°   •   PHÍA TRƯỚC ▶';
-      ctx.fillText(footTxt, x0 + cellW / 2, y0 + 550);
-    }
-
-    const fname = mode === 'rear'
-      ? 'g6-td-24-30-bang-8-tu-the-phia-sau-3d.png'
-      : 'g6-td-24-30-bang-8-tu-the-goc-ngang-3d.png';
-    triggerDownload(fname, out.toDataURL('image/png'));
-    statusMsg.textContent = `✓ Đã tải xong bảng 8 tư thế ${label} (PNG siêu nét).`;
-  }
-
-  document.getElementById('btnExportSheetSide').addEventListener('click', () => exportSheet('side'));
-  document.getElementById('btnExportSheetRear').addEventListener('click', () => exportSheet('rear'));
-
-  document.getElementById('btnExportAllOptimal').addEventListener('click', async () => {
-    statusMsg.textContent = 'Đang xuất lần lượt 8 PNG theo góc tối ưu của từng nhịp...';
-    for (let i = 0; i < POSES.length; i++) {
-      const p = POSES[i];
-      const mode = p.viewRec === 'rear' ? 'rear' : 'side';
-      const slug = p.code.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const num = String(i).padStart(2, '0');
-      const url = renderLockedViewDataURL(i, mode, 900, 1040, state.transparentExport);
-      triggerDownload(`g6-td-24-30-${num}-${slug}-${mode}.png`, url);
-      await new Promise(r => setTimeout(r, 260));
-    }
-    statusMsg.textContent = '✓ Hoàn tất tải 8 ảnh PNG lẻ theo góc nhìn tối ưu từng nhịp.';
-  });
-
-  function tick(ts) {
-    if (state.playing) {
-      if (state.lastTs !== null) {
-        const dt = (ts - state.lastTs) / 1000;
-        state.t = (state.t + dt * 0.62 * state.speed) % POSES.length;
-        refreshAll();
-      }
-      state.lastTs = ts;
-    }
-    requestAnimationFrame(tick);
-  }
-
-  window.addEventListener('resize', renderScene);
-  applyCamPreset('right');
-  refreshAll();
-  requestAnimationFrame(tick);
 }
+
+function copyTextSafe(text, okMsg) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(ok ? okMsg : 'Trình duyệt không cho phép sao chép tự động.');
+  } catch (err) {
+    showToast('Đã xảy ra lỗi khi sao chép mã SVG.');
+  }
+}
+
+function downloadBeatByIndex(idx) {
+  const pose = samplePoseAtTime(idx);
+  const yawDisp = Math.round(normDeg360(appState.camYaw));
+  const slug = pose.code.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  triggerDownload(buildStandaloneSvg(pose, `ex_${idx}_`), `g6-td-24-30-${slug}-goc${yawDisp}.svg`);
+}
+
+document.getElementById('btnDownloadOne').addEventListener('click', () => {
+  const pose = samplePoseAtTime(appState.t);
+  const yawDisp = Math.round(normDeg360(appState.camYaw));
+  const slug = pose.code.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  triggerDownload(buildStandaloneSvg(pose, 'exp_'), `g6-td-24-30-${slug}-goc${yawDisp}.svg`);
+});
+
+document.getElementById('btnCopySvg').addEventListener('click', () => {
+  const pose = samplePoseAtTime(appState.t);
+  const yawDisp = Math.round(normDeg360(appState.camYaw));
+  copyTextSafe(buildStandaloneSvg(pose, 'exp_'), `Đã sao chép mã SVG ${pose.code} (góc ${yawDisp}°)!`);
+});
+
+function downloadSheet8() {
+  const yawDisp = Math.round(normDeg360(appState.camYaw));
+  triggerDownload(buildSheet8Svg(), `g6-td-24-30-bang-8-tu-the-goc${yawDisp}.svg`);
+}
+document.getElementById('btnDownloadSheet').addEventListener('click', downloadSheet8);
+document.getElementById('btnGalDownload').addEventListener('click', downloadSheet8);
+
+let toastTimer = null;
+function showToast(msg) {
+  const box = document.getElementById('toastBox');
+  document.getElementById('toastMsg').textContent = msg;
+  box.classList.remove('toast-hide');
+  box.classList.add('toast-show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    box.classList.remove('toast-show');
+    box.classList.add('toast-hide');
+  }, 2600);
+}
+
+/* ===== PHÍM TẮT & VÒNG LẶP 60FPS ===== */
+document.addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+    if (e.code === 'Space' && e.target.type !== 'range') return;
+  }
+  if (appState.activeTab !== 'stage') return;
+  if (e.code === 'Space') { e.preventDefault(); btnPlay.click(); }
+  else if (e.code === 'ArrowRight') { e.preventDefault(); stepRelative(1); }
+  else if (e.code === 'ArrowLeft') { e.preventDefault(); stepRelative(-1); }
+});
+
+function animationLoop(ts) {
+  if (!appState.lastTs) appState.lastTs = ts;
+  const dt = Math.min(0.05, (ts - appState.lastTs) / 1000);
+  appState.lastTs = ts;
+
+  let dirty = false;
+
+  if (appState.camTween) {
+    appState.camTween.t += dt / appState.camTween.dur;
+    if (appState.camTween.t >= 1) {
+      appState.camYaw = normDeg360(appState.camTween.endYaw);
+      appState.camPitch = appState.camTween.endPitch;
+      appState.camTween = null;
+    } else {
+      const k = smoothstep(appState.camTween.t);
+      appState.camYaw = normDeg360(lerp(appState.camTween.startYaw, appState.camTween.endYaw, k));
+      appState.camPitch = lerp(appState.camTween.startPitch, appState.camTween.endPitch, k);
+    }
+    updateCamPresetUI();
+    dirty = true;
+  } else if (appState.turntable && appState.activeTab === 'stage') {
+    appState.camYaw = normDeg360(appState.camYaw + dt * 46);
+    dirty = true;
+  }
+
+  if (appState.poseTween) {
+    appState.poseTween.t += dt / appState.poseTween.dur;
+    if (appState.poseTween.t >= 1) {
+      appState.t = appState.poseTween.end;
+      appState.poseTween = null;
+    } else {
+      appState.t = lerp(appState.poseTween.start, appState.poseTween.end, smoothstep(appState.poseTween.t));
+    }
+    dirty = true;
+  } else if (appState.playing && appState.activeTab === 'stage') {
+    appState.t = (appState.t + dt * 0.62 * appState.speed) % POSES.length;
+    dirty = true;
+  }
+
+  if (dirty && appState.activeTab === 'stage') {
+    renderStage();
+  }
+
+  requestAnimationFrame(animationLoop);
+}
+
+// Khởi tạo ứng dụng
+buildBeatButtons();
+updateCamPresetUI();
+syncPlayBtn();
+renderStage();
+requestAnimationFrame(animationLoop);
 </script>
-<script src="../js/fig3d-bridge.js"></script>
+<script src="../js/svg360-bridge.js"></script>
 </body>
 </html>

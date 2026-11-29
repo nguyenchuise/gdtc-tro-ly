@@ -1184,6 +1184,7 @@
     },
     {
       "id": "g6-dang-tay",
+      "figure3d": true,
       "vectorFigure": true,
       "grade": 6,
       "chapter": "g6-c4",

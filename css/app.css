@@ -573,14 +573,14 @@ details { margin: 10px 0; }
   .hero__art { display: block; }
 }
 .phone { width: 260px; padding: 12px; border-radius: 40px; background: linear-gradient(160deg, #1d2b24, #0b1510); box-shadow: 0 30px 60px rgba(0, 0, 0, .35), inset 0 0 0 2px rgba(255, 255, 255, .08); transform: rotate(3deg); }
-.phone__screen { position: relative; aspect-ratio: 9 / 15; border-radius: 30px; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #2f8f67, #0d4a33 70%); }
-.phone__figure { position: absolute; left: 6%; right: 6%; top: 18%; width: 88%; }
+.phone__screen { position: relative; aspect-ratio: 9 / 15; border-radius: 30px; overflow: hidden; background: radial-gradient(120% 85% at 50% 18%, #ffffff, #e6f3ec 62%, #cfe7da 100%); }
+.phone__figure { position: absolute; left: 9%; right: 9%; top: 19%; width: 82%; height: auto; filter: drop-shadow(0 6px 10px rgba(15, 40, 28, .18)); }
 .phone__hud { position: absolute; left: 12px; top: 14px; padding: 4px 12px; border-radius: 999px; background: rgba(0, 0, 0, .45); color: #cfeee0; font-size: .8rem; }
 .phone__hud b { color: #fff; font-size: 1.15rem; }
 .phone__tag { position: absolute; padding: 3px 10px; border-radius: 999px; color: #fff; font-weight: 700; font-size: .78rem; box-shadow: 0 4px 12px rgba(0, 0, 0, .3); white-space: nowrap; }
-.phone__tag--a { left: 4%; top: 44%; background: #15803d; }
-.phone__tag--b { right: 3%; top: 21%; background: #b45309; }
-.phone__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(255, 255, 255, .2); }
+.phone__tag--a { left: 3%; top: 33%; background: #15803d; }
+.phone__tag--b { right: 3%; top: 39%; background: #b45309; }
+.phone__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: rgba(15, 40, 28, .12); }
 .phone__bar span { display: block; width: 72%; height: 100%; background: linear-gradient(90deg, var(--lime), var(--ok)); }
 .hero__badge { position: absolute; left: -36px; bottom: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 18px; background: #fff; color: var(--achieve); font-weight: 700; box-shadow: var(--clay); transform: rotate(-4deg); }
 
@@ -858,7 +858,7 @@ details { margin: 10px 0; }
   .vfig__book .bookanim__groups { justify-content: flex-start; }
 }
 /* Mô hình 3D (iframe Three.js) ở cột ① */
-.vfig__3d { position: relative; width: 100%; aspect-ratio: 360 / 430; max-height: min(54vh, 470px); }
+.vfig__3d { position: relative; width: 100%; aspect-ratio: 360 / 400; max-height: min(56vh, 480px); margin: 0 auto; }
 .vfig__3d iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
 .vfig__pane--book { position: relative; }
 .vfig__nobook { position: absolute; left: 8px; right: 8px; top: 50%; transform: translateY(-50%); margin: 0; text-align: center;
@@ -1130,4 +1130,14 @@ details { margin: 10px 0; }
   .card__go svg { width: 18px; height: 18px; }
 
   .school-card { margin-top: 18px; }
+}
+
+/* ---------- Mục 2. Video, bạn mẫu xoay 360° trên điện thoại: bạn mẫu chiếm trọn bề ngang (to gấp đôi),
+   ảnh SGK cùng nhịp xếp ngay dưới, gọn chiều cao. Máy tính bảng / máy tính giữ hai ô cạnh nhau. ---------- */
+@media (max-width: 559px) {
+  .vfig--3d .vfig__stages { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .vfig--3d .vfig__pane figcaption { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 8px; padding: 6px 8px 0; }
+  .vfig--3d .vfig__3d { aspect-ratio: 360 / 380; max-height: min(52vh, 460px); }
+  .vfig--3d .vfig__book { padding: 2px 6px 6px; }
+  .vfig--3d .vfig__book .bookanim__stage { --h: min(26vh, 210px); }
 }

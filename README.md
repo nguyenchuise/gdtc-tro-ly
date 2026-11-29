@@ -278,17 +278,26 @@ Hình động trong sách (`bookAnim`) có ở **cả 89/89 bài**.
 - Ở mục 4. Tự tập, các khung này cũng là hình mẫu trước khi tập và trong khung camera.
 - Bài trong SGK chỉ có hình trò chơi (luyện tập phối hợp, bổ trợ) dùng chính các hình trò chơi đó. Vẫn bỏ hình trò chơi khởi động đầu bài.
 
-Cột ① của cả 10 bài thể dục dùng hình dựng nhân tạo:
-- Lớp 6 nhịp 1–11: hình vector 2.5D, có trục giữa và dấu chân để thấy rõ bước trái ở nhịp 8.
-- 9 bài còn lại (lớp 6 nhịp 12–23 và 24–30, lớp 7 cả 3 bài, lớp 8 hai bài, lớp 9 hai bài): **mô hình 3D (Three.js)**.
+Cột ① của cả 10 bài thể dục đếm nhịp (lớp 6–9) dùng **bạn mẫu "Vector SVG 2.5D xoay 360°"** (tệp Gemini của thầy cô),
+nhúng từ `figures3d/<mã-bài>.html` và điều khiển qua cầu nối chung **`js/svg360-bridge.js`**:
+- **Camera thông minh thống nhất** cho mọi tệp: đọc gợi ý góc từng nhịp (`optCam` / `optYaw` / `viewRec` / chữ "Tối ưu: …"),
+  gộp nhịp gần góc nhau thành một góc ổn định, chỉ xoay khi động tác thật sự cần góc khác (nhịp "Bắt buộc" được ưu tiên),
+  xoay mượt ~1 giây. Đoạn 1–2 nhịp kẹp giữa hai đoạn cùng góc thì không xoay đi rồi xoay về.
+- **Tự căn khung** theo đoạn camera (vừa khít, căn giữa, phóng tối đa 1,4×), cố định trong cả đoạn.
+- **Kéo ngang để tự xoay 360°** (vuốt dọc vẫn cuộn trang); đã xoay tay thì giữ góc em chọn, nút 🎥 để về góc tự động.
+- Báo nhịp cho trang chính như cầu nối 3D cũ → ảnh SGK cùng nhịp, giọng đọc nhịp, chọn nhịp, tốc độ, điểm khớp AI chạy như cũ.
 
-Mô hình 3D được tô kiểu tranh SGK (màu phẳng, nét viền đậm) bằng `js/fig3d-style.js`.
-
-Mô hình 3D được nhúng từ `figures3d/<mã-bài>.html` và điều khiển qua `js/fig3d-bridge.js`. Nhịp được ghép với ảnh SGK theo tên; nhịp nào SGK không in hình thì ghi rõ. Ghép tệp 3D mới:
-
+**Thêm / thay tệp 360° cho bài mới:** tải tệp lên thư mục `tools/nhip3d-moi/` của repo (link tải lên:
+`https://github.com/nguyenchuise/gdtc-tro-ly/upload/main/tools/nhip3d-moi`), rồi chạy:
 ```bash
-node tools/import-3d-figure.mjs <mã-bài> <tệp-3d.html>
+node tools/import-360-figure.mjs tools/nhip3d-moi/*.html
 ```
+Công cụ tự ghép tên tệp với bài (lớp + "nhịp X_Y", hoặc lớp 8–9 + "bài/phần 1, 2"), lưu bản gốc vào
+`tools/gemini-src/<mã-bài>.360.html`, tạo `figures3d/<mã-bài>.html` (gắn cầu nối) và bật `"figure3d": true`. Không đoán được
+thì ghi mã bài: `node tools/import-360-figure.mjs <tệp.html> <mã-bài>`.
+
+Tệp mô hình 3D Three.js kiểu cũ (nếu có) vẫn dùng được qua `js/fig3d-bridge.js` + `js/fig3d-style.js`
+(`node tools/import-3d-figure.mjs <mã-bài> <tệp-3d.html>`).
 
 Thư viện Three.js 0.147.0 (giấy phép MIT) được lưu sẵn ở `vendor/`, để mạng trường chặn CDN vẫn chạy được.
 
