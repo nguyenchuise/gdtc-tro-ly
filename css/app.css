@@ -1166,3 +1166,13 @@ details { margin: 10px 0; }
 .vfig__fbtn:focus-visible { outline: 3px solid #2563eb; outline-offset: 1px; }
 /* Ô bấm vẫn đủ lớn cho ngón tay (44px) dù nút trông nhỏ */
 @media (pointer: coarse) { .vfig__fbtn { position: relative; } .vfig__fbtn::after { content: ""; position: absolute; inset: -6px; } }
+
+/* v0.37 — Ô chờ ảnh SGK: vòng quay, báo mạng chậm, lỗi kèm nút Thử lại (không còn chờ mãi). */
+.bookwait { display: grid; justify-items: center; gap: 6px; }
+.bookwait p { margin: 0; }
+.bookwait__spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--brand); animation: bookwaitSpin .9s linear infinite; }
+@keyframes bookwaitSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bookwait__spin { animation-duration: 2.4s; } }
+.bookwait--fail .bookwait__act { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center; }
+.bookwait--fail .btn { min-height: 40px; }
+.vfig__book:has(.bookwait) { min-height: 180px; }

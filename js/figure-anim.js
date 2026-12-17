@@ -1,13 +1,13 @@
 // Khung đầu mục 2. Video, hai cột chạy CÙNG NHỊP để đối chiếu ngay:
-//   Trái  ① Bạn mẫu tập cùng em: góc nhìn PHÍA SAU dựng nhân tạo, có điểm khớp AI chấm.
+//   ② Bạn mẫu tập cùng em (phải / dưới): góc nhìn PHÍA SAU dựng nhân tạo, có điểm khớp AI chấm.
 //          - Bài có "vectorFigure": hình người vector js/figures/<mã-bài>.back.js (từ tệp Gemini, ghép bằng
 //            tools/import-gemini-figure.mjs).
 //          - Bài khác có chấm điểm: hình nộm đi lần lượt theo TỪNG HÌNH SGK (data/sgk-poses.json: khớp nhận diện
 //            bằng MediaPipe trên chính các khung ảnh sách), cùng nhịp với ảnh sách bên phải; hình đúng tư thế máy chấm
 //            có dấu ★. Bài chưa có dữ liệu đó: hình nộm vẽ từ góc chấm (js/pose-figure.js).
-//   Phải ② Động tác trong sách: ẢNH GỐC SGK chạy động (js/book-anim.js), giữ nguyên hình trong sách.
+//   ① Động tác trong sách (trái / trên): ẢNH GỐC SGK chạy động (js/book-anim.js), giữ nguyên hình trong sách.
 import { esc } from './util.js';
-import { hasBookAnim, createBookAnim, preloadBookAnim } from './book-anim.js';
+import { hasBookAnim, createBookAnim, mountBookAnim } from './book-anim.js';
 import { voiceButton, voiceNoticeHTML, createBeatVoice } from './video-voice.js';
 
 const SPEEDS = [{ label: 'Chậm', k: 0.6 }, { label: 'Vừa', k: 1 }, { label: 'Nhanh', k: 1.5 }];
@@ -66,7 +66,7 @@ async function vectorSource(ex) {
           return stepFrame(svg, pb.stanceWidth || 0, STEP_SIDE[ex.id]);
         } },
     ],
-    note: 'Bên trái là bạn mẫu dựng nhân tạo nhìn <b>từ phía sau</b> (tay trái ở bên trái màn hình, em làm y hệt). Bên phải là <b>ảnh gốc trong SGK</b>, chạy cùng nhịp để đối chiếu. Chấm cam là <b>điểm khớp máy chấm</b>.',
+    note: 'Khung ① là <b>ảnh gốc trong SGK</b> chạy động. Khung ② là bạn mẫu dựng nhân tạo nhìn <b>từ phía sau</b> (tay trái ở bên trái màn hình, em làm y hệt), chạy cùng nhịp để đối chiếu. Chấm cam là <b>điểm khớp máy chấm</b>.',
   };
 }
 
@@ -183,8 +183,8 @@ async function stickSource(ex) {
     N, poses, beat, holdOf: holds ? (k) => holds[k] : null,
     arrows: false,
     views: [side ? view('side', 'Hình nộm tạm · nhìn nghiêng') : view('back', 'Hình nộm tạm · phía sau')],
-    note: `Bên trái là <b>hình nộm tạm</b> vẽ từ các góc máy chấm${side ? ' (nhìn nghiêng, như máy chấm nhìn)' : ', nhìn từ phía sau: tay trái ở bên trái màn hình, em làm y hệt'}.
-      Hình người dựng nhân tạo sẽ thay vào khi thầy cô có tệp. Bên phải là <b>ảnh gốc trong SGK</b> (nếu có), chạy cùng nhịp.`,
+    note: `Khung ① là <b>ảnh gốc trong SGK</b> (nếu có). Khung ② là <b>hình nộm tạm</b> vẽ từ các góc máy chấm${side ? ' (nhìn nghiêng, như máy chấm nhìn)' : ', nhìn từ phía sau: tay trái ở bên trái màn hình, em làm y hệt'}, chạy cùng nhịp.
+      Hình người dựng nhân tạo sẽ thay vào khi thầy cô có tệp.`,
   };
 }
 
@@ -298,8 +298,8 @@ async function sgkSource(ex, D, order) {
     N, poses, beat: 0.85, holdOf: () => 1.1,
     arrows: false, bookSync: (k) => k, subOf: sub,
     views: [{ id: 'back', sub: sub(0), vb: () => vbStr, render }],
-    note: `Bên trái là <b>hình nộm</b> dựng từ chính từng hình trong SGK (máy nhận diện khớp trên ảnh sách), chạy lần lượt
-      đủ các hình, cùng lúc với <b>ảnh gốc SGK</b> bên phải. Hình nhìn từ trước được lật thành nhìn từ phía sau: tay trái ở
+    note: `Khung ① là <b>ảnh gốc SGK</b>; khung ② là <b>hình nộm</b> dựng từ chính từng hình trong sách (máy nhận diện khớp trên ảnh sách), chạy lần lượt
+      đủ các hình, cùng lúc với ảnh sách. Hình nhìn từ trước được lật thành nhìn từ phía sau: tay trái ở
       bên trái màn hình, em làm y hệt. Nút có dấu <b class="vfig__star">★</b> là hình đúng tư thế máy chấm ở mục 4. Tự tập.`,
   };
 }
@@ -311,19 +311,16 @@ function bookOnly(ex, num) {
   el.setAttribute('aria-label', 'Bạn mẫu tập cùng em và động tác trong sách');
   const n = (k) => (num ? `<span class="vsec__n" aria-hidden="true">${num + k}</span>` : '');
   el.innerHTML = `<div class="vfig__stages">
-      <figure class="vfig__pane vfig__pane--wait"><figcaption><h3 class="vfig__phead">${n(0)}Bạn mẫu tập cùng em</h3><span>Phía sau</span></figcaption>
+      <figure class="vfig__pane vfig__pane--book"><figcaption><h3 class="vfig__phead">${n(0)}Động tác trong sách</h3><span>Ảnh gốc SGK · hình động</span></figcaption>
+        <div class="vfig__book" data-book></div></figure>
+      <figure class="vfig__pane vfig__pane--wait"><figcaption><h3 class="vfig__phead">${n(1)}Bạn mẫu tập cùng em</h3><span>Phía sau</span></figcaption>
         <p class="muted small vfig__bookwait">Bài này chưa có bạn mẫu chuyển động. Thầy cô sẽ bổ sung sau.</p></figure>
-      <figure class="vfig__pane vfig__pane--book"><figcaption><h3 class="vfig__phead">${n(1)}Động tác trong sách</h3><span>Ảnh gốc SGK · hình động</span></figcaption>
-        <div class="vfig__book" data-book><p class="muted small">Đang tải hình trong sách…</p></div></figure>
     </div>`;
   let book = null, alive = true;
   const slot = el.querySelector('[data-book]');
-  preloadBookAnim(ex).then(() => {
-    if (!alive) return;
-    book = createBookAnim(ex, { mode: 'full' });
-    slot.replaceChildren(book.el);
-  }).catch(() => {
-    slot.innerHTML = `<p class="muted small vfig__bookwait">Chưa tải được ảnh sách từ máy chủ NXB. Xem ở <a href="#bai/${encodeURIComponent(ex.id)}/sach">mục 1. Sách</a>.</p>`;
+  mountBookAnim(slot, ex, {
+    isAlive: () => alive,
+    create() { book = createBookAnim(ex, { mode: 'full' }); slot.replaceChildren(book.el); },
   });
   return { el, stop() { alive = false; book?.stop(); } };
 }
@@ -353,16 +350,18 @@ export async function createFigurePlayer(ex, { num = 0 } = {}) {
   el.setAttribute('aria-label', 'Bạn mẫu tập cùng em và động tác trong sách');
   const n = (k) => (num ? `<span class="vsec__n" aria-hidden="true">${num + k}</span>` : '');
   el.innerHTML = `
-    <div class="vfig__stages">${src.views.map((v) => `
-      <figure class="vfig__pane vfig__pane--${v.id}">
-        <figcaption><h3 class="vfig__phead">${n(0)}Bạn mẫu tập cùng em</h3><span data-sub>${esc(v.sub)}</span></figcaption>
-        <svg viewBox="${VB_FULL}" role="img" data-view="${v.id}" aria-label="Bạn mẫu tập cùng em: ${esc(v.sub.toLowerCase())}"></svg>
-      </figure>`).join('')}
+    <div class="vfig__stages">
       <figure class="vfig__pane vfig__pane--book">
-        <figcaption><h3 class="vfig__phead">${n(1)}Động tác trong sách</h3><span>Ảnh gốc SGK · ${ex.scoring?.mode === 'sequence' || src.bookSync ? 'cùng nhịp' : 'hình động'}</span></figcaption>
-        <div class="vfig__book" data-book>${hasBookAnim(ex) ? '<p class="muted small">Đang tải hình trong sách…</p>'
+        <figcaption><h3 class="vfig__phead">${n(0)}Động tác trong sách</h3><span>Ảnh gốc SGK · ${ex.scoring?.mode === 'sequence' || src.bookSync ? 'cùng nhịp' : 'hình động'}</span></figcaption>
+        <div class="vfig__book" data-book>${hasBookAnim(ex) ? ''
           : `<p class="muted small vfig__bookwait">Chưa có hình động ghép từ sách. Xem ảnh ở <a href="#bai/${encodeURIComponent(ex.id)}/sach">mục 1. Sách</a>.</p>`}</div>
       </figure>
+${src.views.map((v) => `
+      <figure class="vfig__pane vfig__pane--${v.id}">
+        <figcaption><h3 class="vfig__phead">${n(1)}Bạn mẫu tập cùng em</h3><span data-sub>${esc(v.sub)}</span></figcaption>
+        <svg viewBox="${VB_FULL}" role="img" data-view="${v.id}" aria-label="Bạn mẫu tập cùng em: ${esc(v.sub.toLowerCase())}"></svg>
+      </figure>`).join('')}
+
     </div>
     <div class="vfig__steps" role="group" aria-label="Chọn nhịp">${src.poses.map((p, k) => {
       // Bài chia nhiều động tác (lớp 8, 9): đầu mỗi động tác có khoảng cách và tên nhóm khi rê/đọc.
@@ -391,14 +390,14 @@ export async function createFigurePlayer(ex, { num = 0 } = {}) {
   const frameOf = (k) => (seqSteps ? seqSteps[k].frame : src.bookSync(k));
   if (hasBookAnim(ex)) {
     const slot = el.querySelector('[data-book]');
-    preloadBookAnim(ex).then(() => {
-      if (!alive) return;
-      book = createBookAnim(ex, { mode: 'full', controlled: Boolean(steps) });
-      slot.replaceChildren(book.el);
-      if (steps) book.go(frameOf(((Math.round(t) % N) + N) % N));
-      else el.classList.add('vfig--free');
-    }).catch(() => {
-      slot.innerHTML = `<p class="muted small vfig__bookwait">Chưa tải được ảnh sách từ máy chủ NXB. Xem ở <a href="#bai/${encodeURIComponent(ex.id)}/sach">mục 1. Sách</a>.</p>`;
+    mountBookAnim(slot, ex, {
+      isAlive: () => alive,
+      create() {
+        book = createBookAnim(ex, { mode: 'full', controlled: Boolean(steps) });
+        slot.replaceChildren(book.el);
+        if (steps) book.go(frameOf(((Math.round(t) % N) + N) % N));
+        else el.classList.add('vfig--free');
+      },
     });
   }
   const now = el.querySelector('.vfig__now');

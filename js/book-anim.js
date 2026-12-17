@@ -9,21 +9,61 @@ const reduceMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)
 /** Bài có hình động từ sách không. */
 export const hasBookAnim = (ex) => Boolean(ex?.bookAnim?.frames?.length && ex.book?.pages?.length);
 
-/** Kiểm tra trước các trang ảnh cần dùng; reject nếu có trang không tải được (mạng trường chặn…). */
+/** Kiểm tra trước các trang ảnh cần dùng; reject nếu có trang không tải được (mạng trường chặn…) hoặc quá lâu.
+ *  Trước đây chỉ chờ onload/onerror: máy chủ NXB treo kết nối thì "Đang tải hình trong sách…" hiện mãi.
+ *  Nay mỗi trang có hạn chờ; quá hạn thì báo lỗi để hiện nút Thử lại. */
 const pageCheck = new Map();
-export function preloadBookAnim(ex) {
+const LOAD_TIMEOUT = 25000;
+function loadPage(u, ms) {
+  if (!u) return Promise.reject(new Error('Thiếu ảnh trang sách'));
+  if (!pageCheck.has(u)) {
+    pageCheck.set(u, new Promise((ok, fail) => {
+      const im = new Image();
+      let settled = false;
+      const done = (err) => {
+        if (settled) return;
+        settled = true; clearTimeout(timer); im.onload = im.onerror = null;
+        if (err) { pageCheck.delete(u); fail(err); } else ok(u);
+      };
+      const timer = setTimeout(() => { done(new Error(`Quá thời gian: ${u}`)); im.src = ''; }, ms);
+      im.referrerPolicy = 'no-referrer';
+      im.decoding = 'async';
+      try { im.fetchPriority = 'high'; } catch { /* trình duyệt cũ */ }
+      im.onload = () => done(); im.onerror = () => done(new Error(u));
+      im.src = u;
+    }));
+  }
+  return pageCheck.get(u);
+}
+export function preloadBookAnim(ex, { timeout = LOAD_TIMEOUT, onProgress } = {}) {
   const urls = [...new Set(ex.bookAnim.frames.map((f) => imageOf(ex, f.page)))];
-  return Promise.all(urls.map((u) => {
-    if (!pageCheck.has(u)) {
-      pageCheck.set(u, new Promise((ok, fail) => {
-        const im = new Image();
-        im.referrerPolicy = 'no-referrer';
-        im.onload = () => ok(u); im.onerror = () => { pageCheck.delete(u); fail(new Error(u)); };
-        im.src = u;
-      }));
-    }
-    return pageCheck.get(u);
-  }));
+  let n = 0;
+  onProgress?.(0, urls.length);
+  return Promise.all(urls.map((u) => loadPage(u, timeout).then((r) => { onProgress?.(++n, urls.length); return r; })));
+}
+
+/**
+ * Gắn hình động SGK vào ô `slot`: hiện trạng thái tải (số trang, báo mạng chậm), hết hạn chờ thì báo lỗi kèm nút Thử lại.
+ * create(): tạo trình chiếu khi đủ ảnh. isAlive(): trình phát còn hiển thị không.
+ */
+export function mountBookAnim(slot, ex, { create, isAlive = () => true }) {
+  const sach = `#bai/${encodeURIComponent(ex.id)}/sach`;
+  const run = () => {
+    slot.innerHTML = `<div class="vfig__bookwait bookwait" role="status"><span class="bookwait__spin" aria-hidden="true"></span>
+      <p class="muted small">Đang tải hình trong sách<span data-prog></span>…</p><p class="muted small" data-slow hidden>Mạng chậm, vẫn đang tải từ máy chủ NXB…</p></div>`;
+    const prog = slot.querySelector('[data-prog]');
+    const slow = setTimeout(() => { const s = slot.querySelector('[data-slow]'); if (s) s.hidden = false; }, 6000);
+    preloadBookAnim(ex, { onProgress: (k, n) => { if (n > 1 && prog?.isConnected) prog.textContent = ` (${k}/${n} trang)`; } })
+      .then(() => { clearTimeout(slow); if (isAlive()) create(); })
+      .catch(() => {
+        clearTimeout(slow);
+        if (!isAlive()) return;
+        slot.innerHTML = `<div class="vfig__bookwait bookwait bookwait--fail" role="alert"><p class="muted small">Chưa tải được ảnh sách từ máy chủ NXB (mạng chậm hoặc bị chặn).</p>
+          <p class="bookwait__act"><button type="button" class="btn btn--ghost btn--small" data-retry>↻ Thử lại</button><a href="${sach}">Xem ở mục 1. Sách</a></p></div>`;
+        slot.querySelector('[data-retry]').addEventListener('click', run);
+      });
+  };
+  run();
 }
 
 function imageOf(ex, page) {

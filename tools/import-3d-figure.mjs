@@ -1,4 +1,4 @@
-// Ghép mô hình 3D (tệp HTML Three.js thầy cô dựng bằng Gemini) vào cột ① "Bạn mẫu tập cùng em" ở mục 2. Video.
+// Ghép mô hình 3D (tệp HTML Three.js thầy cô dựng bằng Gemini) vào khung ② "Bạn mẫu tập cùng em" ở mục 2. Video.
 //
 //   node tools/import-3d-figure.mjs <mã-bài> <tệp-3d.html>
 //

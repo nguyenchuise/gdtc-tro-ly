@@ -317,16 +317,16 @@ function panelGuide(e) {
 
 /** Mục 2. Video — mọi bài cùng một khung, đúng thứ tự như bài mẫu lớp 6 (nhịp 1–11):
  *  Hàng trên, hai cột chạy cùng nhịp:
- *    ① Bạn mẫu tập cùng em (trái): góc nhìn phía sau dựng nhân tạo (vector Gemini; chưa có thì hình nộm tạm)
- *    ② Động tác trong sách (phải): ảnh gốc SGK chạy động
+ *    ① Động tác trong sách (trái; điện thoại: trên): ảnh gốc SGK chạy động
+ *    ② Bạn mẫu tập cùng em (phải; điện thoại: dưới): mô hình 360° / góc nhìn phía sau dựng nhân tạo
  *  ③ Video hướng dẫn (YouTube / video thầy cô)
  *  Phần nào chưa có thì hiện "sắp có" ngay tại chỗ. Ảnh trang sách tĩnh chỉ nằm ở mục 1. Sách. */
 const vHead = (n, title, tag = '') => `<h3 class="vsec__head"><span class="vsec__n" aria-hidden="true">${n}</span>${title}${tag ? ` <span class="anim-card__tag">${tag}</span>` : ''}</h3>`;
 const figureWait = (e, why = 'Bài này chưa có bạn mẫu chuyển động.') => `<div class="vfig__stages">
-    <figure class="vfig__pane"><figcaption><h3 class="vfig__phead"><span class="vsec__n" aria-hidden="true">1</span>Bạn mẫu tập cùng em</h3><span>Phía sau</span></figcaption>
-      <p class="muted small vfig__bookwait">${why} Thầy cô sẽ bổ sung sau.</p></figure>
-    <figure class="vfig__pane"><figcaption><h3 class="vfig__phead"><span class="vsec__n" aria-hidden="true">2</span>Động tác trong sách</h3><span>Ảnh gốc SGK · hình động</span></figcaption>
+    <figure class="vfig__pane"><figcaption><h3 class="vfig__phead"><span class="vsec__n" aria-hidden="true">1</span>Động tác trong sách</h3><span>Ảnh gốc SGK · hình động</span></figcaption>
       <p class="muted small vfig__bookwait">Chưa có hình động ghép từ sách. Xem ảnh ở <a href="#bai/${encodeURIComponent(e.id)}/sach">mục 1. Sách</a>.</p></figure>
+    <figure class="vfig__pane"><figcaption><h3 class="vfig__phead"><span class="vsec__n" aria-hidden="true">2</span>Bạn mẫu tập cùng em</h3><span>Phía sau</span></figcaption>
+      <p class="muted small vfig__bookwait">${why} Thầy cô sẽ bổ sung sau.</p></figure>
   </div>`;
 function panelVideo(e, root) {
   const secFigure = hasFigure(e) || hasBookAnim(e)

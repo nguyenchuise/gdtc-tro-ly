@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.37.0] - 2026-12-17: Ảnh SGK đứng trước bạn mẫu 360°; hết lỗi "Đang tải hình trong sách…" chờ mãi
+
+### Thay đổi
+- Mục 2. Video: **① Động tác trong sách (ảnh gốc SGK) đứng trước, ② Bạn mẫu tập cùng em (360°) đứng sau** —
+  màn hình rộng: sách **bên trái**, bạn mẫu **bên phải**; điện thoại (xếp dọc): sách **phía trên**, bạn mẫu **phía dưới**.
+  Áp dụng cho mọi bài (mô hình 360°, hình nộm từ SGK, bài chỉ có ảnh sách) và khung "sắp có". Lời giải thích dưới hình cập nhật theo.
+- Thanh ‹ ▶ › vẫn nổi trên khung bạn mẫu; ảnh sách vẫn chạy cùng nhịp.
+
+### Sửa lỗi
+- Một số bài (vd lớp 6 *Động tác dang tay*, lớp 7 *Bài thể dục nhịp 1–10* — bắt đầu bằng TTCB) **đứng mãi ở
+  "Đang tải hình trong sách…"**: trước đây app chờ ảnh trang sách từ máy chủ NXB không giới hạn, kết nối bị treo là chờ mãi.
+  Nay: hiện vòng quay + số trang đã tải (vd *1/2 trang*); sau 6 giây báo *"Mạng chậm, vẫn đang tải…"*; quá 25 giây thì
+  báo lỗi kèm nút **↻ Thử lại** và đường dẫn sang mục 1. Sách. Trang đã tải được giữ lại, Thử lại chỉ tải trang còn thiếu.
+- Mục 4. Tự tập dùng chung cơ chế hạn chờ này (không còn treo ảnh mẫu góc camera).
+
 ## [0.36.2] - 2026-11-29: Thanh điều khiển mảnh, trong suốt; bạn mẫu nằm cao hơn trong khung
 
 ### Thay đổi

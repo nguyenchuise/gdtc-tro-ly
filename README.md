@@ -230,7 +230,7 @@ js/youtube.js         Đọc link YouTube, khung video "bấm mới tải" (yout
 js/pose-scoring.js    Tính góc, chấm điểm, đếm giữ/lần; nạp MediaPipe khi cần
 js/practice.js        Tab Tự tập: camera / video, nhãn % nổi, tự chụp ảnh khi đạt, kết quả tốt nhất
 js/book-anim.js       Hình động ghép từ các hình "Nhịp" trong SGK (10 bài thể dục, mục 2. Video), cắt bằng CSS từ ảnh trang của NXB
-js/figure-anim.js     Mục 2. Video: bạn mẫu phía sau nhân tạo (trái) + ảnh gốc SGK chạy động (phải), cùng nhịp
+js/figure-anim.js     Mục 2. Video: ảnh gốc SGK chạy động (trái/trên) + bạn mẫu phía sau nhân tạo (phải/dưới), cùng nhịp
 js/figures/<id>.*.js  Hình vector từng bài, SINH TỰ ĐỘNG từ tệp Gemini bằng tools/import-gemini-figure.mjs
 tools/gemini-src/     Tệp Gemini gốc, tệp chỉnh cho khớp SGK (<id>.fix.json), câu lệnh mẫu HUONG-DAN-GEMINI.md
 js/pose-figure.js     Hình nộm tư thế mẫu vẽ từ góc chấm (bài chưa có data/sgk-poses.json)
@@ -257,12 +257,12 @@ tools/                Sinh media.json, kiểm tra dữ liệu, test chấm đi�
 
 Mọi bài có mục 2. Video giống bài mẫu lớp 6 (nhịp 1–11).
 
-Hàng trên chia **hai cột chạy cùng nhịp**, để đối chiếu ngay và phát hiện sai lệch:
+Hàng trên chia **hai khung chạy cùng nhịp**, để đối chiếu ngay và phát hiện sai lệch. Màn hình rộng: sách bên trái, bạn mẫu bên phải; điện thoại (xếp dọc): sách phía trên, bạn mẫu phía dưới.
 
-| Cột | Nội dung | Khi chưa có |
+| Khung | Nội dung | Khi chưa có |
 |---|---|---|
-| Trái: ① Bạn mẫu tập cùng em | Góc nhìn **phía sau** dựng nhân tạo (tệp Gemini), có điểm khớp AI | Bài có chấm điểm: **hình nộm đi lần lượt theo từng hình SGK** (`data/sgk-poses.json`, sinh bằng `tools/sgk-poses/`), cùng nhịp với ảnh sách, hình đúng tư thế máy chấm có ★. Sách chỉ có sơ đồ/cảnh đông người: hình nộm vẽ từ góc máy chấm. Bài không chấm: "sắp có". |
-| Phải: ② Động tác trong sách | **Ảnh gốc SGK** chạy động. Góc phía trước giữ đúng sách, không dựng lại. | "Chưa có hình động", kèm link sang mục 1. Sách |
+| Trái / trên: ① Động tác trong sách | **Ảnh gốc SGK** chạy động. Góc phía trước giữ đúng sách, không dựng lại. | "Chưa có hình động", kèm link sang mục 1. Sách. Ảnh NXB tải quá 25 giây: báo lỗi + nút **↻ Thử lại** (không chờ mãi) |
+| Phải / dưới: ② Bạn mẫu tập cùng em | Góc nhìn **phía sau** dựng nhân tạo (tệp Gemini), có điểm khớp AI | Bài có chấm điểm: **hình nộm đi lần lượt theo từng hình SGK** (`data/sgk-poses.json`, sinh bằng `tools/sgk-poses/`), cùng nhịp với ảnh sách, hình đúng tư thế máy chấm có ★. Sách chỉ có sơ đồ/cảnh đông người: hình nộm vẽ từ góc máy chấm. Bài không chấm: "sắp có". |
 
 - Hàng điều khiển có nút **🔊 Đọc nhịp**: đọc tên nhịp và câu hướng dẫn mỗi khi đổi nhịp (giọng 1,2×), **đọc xong mới sang nhịp sau**
   Động tác **chạy liền mạch hết nhịp rồi mới dừng** ở đúng tư thế (không khựng nửa chừng): hình nộm chờ `t` chạm số nguyên, mô hình 3D

@@ -3,7 +3,7 @@
 // (js/fig3d-bridge.js) báo nhịp đang hiện, trang này đổi ảnh sách, chữ chú thích và dãy chọn nhịp theo.
 // Nhịp được ghép với ảnh sách theo TÊN (động tác + "Nhịp n"); nhịp nào SGK không in hình thì ghi rõ.
 import { esc } from './util.js';
-import { hasBookAnim, createBookAnim, preloadBookAnim } from './book-anim.js';
+import { hasBookAnim, createBookAnim, mountBookAnim } from './book-anim.js';
 import { voiceButton, voiceNoticeHTML, createBeatVoice } from './video-voice.js';
 
 const SPEEDS = [{ label: 'Chậm', v: 0.5 }, { label: 'Vừa', v: 1 }, { label: 'Nhanh', v: 1.5 }];
@@ -50,8 +50,14 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
   el.setAttribute('aria-label', 'Bạn mẫu tập cùng em (xoay 360°) và động tác trong sách');
   el.innerHTML = `
     <div class="vfig__stages">
+      <figure class="vfig__pane vfig__pane--book">
+        <figcaption><h3 class="vfig__phead">${n(0)}Động tác trong sách</h3><span>Ảnh gốc SGK · cùng nhịp</span></figcaption>
+        <div class="vfig__book" data-book>${hasBookAnim(ex) ? ''
+          : `<p class="muted small vfig__bookwait">Chưa có hình động ghép từ sách. Xem ảnh ở <a href="#bai/${encodeURIComponent(ex.id)}/sach">mục 1. Sách</a>.</p>`}</div>
+        <p class="vfig__nobook" hidden>SGK không in hình nhịp này</p>
+      </figure>
       <figure class="vfig__pane vfig__pane--back">
-        <figcaption><h3 class="vfig__phead">${n(0)}Bạn mẫu tập cùng em</h3><span>Xoay 360° · góc tự động</span></figcaption>
+        <figcaption><h3 class="vfig__phead">${n(1)}Bạn mẫu tập cùng em</h3><span>Xoay 360° · góc tự động</span></figcaption>
         <div class="vfig__3d"><iframe title="Bạn mẫu xoay 360°, kéo ngang để xoay" src="figures3d/${encodeURIComponent(ex.id)}.html" loading="lazy" allow="fullscreen"></iframe>
           <div class="vfig__float" role="group" aria-label="Điều khiển bạn mẫu">
             <span class="vfig__fcode" aria-hidden="true"></span>
@@ -60,12 +66,6 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
             <button type="button" class="vfig__fbtn" data-a="next" aria-label="Nhịp sau"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8.6 18.6 10 20l8-8-8-8-1.4 1.4 6.6 6.6z"/></svg></button>
           </div>
         </div>
-      </figure>
-      <figure class="vfig__pane vfig__pane--book">
-        <figcaption><h3 class="vfig__phead">${n(1)}Động tác trong sách</h3><span>Ảnh gốc SGK · cùng nhịp</span></figcaption>
-        <div class="vfig__book" data-book>${hasBookAnim(ex) ? '<p class="muted small">Đang tải hình trong sách…</p>'
-          : `<p class="muted small vfig__bookwait">Chưa có hình động ghép từ sách. Xem ảnh ở <a href="#bai/${encodeURIComponent(ex.id)}/sach">mục 1. Sách</a>.</p>`}</div>
-        <p class="vfig__nobook" hidden>SGK không in hình nhịp này</p>
       </figure>
     </div>
     <div class="vfig__steps" role="group" aria-label="Chọn nhịp"><span class="muted small">Đang tải bạn mẫu…</span></div>
@@ -76,9 +76,9 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
       ${voiceButton()}
     </div>
     ${voiceNoticeHTML()}
-    <p class="muted small vfig__note">Bên trái là <b>bạn mẫu xoay 360°</b>: máy tự chọn góc nhìn rõ nhất cho từng động tác (thường là phía sau — tay trái
-      ở bên trái màn hình, em làm y hệt). <b>Kéo ngang</b> trên hình để tự xoay; chạm nút 🎥 góc trên để về góc tự động.
-      Bên phải là <b>ảnh gốc trong SGK</b>, chạy cùng nhịp để đối chiếu.</p>`;
+    <p class="muted small vfig__note">Khung ① (bên trái, điện thoại: phía trên) là <b>ảnh gốc trong SGK</b> chạy động. Khung ② (bên phải, điện thoại:
+      phía dưới) là <b>bạn mẫu xoay 360°</b> chạy cùng nhịp: máy tự chọn góc nhìn rõ nhất cho từng động tác (thường là phía sau — tay trái
+      ở bên trái màn hình, em làm y hệt). <b>Kéo ngang</b> trên hình để tự xoay; chạm nút 🎥 góc trên để về góc tự động.</p>`;
   const frame = el.querySelector('iframe');
   const now = el.querySelector('.vfig__now');
   const stepsEl = el.querySelector('.vfig__steps');
@@ -172,13 +172,9 @@ export async function create3DPlayer(ex, { num = 0 } = {}) {
 
   if (hasBookAnim(ex)) {
     const slot = el.querySelector('[data-book]');
-    preloadBookAnim(ex).then(() => {
-      if (!alive) return;
-      book = createBookAnim(ex, { mode: 'full', controlled: true });
-      slot.replaceChildren(book.el);
-      showBook();
-    }).catch(() => {
-      slot.innerHTML = `<p class="muted small vfig__bookwait">Chưa tải được ảnh sách từ máy chủ NXB. Xem ở <a href="#bai/${encodeURIComponent(ex.id)}/sach">mục 1. Sách</a>.</p>`;
+    mountBookAnim(slot, ex, {
+      isAlive: () => alive,
+      create() { book = createBookAnim(ex, { mode: 'full', controlled: true }); slot.replaceChildren(book.el); showBook(); },
     });
   }
   ui();
